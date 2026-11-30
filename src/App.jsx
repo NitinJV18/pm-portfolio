@@ -43,9 +43,6 @@ import {
   CERTIFICATIONS
 } from './data/portfolioData';
 import ChatMarkdown from './components/ChatMarkdown';
-import AgentTracePanel from './components/AgentTracePanel';
-import CascadeSimulator from './components/CascadeSimulator';
-import FinancialSimulator from './components/FinancialSimulator';
 import JourneyTimeline from './components/JourneyTimeline';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -64,7 +61,7 @@ const FEATURED_STUDY_IDS = ['ocean-view-pil', 'medical-nlp', 'openai-smb', 'cate
 const INITIAL_CHAT_HISTORY = [
   {
     sender: 'ai',
-    text: `Hi! I'm **Nitin's Portfolio Copilot Agent**. Ask me anything about Nitin's background, personal story, metrics, or projects—I call live tools to pull verified data, run exact what-if math, and navigate this portfolio for you.\n* Try: *"Show me Ocean View PIL and open its financials"*\n* Try: *"What if OpenAI SMB priced at $49/mo for 750K accounts?"*\n* Try: *"Tell me about Nitin's turning point at Amdocs and his Malaysia experience"*`
+    text: `Hi! I'm **Nitin's Portfolio AI & Role-Fit Assistant**.\n* **Ask about Nitin:** his turning point from Amdocs to NC State M.E.M., Malaysia leadership story, Agile metrics, or any of his **${CASE_STUDIES.length} case studies**.\n* **Check Job Fit:** paste a full **Job Description** below and I'll give you an honest breakdown of matching experience, relevant projects, ramp areas, and interview questions.`
   }
 ];
 
@@ -88,10 +85,10 @@ function parseHashRoute() {
 }
 
 const SUGGESTED_PROMPTS = [
-  'Show me Ocean View PIL and open its financials',
-  'What if OpenAI SMB priced at $49/mo for 750K accounts?',
-  "Summarize Nitin's evidence for an Engineering Manager role",
-  "Explain Nitin's Agile & OKR impact at Amdocs"
+  "Tell me about Nitin's turning point & Malaysia leadership story",
+  'Evaluate Nitin for an AI Product Manager role',
+  'Evaluate Nitin for a Technical Program Manager (TPM) role',
+  'Highlight Ocean View PIL & OpenAI SMB case studies'
 ];
 
 const LinkedInLogo = ({ size = 16, ...props }) => (
@@ -231,16 +228,6 @@ export default function App() {
     }
   }, []);
 
-  const openStudyById = useCallback(
-    (studyId, tab = 'summary') => {
-      const found = CASE_STUDIES.find((s) => s.id === studyId);
-      if (found) {
-        openCaseStudy(found, tab);
-      }
-    },
-    [openCaseStudy]
-  );
-
   const closeCaseStudy = useCallback(() => {
     setActiveCaseStudy(null);
     setCopiedLink(false);
@@ -346,27 +333,9 @@ export default function App() {
         ...prev,
         {
           sender: 'ai',
-          text: data.reply || data.error || 'Sorry, no response received.',
-          trace: Array.isArray(data.trace) ? data.trace : [],
-          citations: Array.isArray(data.citations) ? data.citations : [],
-          actions: Array.isArray(data.actions) ? data.actions : [],
-          totalMs: data.totalMs,
-          guardrails: data.guardrails
+          text: data.reply || data.error || 'Sorry, no response received.'
         }
       ]);
-
-      // Execute any UI tool actions triggered by the Copilot Agent
-      if (Array.isArray(data.actions) && data.actions.length > 0) {
-        for (const act of data.actions) {
-          if (act.type === 'open_case_study' && act.studyId) {
-            setTimeout(() => openStudyById(act.studyId, act.tab || 'summary'), 450);
-          } else if (act.type === 'navigate' && act.page) {
-            setTimeout(() => navigateTo(act.page), 450);
-          } else if (act.type === 'download_resume') {
-            window.open(PROFILE.resumePdfPath, '_blank', 'noreferrer');
-          }
-        }
-      }
     } catch {
       setChatHistory((prev) => [
         ...prev,
@@ -386,6 +355,13 @@ export default function App() {
     window.history.pushState(null, '', '#ai-assistant');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setTimeout(() => sendChatMessage(promptText), 120);
+  };
+
+  const handleChatKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendChatMessage(chatQuery);
+    }
   };
 
   const handleSendMessage = (e) => {
@@ -874,15 +850,15 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== PAGE 4: ASK MY PORTFOLIO AI (DEDICATED RECRUITER COPILOT) ==================== */}
+        {/* ==================== PAGE 4: ASK MY PORTFOLIO AI (Q&A + JD FITTER) ==================== */}
         {activePage === 'ai-assistant' && (
           <div key="ai-assistant" className="ai-page-stack page-transition">
             <div className="page-header ai-page-header">
               <div>
-                <span className="eyebrow">Tool-Calling Recruiter Copilot • Grounded Q&amp;A</span>
+                <span className="eyebrow">Portfolio Q&amp;A &amp; Job Description Fitter</span>
                 <h1 className="page-title">Ask My Portfolio AI</h1>
                 <p className="text-muted" style={{ fontSize: '0.92rem', marginTop: '0.3rem' }}>
-                  Ask anything about Nitin's experience, personal story, or all {CASE_STUDIES.length} case studies—with live tool calling and inspectable traces.
+                  Ask anything about Nitin's story, experience, and {CASE_STUDIES.length} case studies—or paste a full Job Description to evaluate role fit.
                 </p>
               </div>
             </div>
@@ -894,9 +870,9 @@ export default function App() {
                     <Sparkles size={16} />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700, lineHeight: 1.2 }}>Portfolio Copilot Agent</h3>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 700, lineHeight: 1.2 }}>Nitin's Portfolio AI &amp; JD Fitter</h3>
                     <div className="text-muted" style={{ fontSize: '0.76rem' }}>
-                      Gemini Function Calling • 6 Grounded Tools • UI Actions &amp; Live Trace
+                      Grounded in verified experience, case studies &amp; personal story
                     </div>
                   </div>
                 </div>
@@ -904,13 +880,13 @@ export default function App() {
                   {serverStatus === 'ready' && (
                     <span className="badge font-mono">
                       <span className="ai-live-dot" aria-hidden="true" />
-                      Agent Ready
+                      AI Ready
                     </span>
                   )}
                   {serverStatus === 'waking' && (
                     <span className="badge badge-amber font-mono" title="Render free-tier server is starting up in the background">
                       <span className="ai-live-dot ai-live-dot-waking" aria-hidden="true" />
-                      Waking up Agent...
+                      Waking up AI...
                     </span>
                   )}
                   {serverStatus === 'offline' && (
@@ -920,7 +896,7 @@ export default function App() {
                       className="badge badge-amber font-mono"
                       style={{ cursor: 'pointer' }}
                     >
-                      Wake Agent Server
+                      Wake AI Server
                     </button>
                   )}
                   {chatHistory.length > 1 && (
@@ -952,22 +928,12 @@ export default function App() {
                       className={`chat-bubble ${msg.sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'}`}
                     >
                       <span className="chat-sender">
-                        {msg.sender === 'user' ? 'Recruiter / You' : 'Portfolio Copilot Agent'}
+                        {msg.sender === 'user' ? 'Recruiter / You' : 'Portfolio Assistant'}
                       </span>
                       {msg.sender === 'ai' ? (
-                        <>
-                          <ChatMarkdown content={msg.text} />
-                          <AgentTracePanel
-                            trace={msg.trace}
-                            citations={msg.citations}
-                            actions={msg.actions}
-                            totalMs={msg.totalMs}
-                            guardrails={msg.guardrails}
-                            onOpenStudyById={openStudyById}
-                          />
-                        </>
+                        <ChatMarkdown content={msg.text} />
                       ) : (
-                        <div>{msg.text}</div>
+                        <div style={{ whiteSpace: 'pre-wrap' }}>{msg.text}</div>
                       )}
                     </div>
                   </div>
@@ -979,12 +945,12 @@ export default function App() {
                       <Sparkles size={14} />
                     </div>
                     <div className="chat-bubble chat-bubble-ai">
-                      <span className="chat-sender">Portfolio Copilot Agent</span>
+                      <span className="chat-sender">Portfolio Assistant</span>
                       <div className="chat-typing">
                         <span>
                           {serverStatus === 'ready'
-                            ? 'Selecting tools & grounding response'
-                            : 'Waking up agent server & selecting tools (first reply may take ~30s)'}
+                            ? 'Thinking'
+                            : 'Waking up server & thinking (first reply may take ~30s)'}
                         </span>
                         <span className="chat-typing-dots" aria-hidden="true">
                           <span />
@@ -1014,13 +980,14 @@ export default function App() {
               </div>
 
               <form onSubmit={handleSendMessage} className="chat-input-bar">
-                <input
-                  type="text"
-                  placeholder="Ask about Nitin's experience, request a what-if P&L simulation, or tell the agent to open any project..."
+                <textarea
+                  rows={2}
+                  placeholder="Ask a question about Nitin, or paste a full Job Description to check role fit... (Enter to send, Shift+Enter for new line)"
                   value={chatQuery}
                   onChange={(e) => setChatQuery(e.target.value)}
+                  onKeyDown={handleChatKeyDown}
                   disabled={isThinking}
-                  className="input-field"
+                  className="input-field chat-textarea"
                   style={{ flex: 1 }}
                 />
                 <button
@@ -1029,7 +996,7 @@ export default function App() {
                   className="btn btn-primary"
                 >
                   <Send size={15} />
-                  {isThinking ? 'Running...' : 'Send'}
+                  {isThinking ? 'Sending...' : 'Send'}
                 </button>
               </form>
             </div>
@@ -1146,10 +1113,7 @@ export default function App() {
                 { id: 'summary', label: '1. Executive Summary & Problem' },
                 { id: 'architecture', label: '2. Product Architecture & Solution' },
                 { id: 'gtm', label: '3. Execution, GTM & Governance' },
-                { id: 'financials', label: '4. Metrics, P&L & Tradeoff Matrix' },
-                ...(activeCaseStudy.id === 'nexaflow-cascade'
-                  ? [{ id: 'sandbox', label: '5. Live 4-Agent Sandbox' }]
-                  : [])
+                { id: 'financials', label: '4. Metrics, P&L & Tradeoff Matrix' }
               ].map((t) => (
                 <button
                   type="button"
@@ -1281,17 +1245,6 @@ export default function App() {
                     <strong className="text-accent">Executive Model Note: </strong>
                     <span className="text-secondary">{activeCaseStudy.financials.note}</span>
                   </div>
-
-                  <FinancialSimulator
-                    studyId={activeCaseStudy.id}
-                    onAskAiWithScenario={handleAskAiWithScenario}
-                  />
-                </div>
-              )}
-
-              {modalTab === 'sandbox' && activeCaseStudy.id === 'nexaflow-cascade' && (
-                <div key="sandbox" className="modal-tab-panel">
-                  <CascadeSimulator apiBase={AI_BACKEND_BASE} compact />
                 </div>
               )}
             </div>
