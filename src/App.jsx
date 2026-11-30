@@ -32,6 +32,8 @@ import {
 } from 'lucide-react';
 import {
   PROFILE,
+  EXECUTIVE_SNAPSHOT,
+  ABOUT_NARRATIVE,
   JOURNEY_TIMELINE,
   MANAGEMENT_PILLARS,
   IMPACT_METRICS,
@@ -61,7 +63,7 @@ const FEATURED_STUDY_IDS = ['ocean-view-pil', 'medical-nlp', 'openai-smb', 'cate
 const INITIAL_CHAT_HISTORY = [
   {
     sender: 'ai',
-    text: `Hi! I'm **Nitin's Portfolio AI & Role-Fit Assistant**.\n* **Ask about Nitin:** his turning point from Amdocs to NC State M.E.M., Malaysia leadership story, Agile metrics, or any of his **${CASE_STUDIES.length} case studies**.\n* **Check Job Fit:** paste a full **Job Description** below and I'll give you an honest breakdown of matching experience, relevant projects, ramp areas, and interview questions.`
+    text: `Welcome. I am **Nitin's Portfolio AI & Role-Fit Assistant**.\n* **Explore Nitin's Background:** Ask about his transition from Amdocs to NC State M.E.M., his international leadership experience in Malaysia, verified Agile metrics, or any of his **${CASE_STUDIES.length} case studies**.\n* **Evaluate Role Fit:** Paste a full **Job Description** below for a structured breakdown of aligned experience, relevant case studies, ramp considerations, and tailored interview questions.`
   }
 ];
 
@@ -447,74 +449,130 @@ export default function App() {
         {/* ==================== PAGE 1: OVERVIEW ==================== */}
         {activePage === 'overview' && (
           <div key="overview" className="stack-lg page-transition">
-            {/* Hero Section */}
+            {/* Executive Hero Section */}
             <section className="card card-lg hero-card stack-md">
-              <div className="stack-sm">
-                <div>
-                  <span className="badge">
-                    Engineering • Product • Project • Program Management
-                  </span>
+              <div className="hero-grid">
+                <div className="stack-md">
+                  <div className="stack-sm">
+                    <div>
+                      <span className="badge">
+                        Engineering • Product • Project • Program Leadership
+                      </span>
+                    </div>
+                    <h1 className="hero-title" style={{ margin: '0.25rem 0 0' }}>
+                      Hi, I’m {PROFILE.shortName}. <span className="hero-highlight">{PROFILE.tagline}</span>
+                    </h1>
+                    <p className="text-secondary hero-bio">
+                      {PROFILE.bio}
+                    </p>
+                  </div>
+
+                  <div className="btn-row hero-actions">
+                    <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
+                      Explore Case Studies ({CASE_STUDIES.length})
+                      <ChevronRight size={16} className="icon-shift" />
+                    </button>
+                    <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
+                      <Sparkles size={16} />
+                      Ask My Portfolio AI
+                      <span
+                        className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <a
+                      href={PROFILE.resumePdfPath}
+                      target="_blank"
+                      rel="noreferrer"
+                      download="Nitin_Jeremiah_Vedanand_Resume.pdf"
+                      className="btn btn-outline"
+                    >
+                      <Download size={16} />
+                      Resume PDF
+                    </a>
+                    <a
+                      href={PROFILE.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-outline"
+                    >
+                      <LinkedInLogo size={16} />
+                      LinkedIn
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+
+                  <div className="meta-strip">
+                    <span className="meta-link">
+                      <MapPin size={14} /> {PROFILE.location}
+                    </span>
+                    <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">
+                      <Mail size={14} /> {PROFILE.emailPrimary}
+                    </a>
+                    <a href={`tel:${PROFILE.phone}`} className="meta-link">
+                      <Phone size={14} /> {PROFILE.phone}
+                    </a>
+                  </div>
                 </div>
-                <h1 className="hero-title" style={{ margin: '0.25rem 0 0' }}>
-                  Hi, I’m {PROFILE.shortName}. <span className="hero-highlight">{PROFILE.tagline}</span>
-                </h1>
-                <p className="text-secondary hero-bio">
-                  {PROFILE.bio}
-                </p>
-              </div>
 
-              <div className="btn-row hero-actions">
-                <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
-                  Explore Projects ({CASE_STUDIES.length})
-                  <ChevronRight size={16} className="icon-shift" />
-                </button>
-                <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
-                  <Sparkles size={16} />
-                  Ask My Portfolio AI
-                  <span
-                    className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
-                    aria-hidden="true"
-                  />
-                </button>
-                <a
-                  href={PROFILE.resumePdfPath}
-                  target="_blank"
-                  rel="noreferrer"
-                  download="Nitin_Jeremiah_Vedanand_Resume.pdf"
-                  className="btn btn-outline"
-                >
-                  <Download size={16} />
-                  Resume PDF
-                </a>
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline"
-                >
-                  <LinkedInLogo size={16} />
-                  LinkedIn
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
+                {/* Right Column: Executive Profile At a Glance */}
+                <aside className="hero-snapshot" aria-label="Executive profile snapshot">
+                  <div className="hero-snapshot-head">
+                    <span className="eyebrow" style={{ marginBottom: 0 }}>Executive Snapshot</span>
+                    <span className="gantt-status-live font-mono">
+                      <span className="ai-live-dot" aria-hidden="true" />
+                      Raleigh, NC
+                    </span>
+                  </div>
 
-              <div className="meta-strip">
-                <span className="meta-link">
-                  <MapPin size={14} /> {PROFILE.location}
-                </span>
-                <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">
-                  <Mail size={14} /> {PROFILE.emailPrimary}
-                </a>
-                <a href={`tel:${PROFILE.phone}`} className="meta-link">
-                  <Phone size={14} /> {PROFILE.phone}
-                </a>
-              </div>
+                  <div className="snapshot-list">
+                    <div className="snapshot-row">
+                      <span className="snapshot-label">Current Focus</span>
+                      <span className="snapshot-value">{EXECUTIVE_SNAPSHOT.currentFocus}</span>
+                    </div>
 
-              <div className="faith-note">
-                <Heart size={14} className="text-accent" style={{ flexShrink: 0 }} />
-                <span>
-                  Student leader at <strong>Ignite Campus Ministry</strong> · Young adult leader &amp; worship team member at <strong>CityMovement Church Raleigh</strong>
-                </span>
+                    <div className="snapshot-row">
+                      <span className="snapshot-label">Industry Foundation</span>
+                      <span className="snapshot-value">{EXECUTIVE_SNAPSHOT.priorIndustry}</span>
+                    </div>
+
+                    <div className="snapshot-row">
+                      <span className="snapshot-label">Target Roles</span>
+                      <span className="snapshot-value text-accent" style={{ fontWeight: 600 }}>
+                        {EXECUTIVE_SNAPSHOT.availability}
+                      </span>
+                    </div>
+
+                    <div className="snapshot-row">
+                      <span className="snapshot-label">Verified Credentials</span>
+                      <div className="btn-row" style={{ gap: '0.35rem', marginTop: '0.15rem' }}>
+                        {EXECUTIVE_SNAPSHOT.credentials.map((cred) => (
+                          <span key={cred} className="tag font-mono" style={{ fontSize: '0.72rem', padding: '0.2rem 0.55rem' }}>
+                            {cred}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="snapshot-row">
+                      <span className="snapshot-label">Leadership Principles</span>
+                      <div className="btn-row" style={{ gap: '0.35rem', marginTop: '0.15rem' }}>
+                        {EXECUTIVE_SNAPSHOT.values.map((val) => (
+                          <span key={val} className="badge" style={{ fontSize: '0.72rem', padding: '0.2rem 0.6rem' }}>
+                            {val}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="faith-note divider-top" style={{ paddingTop: '0.75rem', fontSize: '0.82rem' }}>
+                    <Heart size={14} className="text-accent" style={{ flexShrink: 0 }} />
+                    <span>
+                      Student leader at <strong>Ignite Campus Ministry</strong> · Young adult leader &amp; worship team at <strong>CityMovement Church Raleigh</strong>
+                    </span>
+                  </div>
+                </aside>
               </div>
 
               <div className="grid-4 divider-top stagger-grid">
@@ -532,6 +590,45 @@ export default function App() {
               </div>
             </section>
 
+            {/* Get to Know Me: Personal Story, Leadership & Purpose */}
+            <section className="stack-md">
+              <div className="flex-between">
+                <div>
+                  <span className="eyebrow">Get to Know Me</span>
+                  <h2 className="section-title">My Story, Values &amp; Leadership Perspective</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleAskAiWithScenario(
+                      "Give me a concise executive introduction to Nitin: his turning point from Amdocs to NC State M.E.M., his Malaysia leadership story, and the values he brings to a team."
+                    )
+                  }
+                  className="btn btn-outline"
+                >
+                  <Sparkles size={15} />
+                  Ask AI About My Story
+                </button>
+              </div>
+
+              <div className="grid-3 stagger-grid">
+                {ABOUT_NARRATIVE.map((item) => (
+                  <article key={item.id} className="card story-card">
+                    <span className="eyebrow" style={{ marginBottom: 0 }}>{item.eyebrow}</span>
+                    <h3 className="story-card-title">{item.title}</h3>
+                    <p className="story-card-body">{item.body}</p>
+                    <div className="btn-row" style={{ gap: '0.4rem', paddingTop: '0.35rem' }}>
+                      {item.tags.map((tag) => (
+                        <span key={tag} className="tag" style={{ fontSize: '0.73rem' }}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
             {/* Interactive Story & Journey Timeline (Option A: Natural Narrative Flow) */}
             <JourneyTimeline
               items={JOURNEY_TIMELINE}
@@ -543,8 +640,8 @@ export default function App() {
             <section className="stack-md">
               <div className="flex-between">
                 <div>
-                  <span className="eyebrow">Core Focus</span>
-                  <h2 className="section-title">How I Lead Across Disciplines</h2>
+                  <span className="eyebrow">Core Capabilities</span>
+                  <h2 className="section-title">How I Deliver Across Disciplines</h2>
                 </div>
               </div>
 
@@ -620,7 +717,7 @@ export default function App() {
                         ))}
                       </div>
                       <div className="flex-between text-accent" style={{ fontSize: '0.86rem', fontWeight: 600, paddingTop: '0.25rem' }}>
-                        <span>Inspect Case Study</span>
+                        <span>Review Case Study</span>
                         <ArrowUpRight size={16} className="icon-shift" />
                       </div>
                     </div>
@@ -779,7 +876,7 @@ export default function App() {
                   Product Builds, AI Pipelines & Strategic Case Studies ({filteredProjects.length})
                 </h1>
                 <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-                  Click any project card to read the full breakdown, solution design, and financial model.
+                  Select any project card to review the executive summary, solution architecture, go-to-market plan, and financial model.
                 </p>
               </div>
 
@@ -858,7 +955,7 @@ export default function App() {
                 <span className="eyebrow">Portfolio Q&amp;A &amp; Job Description Fitter</span>
                 <h1 className="page-title">Ask My Portfolio AI</h1>
                 <p className="text-muted" style={{ fontSize: '0.92rem', marginTop: '0.3rem' }}>
-                  Ask anything about Nitin's story, experience, and {CASE_STUDIES.length} case studies, or paste a full Job Description to check role fit.
+                  Ask any question about Nitin's background, leadership values, and {CASE_STUDIES.length} case studies, or paste a complete Job Description for a structured role-fit assessment.
                 </p>
               </div>
             </div>

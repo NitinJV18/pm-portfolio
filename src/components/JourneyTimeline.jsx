@@ -221,9 +221,9 @@ export default function JourneyTimeline({
         <div>
           <span className="eyebrow">
             <GitBranch size={12} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '0.35rem' }} />
-            Interactive Branch Roadmap • 2019 – 2027
+            Career &amp; Leadership Roadmap • 2019 – 2027
           </span>
-          <h2 className="section-title">My Journey: Past Milestones &amp; Where I Am Today</h2>
+          <h2 className="section-title">Career Progression &amp; Current Focus</h2>
         </div>
 
         <div className="btn-row filter-bar" style={{ gap: '0.4rem' }}>
