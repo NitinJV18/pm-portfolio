@@ -56,7 +56,7 @@ const PILLAR_ICONS = {
 const INITIAL_CHAT_HISTORY = [
   {
     sender: 'ai',
-    text: `Hi there! I'm **Nitin's Portfolio AI Assistant**. Ask me anything about:\n* His **Engineering, Product, Project & Technical Program Management** experience\n* **Agile & OKR delivery** at Amdocs (+25% sprint velocity, 90%+ Sprint Success KPI)\n* His **${CASE_STUDIES.length} projects & case studies** (OpenAI SMB, NVIDIA Rubin, Caterpillar TaaS, Clinical NLP, and more)\n* Education, certifications, or servant-leadership background`
+    text: `Hi there! I'm **Nitin's Portfolio AI Assistant**. Ask me anything about:\n* His **Engineering, Product, Project & Technical Program Management** experience\n* **Agile & OKR delivery** at Amdocs (+25% sprint velocity, 90%+ Sprint Success KPI)\n* His **${CASE_STUDIES.length} projects & case studies** (Ocean View PIL, OpenAI SMB, NVIDIA Rubin, Caterpillar TaaS, Clinical NLP, and more)\n* Education, certifications, or servant-leadership background`
   }
 ];
 

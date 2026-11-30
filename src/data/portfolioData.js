@@ -325,6 +325,84 @@ export const CASE_STUDIES = [
     ]
   },
   {
+    id: 'ocean-view-pil',
+    title: 'Ocean View: Scan-to-Fit Snorkel Ecosystem (PIL)',
+    subtitle: 'B2B2C Face-Scan Fitting App, Modular Mobile Kiosks & Equipment Management Platform',
+    category: 'Product & GTM Strategy',
+    date: 'Fall 2026',
+    organization: 'NC State Product Innovation Lab (Team Snorkel)',
+    role: 'Product Architecture, Technical Specs, Prototyping & Risk/FMEA',
+    heroStats: [
+      { label: 'First Kiosk Set BOM', value: '$15,611 (-$3.4K)' },
+      { label: '3-Kiosk Hardware', value: '$5,858 (-37%)' },
+      { label: 'Mask Prototype BOM', value: '$200.61' },
+      { label: 'US Snorkel Market', value: '7.7M / yr (SFIA)' }
+    ],
+    summary:
+      'Co-designed Ocean View ("Scan once, fit perfectly, snorkel smarter") in NC State\'s Product Innovation Lab—pivoting from a standalone smart mask to a brand-neutral B2B2C face-scan fitting app and 3-module mobile kiosk ecosystem for dive shops, resorts, and cruise excursions. Owned customer-to-technical specification mapping, iterative prototyping, BOM cost engineering (-$3,433 first-set savings), and FMEA risk & privacy governance.',
+    problem: [
+      'Broken One-Size Rental Experience: Vacationers guess mask sizes from dockside bins, driving leaks and fogging (3.8/5 pain severity in team survey, n=30), ruined excursions, and zero digital dive log.',
+      'Operator Workflow & Peak-Day Drag: Dive shops and resort water-sports teams lose staff minutes per guest fitting/swapping gear, manage mismatched size inventory, and face sanitation and loss bottlenecks on peak cruise days (up to 13,000 guests/day).',
+      'Single-Brand White Space: Existing face-scan tools (Cressi MaskFit AR, Oceans Optics) only recommend one manufacturer\'s retail catalog—no brand-neutral fitting, fleet tracking, and check-in workflow existed for rental operators.'
+    ],
+    solutionPillars: [
+      {
+        name: '1. Privacy-First Face-Scan Fitting App',
+        desc: 'Uses smartphone depth sensing for on-device facial measurement (no face images stored; BIPA-aware consent) to match guests to exact mask sizes and issue a scannable pre-check-in code.'
+      },
+      {
+        name: '2. 3-Module Mobile Kiosk Architecture',
+        desc: 'Boat-transportable aluminum kiosk set: Kiosk A (Scan & Fit, $3,422), Kiosk B (4-Size Storage & 48-Port Charging, $1,211), and Kiosk C (RFID Return & Automated Wash, $1,225).'
+      },
+      {
+        name: '3. Modular Smart Mask & Upgrade Ecosystem',
+        desc: 'Prototype built at $200.61 retail BOM (ESP32-S3 MCU, 12MP Sony IMX708 wide POV camera, bone-conduction audio, LoRa/GPS) enabling guest POV photo & marine species-ID upgrades synced on dock return.'
+      },
+      {
+        name: '4. Weighted Pugh Selection & Cost Engineering',
+        desc: 'Scored concepts across Manufacturability (20%), User Satisfaction (30%), Technical Feasibility (25%), and Cost (25%)—advancing ideal fit (3.62), comfort (3.70), and modular storage (4.21) while cutting low-feasibility AR displays (1.82) and motorized mounts.'
+      },
+      {
+        name: '5. FMEA Risk, Sanitation & Competitor Governance',
+        desc: 'Mitigated scan mismatch fallbacks, saltwater ingress, remote kiosk uptime, hygiene turnaround, and biometric compliance—monetizing only anonymized aggregate sizing data for mask OEMs.'
+      }
+    ],
+    gtmStrategy: {
+      headline: '"Scan Once, Fit Perfectly, Snorkel Smarter" — Phased B2B2C Rollout',
+      channels: [
+        {
+          channel: 'Year 1: Regional Independent Operator Pilots',
+          detail: 'Deploy scan-to-fit app + 1 kiosk set (48 sized masks) across 2–3 dive/snorkel operators with discounted 3–6 month pilot pricing to validate check-in time saved, fit rate, and swap reduction.'
+        },
+        {
+          channel: 'Year 2: Regional Rollout & Guest Upgrade Revenue',
+          detail: 'Scale via PADI dive shop networks and DEMA Show buyers; activate paid guest camera & dive-log upgrades with operator revenue sharing.'
+        },
+        {
+          channel: 'Year 3–4+: Resorts, Cruise Private Islands & OEM Insights',
+          detail: 'Expand to resort water-sports teams and cruise private islands (building on kiosk precedents like Celebration Key), add multi-brand mask partners, and launch anonymized aggregate sizing data products.'
+        }
+      ],
+      metrics: 'Tracked via fit success rate, fitting time saved per guest, mask swap/loss reduction, upgrade attach rate, and guest CSAT across 5%–20% cruise/resort snorkel participation.'
+    },
+    financials: {
+      headers: ['Cost / Model Component', 'Prior Estimate', 'Value-Engineered Base', 'Engineering & Business Impact'],
+      rows: [
+        ['Kiosk A — Scan & Fitting', '$6,850+', '$3,422', 'Swapped $5K screen → $672 27" PCAP + manual lockable camera mount'],
+        ['Kiosk B — Storage & 48-Port Charge', 'Off-shelf $3,691+', '$1,211', 'In-house 48-port 5V charging ($450) + 4-size drawer system'],
+        ['Kiosk C — RFID Return & Wash', 'Custom quote', '$1,225', 'Marine 5052 aluminum + UHF RFID ($75) + wash assembly ($600)'],
+        ['Mask Fleet (48 Units @ $203.20)', '$9,754', '$9,754', 'Silicone ($2) + ultra-clear lens ($1.20) + modular electronics ($200)'],
+        ['Total First Kiosk Set (3 Kiosks + 48 Masks)', '$19,044', '$15,611', 'Saved $3,433 (-18%) total; sensitivity modeled $15.4K–$21.3K']
+      ],
+      note: 'Multi-stream B2B2C revenue model: operator app subscription + kiosk purchase/lease, guest camera/species-ID upgrade rev-share, and OEM catalog integration + anonymized aggregate sizing analytics.'
+    },
+    takeaways: [
+      'Translated Voice-of-Customer research (n=30 survey + 4 user interviews) into ranked technical design criteria and weighted Pugh selection matrices.',
+      'Value-engineered the 3-kiosk hardware BOM down by $3,433 (-37% on kiosk hardware) with Low/Base/High and outsourced fabrication sensitivity models.',
+      'Executed a strategic product pivot from standalone hardware to a brand-neutral B2B2C fitting & fleet ecosystem with BIPA-aware privacy-by-design.'
+    ]
+  },
+  {
     id: 'openai-smb',
     title: 'OpenAI: ChatGPT Business — "The Missing Middle"',
     subtitle: 'Product Architecture, Pricing & Embedded GTM Blueprint for the $47B US SMB Market',
