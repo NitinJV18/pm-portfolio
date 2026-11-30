@@ -144,6 +144,39 @@ export default function App() {
     }
   }, [chatHistory, isThinking, activePage, serverStatus, wakeBackend]);
 
+  // Lock background scroll & support Escape key while Case Study modal is open
+  useEffect(() => {
+    if (!activeCaseStudy) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveCaseStudy(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeCaseStudy]);
+
+  const navItems = [
+    { id: 'overview', label: 'Overview', shortLabel: 'Overview', icon: Layers },
+    { id: 'experience', label: 'Experience & Bio', shortLabel: 'Bio', icon: GraduationCap },
+    {
+      id: 'projects',
+      label: `Projects & Case Studies (${CASE_STUDIES.length})`,
+      shortLabel: `Projects (${CASE_STUDIES.length})`,
+      icon: Briefcase
+    },
+    {
+      id: 'certifications',
+      label: `Credentials (${CERTIFICATIONS.length})`,
+      shortLabel: `Certs (${CERTIFICATIONS.length})`,
+      icon: Award
+    },
+    { id: 'ai-assistant', label: 'Ask My Portfolio AI', shortLabel: 'Ask AI', icon: Sparkles, isAi: true }
+  ];
+
   const navigateTo = (pageId) => {
     setActivePage(pageId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -219,43 +252,57 @@ export default function App() {
       {/* Sticky Top Header */}
       <header className="site-header">
         <div className="container header-inner">
-          <div className="brand" onClick={() => navigateTo('overview')}>
-            <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
-            <div>
-              <div className="brand-name">
-                {PROFILE.name}
-                <span className="badge">{PROFILE.credentialsBadge}</span>
+          <div className="header-brand-row">
+            <div className="brand" onClick={() => navigateTo('overview')}>
+              <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
+              <div className="brand-text">
+                <div className="brand-name">
+                  <span>{PROFILE.name}</span>
+                  <span className="badge brand-badge">{PROFILE.credentialsBadge}</span>
+                </div>
+                <div className="brand-role">{PROFILE.role}</div>
               </div>
-              <div className="brand-role">{PROFILE.role}</div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              className="theme-btn theme-btn-compact"
+              title="Toggle Light / Dark Mode"
+              aria-label="Toggle Light or Dark Mode"
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
           </div>
 
-          <nav className="nav-bar">
-            {[
-              { id: 'overview', label: 'Overview', icon: Layers },
-              { id: 'experience', label: 'Experience & Bio', icon: GraduationCap },
-              { id: 'projects', label: `Projects & Case Studies (${CASE_STUDIES.length})`, icon: Briefcase },
-              { id: 'certifications', label: `Credentials (${CERTIFICATIONS.length})`, icon: Award },
-              { id: 'ai-assistant', label: 'Ask My Portfolio AI', icon: Sparkles, isAi: true }
-            ].map((item) => {
+          <nav className="nav-bar" aria-label="Primary navigation">
+            {navItems.map((item) => {
               const Icon = item.icon;
               return (
                 <button
+                  type="button"
                   key={item.id}
                   onClick={() => navigateTo(item.id)}
                   className={`nav-tab ${item.isAi ? 'nav-tab-ai' : ''} ${activePage === item.id ? 'active' : ''}`}
                 >
                   <Icon size={15} />
                   <span>{item.label}</span>
-                  {item.isAi && <span className="ai-live-dot" aria-hidden="true" />}
+                  {item.isAi && (
+                    <span
+                      className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
               );
             })}
 
             <button
+              type="button"
               onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-              className="theme-btn"
+              className="theme-btn theme-btn-desktop"
               title="Toggle Light / Dark Mode"
+              aria-label="Toggle Light or Dark Mode"
             >
               {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
@@ -282,8 +329,8 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="btn-row">
-                <button onClick={() => navigateTo('projects')} className="btn btn-primary">
+              <div className="btn-row hero-actions">
+                <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
                   Explore All {CASE_STUDIES.length} Projects & Case Studies
                   <ChevronRight size={16} />
                 </button>
@@ -682,9 +729,10 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="btn-row" style={{ gap: '0.4rem' }}>
+              <div className="btn-row filter-bar" style={{ gap: '0.4rem' }}>
                 {categories.map((cat) => (
                   <button
+                    type="button"
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
                     className={`nav-tab ${selectedCategory === cat ? 'active' : ''}`}
@@ -725,7 +773,7 @@ export default function App() {
                       {study.summary}
                     </p>
 
-                    <div className="grid-4">
+                    <div className="stats-grid">
                       {study.heroStats.map((st, i) => (
                         <div key={i} className="subcard" style={{ padding: '0.65rem' }}>
                           <div className="text-muted" style={{ fontSize: '0.68rem' }}>{st.label}</div>
@@ -1161,7 +1209,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Quick-Access AI Assistant Launcher */}
+      {/* Floating Quick-Access AI Assistant Launcher (Tablet & Desktop) */}
       {activePage !== 'ai-assistant' && !activeCaseStudy && (
         <button
           type="button"
@@ -1171,21 +1219,50 @@ export default function App() {
         >
           <Sparkles size={16} />
           <span>Ask My Portfolio AI</span>
-          <span className="ai-live-dot" aria-hidden="true" />
+          <span
+            className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+            aria-hidden="true"
+          />
         </button>
       )}
 
+      {/* Fixed Bottom Tab Bar for Mobile Phones */}
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              type="button"
+              key={item.id}
+              onClick={() => navigateTo(item.id)}
+              className={`mobile-nav-item ${item.isAi ? 'mobile-nav-item-ai' : ''} ${activePage === item.id ? 'active' : ''}`}
+            >
+              <span className="mobile-nav-icon">
+                <Icon size={18} />
+                {item.isAi && (
+                  <span
+                    className={`mobile-ai-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+                    aria-hidden="true"
+                  />
+                )}
+              </span>
+              <span className="mobile-nav-label">{item.shortLabel}</span>
+            </button>
+          );
+        })}
+      </nav>
+
       {/* Footer */}
       <footer className="site-footer">
-        <div className="container flex-between">
-          <div>
+        <div className="container footer-inner">
+          <div className="footer-copy">
             © {CURRENT_YEAR} <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong> • {PROFILE.role}
           </div>
-          <div className="btn-row" style={{ gap: '1rem' }}>
+          <div className="footer-links">
             <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">{PROFILE.emailPrimary}</a>
-            <span>•</span>
+            <span className="footer-sep" aria-hidden="true">•</span>
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="meta-link">linkedin.com/in/nitinjv</a>
-            <span>•</span>
+            <span className="footer-sep" aria-hidden="true">•</span>
             <span>CSPO® Certified (ID: {CERTIFICATIONS[0].certId})</span>
           </div>
         </div>
