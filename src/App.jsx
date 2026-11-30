@@ -86,9 +86,9 @@ const LinkedInLogo = ({ size = 16, ...props }) => (
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('nv-portfolio-theme') === 'dark' ? 'dark' : 'light';
+      return localStorage.getItem('nv-portfolio-theme-v2') === 'light' ? 'light' : 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
   const [activePage, setActivePage] = useState('overview');
@@ -99,8 +99,15 @@ export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    const isDark = theme === 'dark';
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.body.style.backgroundColor = isDark ? '#060a14' : '#f4f7fa';
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#0b1120' : '#ffffff');
+    }
     try {
-      localStorage.setItem('nv-portfolio-theme', theme);
+      localStorage.setItem('nv-portfolio-theme-v2', theme);
     } catch {
       // Ignore storage errors in restricted contexts
     }
