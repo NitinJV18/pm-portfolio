@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import {
   Briefcase,
   Award,
@@ -38,6 +38,7 @@ import {
 import ChatMarkdown from './components/ChatMarkdown';
 
 const CURRENT_YEAR = new Date().getFullYear();
+const AI_BACKEND_BASE = 'https://pm-portfolio-backend-1qdk.onrender.com';
 
 const INITIAL_CHAT_HISTORY = [
   {
@@ -79,13 +80,56 @@ export default function App() {
   const [chatQuery, setChatQuery] = useState('');
   const [chatHistory, setChatHistory] = useState(INITIAL_CHAT_HISTORY);
   const [isThinking, setIsThinking] = useState(false);
+  const [serverStatus, setServerStatus] = useState('waking'); // 'waking' | 'ready' | 'offline'
+  const wakeInFlightRef = useRef(false);
   const chatEndRef = useRef(null);
+
+  // Immediately wake up the Render free-tier backend when a visitor lands on the portfolio
+  const wakeBackend = useCallback(async () => {
+    if (wakeInFlightRef.current) return;
+    wakeInFlightRef.current = true;
+    setServerStatus('waking');
+
+    const pingOnce = async () => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 65000);
+      try {
+        const res = await fetch(`${AI_BACKEND_BASE}/`, {
+          method: 'GET',
+          signal: controller.signal
+        });
+        return res.ok;
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    };
+
+    try {
+      let ok = await pingOnce();
+      if (!ok) {
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+        ok = await pingOnce();
+      }
+      setServerStatus(ok ? 'ready' : 'offline');
+    } finally {
+      wakeInFlightRef.current = false;
+    }
+  }, []);
+
+  useEffect(() => {
+    wakeBackend();
+  }, [wakeBackend]);
 
   useEffect(() => {
     if (activePage === 'ai-assistant') {
       chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      if (serverStatus === 'offline') {
+        wakeBackend();
+      }
     }
-  }, [chatHistory, isThinking, activePage]);
+  }, [chatHistory, isThinking, activePage, serverStatus, wakeBackend]);
 
   const navigateTo = (pageId) => {
     setActivePage(pageId);
@@ -119,13 +163,16 @@ export default function App() {
     setIsThinking(true);
 
     try {
-      const response = await fetch('https://pm-portfolio-backend-1qdk.onrender.com/api/chat', {
+      const response = await fetch(`${AI_BACKEND_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: userMsg })
       });
 
       const data = await response.json();
+      if (response.ok) {
+        setServerStatus('ready');
+      }
 
       setChatHistory((prev) => [
         ...prev,
@@ -136,7 +183,7 @@ export default function App() {
         ...prev,
         {
           sender: 'ai',
-          text: 'Error connecting to the AI assistant server. Please try again in a moment.'
+          text: 'The AI server may still be waking up on Render. Please try sending your question again in a few seconds.'
         }
       ]);
     } finally {
@@ -678,10 +725,28 @@ export default function App() {
                   </div>
                 </div>
                 <div className="btn-row" style={{ gap: '0.5rem' }}>
-                  <span className="badge font-mono">
-                    <span className="ai-live-dot" aria-hidden="true" />
-                    Live Proxy
-                  </span>
+                  {serverStatus === 'ready' && (
+                    <span className="badge font-mono">
+                      <span className="ai-live-dot" aria-hidden="true" />
+                      AI Ready
+                    </span>
+                  )}
+                  {serverStatus === 'waking' && (
+                    <span className="badge badge-amber font-mono" title="Render free-tier server is starting up in the background">
+                      <span className="ai-live-dot ai-live-dot-waking" aria-hidden="true" />
+                      Waking up AI...
+                    </span>
+                  )}
+                  {serverStatus === 'offline' && (
+                    <button
+                      type="button"
+                      onClick={wakeBackend}
+                      className="badge badge-amber font-mono"
+                      style={{ cursor: 'pointer' }}
+                    >
+                      Wake AI Server
+                    </button>
+                  )}
                   {chatHistory.length > 1 && (
                     <button
                       type="button"
@@ -730,7 +795,11 @@ export default function App() {
                     <div className="chat-bubble chat-bubble-ai">
                       <span className="chat-sender">Portfolio Assistant</span>
                       <div className="chat-typing">
-                        <span>Thinking</span>
+                        <span>
+                          {serverStatus === 'ready'
+                            ? 'Thinking'
+                            : 'Waking up server & thinking (first reply may take ~30s)'}
+                        </span>
                         <span className="chat-typing-dots" aria-hidden="true">
                           <span />
                           <span />
@@ -789,62 +858,78 @@ export default function App() {
                 <span className="eyebrow">Verified Professional Credentials</span>
                 <h1 className="page-title">Certifications & Product Leadership Credentials</h1>
                 <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-                  Scrum Alliance CSPO®, Aha! Product Management Professional, HRCI®, and SHRM® Engineering Management credentials.
+                  Scrum Alliance CSPO®, Aha! Product Management Professional, and HRCI® / SHRM® dual-accredited Engineering Management credentials.
                 </p>
               </div>
             </div>
 
-            <div className="grid-2">
-              {CERTIFICATIONS.map((cert) => (
-                <div key={cert.id} className="card stack-md" style={{ justifyContent: 'space-between', display: 'flex', flexDirection: 'column' }}>
-                  <div className="stack-md">
-                    <div className="flex-between">
-                      <span className="badge">{cert.provider}</span>
-                      <span className="text-accent" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                        <ShieldCheck size={15} /> {cert.status}
-                      </span>
+            <div className="grid-3">
+              {CERTIFICATIONS.map((cert) => {
+                const verificationIds = cert.certIds || [{ label: null, value: cert.certId }];
+                return (
+                  <div key={cert.id} className="card stack-md" style={{ justifyContent: 'space-between', display: 'flex', flexDirection: 'column' }}>
+                    <div className="stack-md">
+                      <div className="flex-between">
+                        <span className="badge">{cert.provider}</span>
+                        <span className="text-accent" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                          <ShieldCheck size={15} /> {cert.status}
+                        </span>
+                      </div>
+
+                      <h2 style={{ fontSize: '1.15rem', fontWeight: 700 }}>{cert.name}</h2>
+
+                      <div className="grid-2" style={{ gap: '0.75rem' }}>
+                        <div className="subcard">
+                          <div className="text-muted" style={{ fontSize: '0.7rem' }}>Issued On</div>
+                          <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700 }}>{cert.issued}</div>
+                        </div>
+                        <div className="subcard">
+                          <div className="text-muted" style={{ fontSize: '0.7rem' }}>Valid Until</div>
+                          <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700 }}>{cert.validUntil}</div>
+                        </div>
+                      </div>
+
+                      <div className="stack-sm">
+                        <div className="eyebrow">Core Competencies Verified</div>
+                        <div className="btn-row" style={{ gap: '0.4rem' }}>
+                          {cert.skills.map((sk, i) => (
+                            <span key={i} className="tag">{sk}</span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
 
-                    <h2 style={{ fontSize: '1.2rem', fontWeight: 700 }}>{cert.name}</h2>
-
-                    <div className="grid-2" style={{ gap: '0.75rem' }}>
-                      <div className="subcard">
-                        <div className="text-muted" style={{ fontSize: '0.7rem' }}>Issued On</div>
-                        <div className="font-mono" style={{ fontSize: '0.85rem', fontWeight: 700 }}>{cert.issued}</div>
+                    <div className="divider-top stack-sm">
+                      <div className="eyebrow" style={{ marginBottom: 0 }}>
+                        {verificationIds.length > 1 ? 'Verification Certificate IDs' : 'Verification Certificate ID'}
                       </div>
-                      <div className="subcard">
-                        <div className="text-muted" style={{ fontSize: '0.7rem' }}>Valid Until</div>
-                        <div className="font-mono" style={{ fontSize: '0.85rem', fontWeight: 700 }}>{cert.validUntil}</div>
-                      </div>
-                    </div>
-
-                    <div className="stack-sm">
-                      <div className="eyebrow">Core Competencies Verified</div>
-                      <div className="btn-row" style={{ gap: '0.4rem' }}>
-                        {cert.skills.map((sk, i) => (
-                          <span key={i} className="tag">{sk}</span>
-                        ))}
-                      </div>
+                      {verificationIds.map((item) => (
+                        <div key={item.value} className="subcard flex-between" style={{ padding: '0.55rem 0.75rem', gap: '0.5rem', flexWrap: 'nowrap' }}>
+                          <div style={{ minWidth: 0 }}>
+                            {item.label && (
+                              <span className="text-muted font-mono" style={{ display: 'block', fontSize: '0.68rem', fontWeight: 600 }}>
+                                {item.label}
+                              </span>
+                            )}
+                            <code className="font-mono" style={{ fontSize: '0.72rem', wordBreak: 'break-all' }}>
+                              {item.value}
+                            </code>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => copyCertId(item.value)}
+                            className="btn btn-outline"
+                            style={{ padding: '0.3rem 0.55rem', fontSize: '0.75rem', flexShrink: 0 }}
+                            title={`Copy ${item.label ? `${item.label} ` : ''}Certificate ID`}
+                          >
+                            {copiedId === item.value ? <Check size={14} /> : <Copy size={14} />}
+                          </button>
+                        </div>
+                      ))}
                     </div>
                   </div>
-
-                  <div className="divider-top stack-sm">
-                    <div className="eyebrow" style={{ marginBottom: 0 }}>Verification Certificate ID</div>
-                    <div className="subcard flex-between" style={{ padding: '0.6rem 0.85rem' }}>
-                      <code className="font-mono" style={{ fontSize: '0.75rem', wordBreak: 'break-all' }}>
-                        {cert.certId}
-                      </code>
-                      <button
-                        onClick={() => copyCertId(cert.certId)}
-                        className="btn btn-outline"
-                        style={{ padding: '0.3rem 0.6rem', fontSize: '0.75rem' }}
-                      >
-                        {copiedId === cert.certId ? <Check size={14} /> : <Copy size={14} />}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}

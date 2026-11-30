@@ -619,23 +619,23 @@ export const CERTIFICATIONS = [
     skills: ['Strategic Roadmapping', 'OKR & Initiative Alignment', 'Idea Prioritization Scoring', 'Cross-Functional Release Governance']
   },
   {
-    id: 'hrci-em',
+    id: 'em-dual-cert',
     name: 'Tech Career Skills: Moving from Developer to Engineering Manager',
-    provider: 'HR Certification Institute (HRCI®)',
-    certId: '0932fa6f213f7dd2da936f6613430960c3d8cb3ad1a94d52a80853b33018b429',
+    provider: 'HRCI® & SHRM® Dual Accredited',
+    certIds: [
+      { label: 'HRCI®', value: '0932fa6f213f7dd2da936f6613430960c3d8cb3ad1a94d52a80853b33018b429' },
+      { label: 'SHRM®', value: '75fa3eb7f992f41007feade198bb25c31fa8e2fb90836cdcc640fe7f3149a319' }
+    ],
     issued: 'December 11, 2025',
     validUntil: 'No Expiration',
     status: 'Verified Credential',
-    skills: ['Engineering Leadership', 'Technical-to-Manager Transition', 'Team Coaching & Feedback', 'Architecture & Delivery Tradeoffs']
-  },
-  {
-    id: 'shrm-em',
-    name: 'Tech Career Skills: Moving from Developer to Engineering Manager',
-    provider: 'Society for Human Resource Management (SHRM®)',
-    certId: '75fa3eb7f992f41007feade198bb25c31fa8e2fb90836cdcc640fe7f3149a319',
-    issued: 'December 11, 2025',
-    validUntil: 'No Expiration',
-    status: 'Verified Credential',
-    skills: ['People Operations in Tech', 'Organizational Design', 'Performance & KPI Management', 'Conflict Resolution']
+    skills: [
+      'Engineering Leadership',
+      'Technical-to-Manager Transition',
+      'Team Coaching & Feedback',
+      'People Operations & Org Design',
+      'Performance & KPI Management',
+      'Conflict Resolution'
+    ]
   }
 ];

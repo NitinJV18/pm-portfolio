@@ -657,6 +657,24 @@ body {
   background-color: #6ee7b7;
 }
 
+.ai-live-dot-waking {
+  background-color: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+  animation: aiPulseAmber 1.6s infinite;
+}
+
+@keyframes aiPulseAmber {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
 @keyframes aiPulse {
   0% {
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);

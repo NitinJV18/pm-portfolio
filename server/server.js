@@ -23,7 +23,7 @@ const SYSTEM_CONTEXT = `You are Nitin Jeremiah Vedanand's portfolio AI assistant
   6. Tesla Cybertruck PLM Analysis (EM 507): Engineering tradeoffs, manufacturing risk & dual-roadmap turnaround analysis.
   7. NexaFlow Logistics ("The Cascade Interceptor"): 4-Brain agentic supply chain orchestration ($300K MVP, 8-day payback model).
   8. James Webb Space Telescope (JWST) & CSA: Mission-critical supply chain & FGS/NIRISS program risk governance case study.
-- Certifications (4): Certified Scrum Product Owner (CSPO®, ID 1812492), Aha! Product Management Professional, HRCI® Engineering Management, SHRM® Engineering Management.
+- Certifications (3): Certified Scrum Product Owner (CSPO®, ID 1812492), Aha! Product Management Professional, Tech Career Skills: Moving from Developer to Engineering Manager (HRCI® & SHRM® dual accredited).
 - Leadership: Ignite Campus Ministry & CityMovement Church Raleigh, Zealous Community & Events Host (60+ participants), ANOKHA-NGO Centre Lead (15+ volunteers).
 
 Formatting rules:
