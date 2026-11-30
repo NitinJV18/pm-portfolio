@@ -1933,9 +1933,9 @@ input:focus-visible {
     bottom: 0;
     z-index: 46;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.15rem;
-    padding: 0.45rem 0.35rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.1rem;
+    padding: 0.45rem 0.25rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
     background-color: var(--bg-header);
     border-top: 1px solid var(--border-color);
     box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
