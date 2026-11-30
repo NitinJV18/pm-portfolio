@@ -44,7 +44,6 @@ import {
 } from './data/portfolioData';
 import ChatMarkdown from './components/ChatMarkdown';
 import AgentTracePanel from './components/AgentTracePanel';
-import JdFitEvaluator from './components/JdFitEvaluator';
 import CascadeSimulator from './components/CascadeSimulator';
 import FinancialSimulator from './components/FinancialSimulator';
 import JourneyTimeline from './components/JourneyTimeline';
@@ -65,11 +64,11 @@ const FEATURED_STUDY_IDS = ['ocean-view-pil', 'medical-nlp', 'openai-smb', 'cate
 const INITIAL_CHAT_HISTORY = [
   {
     sender: 'ai',
-    text: `Hi! I'm **Nitin's Portfolio Copilot Agent**. Ask me anything about Nitin's background, metrics, or projects—I call live tools to pull verified data, run exact what-if math, and navigate this portfolio for you.\n* Try: *"Show me Ocean View PIL and open its financials"*\n* Try: *"What if OpenAI SMB priced at $49/mo for 750K accounts?"*\n* Want to test Nitin's multi-agent builds? Check out the dedicated **AI Agent Lab** tab!`
+    text: `Hi! I'm **Nitin's Portfolio Copilot Agent**. Ask me anything about Nitin's background, personal story, metrics, or projects—I call live tools to pull verified data, run exact what-if math, and navigate this portfolio for you.\n* Try: *"Show me Ocean View PIL and open its financials"*\n* Try: *"What if OpenAI SMB priced at $49/mo for 750K accounts?"*\n* Try: *"Tell me about Nitin's turning point at Amdocs and his Malaysia experience"*`
   }
 ];
 
-const VALID_PAGES = new Set(['overview', 'experience', 'projects', 'certifications', 'agent-lab', 'ai-assistant']);
+const VALID_PAGES = new Set(['overview', 'experience', 'projects', 'certifications', 'ai-assistant']);
 
 function parseHashRoute() {
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
@@ -167,8 +166,7 @@ export default function App() {
     };
   }, [activePage]);
 
-  // AI Agent Lab & Portfolio Copilot State
-  const [labMode, setLabMode] = useState('jd-evaluator'); // 'jd-evaluator' | 'cascade-swarm'
+  // Portfolio Copilot Agent State
   const [chatQuery, setChatQuery] = useState('');
   const [chatHistory, setChatHistory] = useState(INITIAL_CHAT_HISTORY);
   const [isThinking, setIsThinking] = useState(false);
@@ -282,7 +280,6 @@ export default function App() {
       shortLabel: 'Certs',
       icon: Award
     },
-    { id: 'agent-lab', label: 'AI Agent Lab', shortLabel: 'Agents', icon: Network },
     { id: 'ai-assistant', label: 'Ask My Portfolio AI', shortLabel: 'Ask AI', icon: Sparkles, isAi: true }
   ];
 
@@ -885,18 +882,9 @@ export default function App() {
                 <span className="eyebrow">Tool-Calling Recruiter Copilot • Grounded Q&amp;A</span>
                 <h1 className="page-title">Ask My Portfolio AI</h1>
                 <p className="text-muted" style={{ fontSize: '0.92rem', marginTop: '0.3rem' }}>
-                  Ask anything about Nitin's experience, metrics, or all {CASE_STUDIES.length} case studies—with live tool calling and inspectable traces.
+                  Ask anything about Nitin's experience, personal story, or all {CASE_STUDIES.length} case studies—with live tool calling and inspectable traces.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => navigateTo('agent-lab')}
-                className="btn btn-outline"
-              >
-                <Network size={15} />
-                Explore Multi-Agent Lab
-                <ChevronRight size={14} className="icon-shift" />
-              </button>
             </div>
 
             <div className="card chat-container page-transition">
@@ -1044,93 +1032,6 @@ export default function App() {
                   {isThinking ? 'Running...' : 'Send'}
                 </button>
               </form>
-            </div>
-          </div>
-        )}
-
-        {/* ==================== PAGE 5: AI AGENT LAB (MULTI-AGENT SHOWCASE) ==================== */}
-        {activePage === 'agent-lab' && (
-          <div key="agent-lab" className="ai-page-stack page-transition">
-            <div className="page-header ai-page-header">
-              <div>
-                <span className="eyebrow">Applied Agent Engineering • Multi-Agent Systems &amp; Hybrid Tools</span>
-                <h1 className="page-title">AI Agent Lab</h1>
-                <p className="text-muted" style={{ fontSize: '0.92rem', marginTop: '0.3rem' }}>
-                  Interactive multi-agent workflows demonstrating orchestration, structured JSON scoring, deterministic calculation tools, and guardrails.
-                </p>
-              </div>
-
-              <div className="ai-mode-switcher" role="tablist" aria-label="AI Agent Lab Demos">
-                {[
-                  { id: 'jd-evaluator', label: '1. 3-Agent JD Fit Evaluator', icon: Target },
-                  { id: 'cascade-swarm', label: '2. 4-Brain Supply Chain Swarm', icon: Network }
-                ].map((mode) => {
-                  const ModeIcon = mode.icon;
-                  return (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={labMode === mode.id}
-                      onClick={() => setLabMode(mode.id)}
-                      className={`ai-mode-btn ${labMode === mode.id ? 'active' : ''}`}
-                    >
-                      <ModeIcon size={15} />
-                      <span>{mode.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {labMode === 'jd-evaluator' && (
-              <JdFitEvaluator
-                apiBase={AI_BACKEND_BASE}
-                onOpenStudyById={openStudyById}
-                onServerReady={() => setServerStatus('ready')}
-              />
-            )}
-
-            {labMode === 'cascade-swarm' && (
-              <div className="agent-panel-shell">
-                <CascadeSimulator apiBase={AI_BACKEND_BASE} />
-              </div>
-            )}
-
-            {/* Quick-Launch Strip for Hybrid Neuro-Symbolic Financial Simulators */}
-            <div className="agent-panel-shell">
-              <div className="card stack-sm">
-                <div className="flex-between">
-                  <div>
-                    <span className="eyebrow">Hybrid Neuro-Symbolic Simulators</span>
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>
-                      Interactive Deterministic P&amp;L &amp; BOM Models
-                    </h3>
-                  </div>
-                  <span className="text-muted" style={{ fontSize: '0.82rem' }}>
-                    Exact JS math paired with AI strategic tradeoff analysis
-                  </span>
-                </div>
-                <div className="btn-row" style={{ gap: '0.55rem', paddingTop: '0.25rem' }}>
-                  {[
-                    { id: 'openai-smb', label: 'OpenAI SMB 3-Yr P&L' },
-                    { id: 'caterpillar-taas', label: 'Caterpillar Fleet ARR' },
-                    { id: 'ocean-view-pil', label: 'Ocean View Kiosk BOM' },
-                    { id: 'nexaflow-cascade', label: 'NexaFlow ROI Payback' }
-                  ].map((sim) => (
-                    <button
-                      key={sim.id}
-                      type="button"
-                      onClick={() => openStudyById(sim.id, 'financials')}
-                      className="btn btn-outline"
-                      style={{ padding: '0.5rem 0.9rem', fontSize: '0.82rem' }}
-                    >
-                      {sim.label}
-                      <ArrowUpRight size={14} className="icon-shift" />
-                    </button>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
         )}
