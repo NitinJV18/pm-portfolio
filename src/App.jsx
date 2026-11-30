@@ -23,10 +23,15 @@ import {
   Download,
   Send,
   Heart,
-  RotateCcw
+  RotateCcw,
+  Target,
+  ClipboardCheck,
+  Network,
+  Cpu
 } from 'lucide-react';
 import {
   PROFILE,
+  MANAGEMENT_PILLARS,
   IMPACT_METRICS,
   EDUCATION,
   EXPERIENCE,
@@ -39,19 +44,27 @@ import ChatMarkdown from './components/ChatMarkdown';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const AI_BACKEND_BASE = 'https://pm-portfolio-backend-1qdk.onrender.com';
+const FAVICON_SRC = `${import.meta.env.BASE_URL}favicon.svg`;
+
+const PILLAR_ICONS = {
+  product: Target,
+  project: ClipboardCheck,
+  program: Network,
+  engineering: Cpu
+};
 
 const INITIAL_CHAT_HISTORY = [
   {
     sender: 'ai',
-    text: `Hi there! I'm **Nitin's Portfolio AI Assistant**. Ask me anything about:\n* His **Product & Technical Program Management** experience\n* **Agile & OKR metrics** at Amdocs (+25% sprint velocity, 90%+ Sprint Success KPI)\n* His **${CASE_STUDIES.length} projects & case studies** (OpenAI SMB, NVIDIA Rubin, Caterpillar TaaS, Clinical NLP, and more)\n* Education, certifications, or leadership background`
+    text: `Hi there! I'm **Nitin's Portfolio AI Assistant**. Ask me anything about:\n* His **Engineering, Product, Project & Technical Program Management** experience\n* **Agile & OKR delivery** at Amdocs (+25% sprint velocity, 90%+ Sprint Success KPI)\n* His **${CASE_STUDIES.length} projects & case studies** (OpenAI SMB, NVIDIA Rubin, Caterpillar TaaS, Clinical NLP, and more)\n* Education, certifications, or servant-leadership background`
   }
 ];
 
 const SUGGESTED_PROMPTS = [
-  "Summarize Nitin's PM & Agile impact",
+  'How does Nitin fit EM, PM, Project & TPM roles?',
+  "Summarize Nitin's Agile & delivery metrics",
   'Tell me about the OpenAI SMB case study',
-  'What AI & ML systems has he built?',
-  'Explain his Caterpillar TaaS strategy'
+  'What AI & ML systems has he built?'
 ];
 
 const LinkedInLogo = ({ size = 16, ...props }) => (
@@ -207,7 +220,7 @@ export default function App() {
       <header className="site-header">
         <div className="container header-inner">
           <div className="brand" onClick={() => navigateTo('overview')}>
-            <div className="brand-avatar">NV</div>
+            <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
             <div>
               <div className="brand-name">
                 {PROFILE.name}
@@ -259,7 +272,7 @@ export default function App() {
             <section className="card card-lg stack-md">
               <div>
                 <span className="badge">
-                  Seeking Product Manager, Technical Program Manager & Project Manager Roles
+                  Open to Engineering Manager, Product, Project & Technical Program Manager Roles
                 </span>
                 <h1 className="hero-title">
                   Hi, I’m {PROFILE.shortName} — <span className="hero-highlight">{PROFILE.tagline}</span>
@@ -349,6 +362,44 @@ export default function App() {
               </div>
             </section>
 
+            {/* Engineering Management 4-Pillar Scope */}
+            <section className="stack-md">
+              <div className="flex-between">
+                <div>
+                  <span className="eyebrow">Engineering Management Scope</span>
+                  <h2 className="section-title">Product, Project, Program & Engineering Leadership</h2>
+                </div>
+                <span className="text-muted" style={{ fontSize: '0.82rem' }}>
+                  Bridging engineering execution with cross-functional business outcomes
+                </span>
+              </div>
+
+              <div className="grid-4">
+                {MANAGEMENT_PILLARS.map((pillar) => {
+                  const PillarIcon = PILLAR_ICONS[pillar.id] || Layers;
+                  return (
+                    <div key={pillar.id} className="card pillar-card stack-sm">
+                      <div className="pillar-icon-wrap">
+                        <PillarIcon size={18} />
+                      </div>
+                      <span className="eyebrow" style={{ marginBottom: 0 }}>{pillar.eyebrow}</span>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                        {pillar.title}
+                      </h3>
+                      <p className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.55, flex: 1 }}>
+                        {pillar.summary}
+                      </p>
+                      <div className="btn-row" style={{ gap: '0.35rem', paddingTop: '0.45rem' }}>
+                        {pillar.proof.map((item, idx) => (
+                          <span key={idx} className="tag" style={{ fontSize: '0.7rem' }}>{item}</span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
             {/* Experience & Education Split */}
             <section className="grid-split">
               <div className="card stack-md">
@@ -422,7 +473,7 @@ export default function App() {
                 </div>
 
                 <div className="card stack-md">
-                  <h2 className="section-title">Product, Technical & Analytics Toolkit</h2>
+                  <h2 className="section-title">Engineering, Product, Project & Program Toolkit</h2>
                   {SKILL_GROUPS.map((grp, idx) => (
                     <div key={idx} className="stack-sm">
                       <div className="eyebrow">{grp.title}</div>

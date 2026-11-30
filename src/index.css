@@ -173,6 +173,39 @@ body {
   flex-shrink: 0;
 }
 
+.brand-logo {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.7rem;
+  flex-shrink: 0;
+  display: block;
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.04);
+}
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.pillar-icon-wrap {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.65rem;
+  background-color: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.15rem;
+}
+
 .brand-name {
   font-weight: 700;
   font-size: 0.95rem;

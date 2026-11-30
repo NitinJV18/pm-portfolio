@@ -1,10 +1,10 @@
 export const PROFILE = {
   name: 'Nitin Jeremiah Vedanand',
   shortName: 'Nitin Vedanand',
-  role: 'Product Manager & Technical Program Manager',
+  role: 'Engineering Management • Product, Project & Program Manager',
   credentialsBadge: 'CSPO® • M.E.M. @ NC State (3.9 GPA)',
-  tagline: 'Building human-centered AI products, driving high-velocity Agile teams, and leading with purpose.',
-  bio: 'Master of Engineering Management student at NC State (3.9 GPA) and former Software Engineering Associate at Amdocs. Guided by a servant-leadership mindset, I combine rigorous technical execution with deep empathy for the people who use the products we build.',
+  tagline: 'Bridging engineering execution with Product, Project & Program leadership — building AI systems and high-velocity teams.',
+  bio: 'Master of Engineering Management candidate at NC State (3.9 GPA), CSPO®-certified leader, and former Software Engineering Associate at Amdocs. Guided by servant leadership, I operate at the intersection of Engineering Management, Product Strategy, Project Delivery, and Technical Program Governance—translating technical complexity into measurable business outcomes.',
   location: 'Raleigh, NC',
   phone: '984-382-9995',
   emailPrimary: 'nitinjvedanand@gmail.com',
@@ -14,6 +14,41 @@ export const PROFILE = {
   kaggleUrl: 'https://www.kaggle.com/code/nitinvedanand/eeg-confusion-prediction-full-eda-ml/edit',
   aiSimUrl: 'https://ncsu-camp.onrender.com/'
 };
+
+export const MANAGEMENT_PILLARS = [
+  {
+    id: 'product',
+    eyebrow: '01 · Product Management',
+    title: 'Strategy, Roadmaps & P&L',
+    summary:
+      '0-to-1 product discovery, pricing architecture, GTM strategy, and customer-centric feature ownership backed by financial modeling.',
+    proof: ['CSPO® & Aha! Certified', '$480K Feature Revenue', '$1.21B / $80M Case Models']
+  },
+  {
+    id: 'project',
+    eyebrow: '02 · Project Management',
+    title: 'Agile Delivery & Execution',
+    summary:
+      'End-to-end scope, schedule, sprint predictability, and CI/CD release orchestration across distributed software and mobile teams.',
+    proof: ['+25% Sprint Velocity', '90%+ Sprint Success KPI', '-25% Release Cycles']
+  },
+  {
+    id: 'program',
+    eyebrow: '03 · Program Management',
+    title: 'Cross-Functional Governance',
+    summary:
+      'Multi-pillar roadmap alignment, operational risk compliance, supplier coordination, and Product Lifecycle Management (PLM).',
+    proof: ['3 Product Pillars in 6 Mos', '52+ Clubs Ops & Risk', 'JWST & PLM Governance']
+  },
+  {
+    id: 'engineering',
+    eyebrow: '04 · Engineering Management',
+    title: 'Technical & People Leadership',
+    summary:
+      'Hands-on fluency in AI/ML systems and software architecture paired with servant-led mentoring, coaching, and stakeholder alignment.',
+    proof: ['99% BERT / 98% EEG ML', 'HRCI® & SHRM® Accredited', 'Former SWE @ Amdocs']
+  }
+];
 
 export const IMPACT_METRICS = [
   {
@@ -155,31 +190,39 @@ export const LEADERSHIP = [
 
 export const SKILL_GROUPS = [
   {
-    title: 'Product & Program Management',
+    title: 'Product Management & Strategy',
     items: [
       'GTM Strategy & Roadmapping',
-      'Agile / Scrum (CSPO®)',
+      'Pricing & P&L Financial Modeling',
       'User Journey Mapping',
       'A/B Testing & CSAT Analytics',
       'Market Segmentation',
       'Business Case Development',
-      'Stakeholder Management',
-      'Conflict Resolution',
-      'Product Lifecycle Management (PLM)'
+      'Aha! Roadmaps & Backlog Ownership'
     ]
   },
   {
-    title: 'Technical, Data & AI Stack',
+    title: 'Project, Program & Engineering Management',
+    items: [
+      'Agile / Scrum Delivery (CSPO®)',
+      'Scope, Schedule & Milestone Planning',
+      'OKRs & Sprint Success KPIs',
+      'Cross-Functional Stakeholder Alignment',
+      'Risk & Compliance Governance',
+      'Product Lifecycle Management (PLM)',
+      'Team Coaching & Conflict Resolution'
+    ]
+  },
+  {
+    title: 'Technical, Data & AI Architecture',
     items: [
       'Python & JavaScript / React',
       'Go (Golang)',
       'SQL & Power BI',
-      'Rapid Prototyping & Wireframing',
-      'Salesforce & Azure DevOps',
-      'JIRA & Aha! Roadmaps',
+      'Azure DevOps, JIRA & Salesforce',
       'BERT NLP & MLOps Pipelines',
       'TensorFlow & Scikit-Learn',
-      'Capacitor Mobile & CI/CD'
+      'Rapid Prototyping & Capacitor CI/CD'
     ]
   }
 ];
