@@ -426,10 +426,10 @@ export default function App() {
                 {IMPACT_METRICS.map((m, idx) => (
                   <div key={idx} className="subcard metric-card">
                     <div className="metric-value">{m.value}</div>
-                    <div style={{ fontWeight: 700, fontSize: '0.88rem', marginTop: '0.2rem' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.94rem', marginTop: '0.35rem' }}>
                       {m.label}
                     </div>
-                    <div className="text-muted" style={{ fontSize: '0.76rem', marginTop: '0.15rem' }}>
+                    <div className="text-muted" style={{ fontSize: '0.82rem', marginTop: '0.2rem', lineHeight: 1.45 }}>
                       {m.sub}
                     </div>
                   </div>
@@ -455,15 +455,15 @@ export default function App() {
                         <PillarIcon size={18} />
                       </div>
                       <span className="eyebrow" style={{ marginBottom: 0 }}>{pillar.eyebrow}</span>
-                      <h3 style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                      <h3 style={{ fontSize: '1.04rem', fontWeight: 700, color: 'var(--text-main)' }}>
                         {pillar.title}
                       </h3>
-                      <p className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.5, flex: 1 }}>
+                      <p className="text-secondary" style={{ fontSize: '0.88rem', lineHeight: 1.6, flex: 1 }}>
                         {pillar.summary}
                       </p>
-                      <div className="btn-row" style={{ gap: '0.35rem', paddingTop: '0.35rem' }}>
+                      <div className="btn-row" style={{ gap: '0.4rem', paddingTop: '0.4rem' }}>
                         {pillar.proof.map((item, idx) => (
-                          <span key={idx} className="tag" style={{ fontSize: '0.7rem' }}>{item}</span>
+                          <span key={idx} className="tag" style={{ fontSize: '0.74rem' }}>{item}</span>
                         ))}
                       </div>
                     </div>
@@ -484,7 +484,7 @@ export default function App() {
                     type="button"
                     onClick={() => navigateTo('experience')}
                     className="btn btn-outline"
-                    style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem' }}
+                    style={{ padding: '0.45rem 0.85rem', fontSize: '0.82rem' }}
                   >
                     Full Bio & Resume <ChevronRight size={14} />
                   </button>
@@ -492,21 +492,21 @@ export default function App() {
 
                 <div className="stack-sm">
                   {EXPERIENCE.map((exp) => (
-                    <div key={exp.id} className="subcard stack-sm" style={{ padding: '0.9rem 1rem' }}>
+                    <div key={exp.id} className="subcard stack-sm" style={{ padding: '1.05rem 1.15rem' }}>
                       <div className="flex-between">
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                          <div style={{ fontWeight: 700, fontSize: '0.98rem', lineHeight: 1.35 }}>
                             {exp.role} <span className="text-accent">@ {exp.company}</span>
                           </div>
-                          <div className="text-muted" style={{ fontSize: '0.76rem' }}>
+                          <div className="text-muted" style={{ fontSize: '0.82rem', marginTop: '0.15rem' }}>
                             {exp.type}
                           </div>
                         </div>
-                        <span className="tag font-mono" style={{ fontSize: '0.72rem' }}>{exp.period}</span>
+                        <span className="tag font-mono" style={{ fontSize: '0.75rem' }}>{exp.period}</span>
                       </div>
-                      <div className="btn-row" style={{ gap: '0.35rem' }}>
+                      <div className="btn-row" style={{ gap: '0.4rem' }}>
                         {exp.metrics.map((metric, mIdx) => (
-                          <span key={mIdx} className="badge font-mono" style={{ fontSize: '0.68rem' }}>
+                          <span key={mIdx} className="badge font-mono" style={{ fontSize: '0.72rem' }}>
                             {metric}
                           </span>
                         ))}
@@ -524,17 +524,17 @@ export default function App() {
                   </div>
                   <div className="stack-sm">
                     {EDUCATION.map((edu, idx) => (
-                      <div key={idx} className="subcard stack-sm" style={{ padding: '0.9rem 1rem' }}>
+                      <div key={idx} className="subcard stack-sm" style={{ padding: '1.05rem 1.15rem' }}>
                         <div className="flex-between">
                           <div>
-                            <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{edu.school}</div>
-                            <div className="text-accent" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                            <div style={{ fontWeight: 700, fontSize: '0.98rem', lineHeight: 1.35 }}>{edu.school}</div>
+                            <div className="text-accent" style={{ fontSize: '0.86rem', fontWeight: 600, marginTop: '0.15rem' }}>
                               {edu.degree}
                             </div>
                           </div>
                           <span className="badge font-mono">GPA: {edu.gpa}</span>
                         </div>
-                        <div className="text-muted font-mono" style={{ fontSize: '0.74rem' }}>
+                        <div className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
                           {edu.period} • {edu.location}
                         </div>
                       </div>
@@ -542,24 +542,24 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="card stack-sm">
+                <div className="card stack-md">
                   <div className="flex-between">
-                    <h2 className="section-title" style={{ fontSize: '1.1rem' }}>Core Toolkit</h2>
+                    <h2 className="section-title" style={{ fontSize: '1.15rem' }}>Core Toolkit</h2>
                     <button
                       type="button"
                       onClick={() => navigateTo('certifications')}
                       className="meta-link"
-                      style={{ fontSize: '0.78rem', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}
+                      style={{ fontSize: '0.82rem', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}
                     >
-                      {CERTIFICATIONS.length} Credentials <ChevronRight size={13} />
+                      {CERTIFICATIONS.length} Credentials <ChevronRight size={14} />
                     </button>
                   </div>
                   {SKILL_GROUPS.map((grp, idx) => (
-                    <div key={idx} className="stack-sm" style={{ gap: '0.4rem' }}>
+                    <div key={idx} className="stack-sm" style={{ gap: '0.5rem' }}>
                       <div className="eyebrow" style={{ marginBottom: 0 }}>{grp.title}</div>
-                      <div className="btn-row" style={{ gap: '0.35rem' }}>
+                      <div className="btn-row" style={{ gap: '0.45rem' }}>
                         {grp.items.slice(0, 5).map((skill, sIdx) => (
-                          <span key={sIdx} className="tag" style={{ fontSize: '0.72rem' }}>{skill}</span>
+                          <span key={sIdx} className="tag" style={{ fontSize: '0.76rem' }}>{skill}</span>
                         ))}
                       </div>
                     </div>
@@ -593,30 +593,30 @@ export default function App() {
                     <div className="stack-sm">
                       <div className="flex-between">
                         <span className="badge">{study.category}</span>
-                        <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                        <span className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
                           {study.date}
                         </span>
                       </div>
-                      <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginTop: '0.15rem' }}>
+                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, lineHeight: 1.32, marginTop: '0.2rem' }}>
                         {study.title}
                       </h3>
-                      <p className="text-secondary line-clamp-2" style={{ fontSize: '0.84rem' }}>
+                      <p className="text-secondary line-clamp-2" style={{ fontSize: '0.92rem', lineHeight: 1.6 }}>
                         {study.summary}
                       </p>
                     </div>
 
                     <div className="divider-top stack-sm">
-                      <div className="grid-2" style={{ gap: '0.5rem' }}>
+                      <div className="grid-2" style={{ gap: '0.65rem' }}>
                         {study.heroStats.slice(0, 2).map((st, idx) => (
-                          <div key={idx} className="subcard" style={{ padding: '0.6rem' }}>
-                            <div className="text-muted" style={{ fontSize: '0.68rem' }}>{st.label}</div>
-                            <div className="font-mono" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                          <div key={idx} className="subcard" style={{ padding: '0.75rem 0.85rem' }}>
+                            <div className="text-muted" style={{ fontSize: '0.74rem' }}>{st.label}</div>
+                            <div className="font-mono" style={{ fontSize: '0.86rem', fontWeight: 700, marginTop: '0.2rem' }}>
                               {st.value}
                             </div>
                           </div>
                         ))}
                       </div>
-                      <div className="flex-between text-accent" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                      <div className="flex-between text-accent" style={{ fontSize: '0.86rem', fontWeight: 600, paddingTop: '0.25rem' }}>
                         <span>Inspect Case Study</span>
                         <ArrowUpRight size={16} className="icon-shift" />
                       </div>
@@ -681,7 +681,7 @@ export default function App() {
                       <span className="tag font-mono">{exp.period}</span>
                     </div>
 
-                    <ul className="stack-sm text-secondary" style={{ paddingLeft: '1.2rem', fontSize: '0.9rem' }}>
+                    <ul className="stack-sm text-secondary" style={{ paddingLeft: '1.25rem', fontSize: '0.94rem', lineHeight: 1.68 }}>
                       {exp.highlights.map((h, i) => (
                         <li key={i}>{h}</li>
                       ))}
@@ -734,11 +734,11 @@ export default function App() {
                 {LEADERSHIP.map((item, idx) => (
                   <div key={idx} className="card stack-sm">
                     <span className="eyebrow">{item.period}</span>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>{item.role}</h3>
-                    <div className="text-muted" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>{item.role}</h3>
+                    <div className="text-muted" style={{ fontSize: '0.84rem', fontWeight: 600 }}>
                       {item.org}
                     </div>
-                    <p className="text-secondary" style={{ fontSize: '0.85rem' }}>
+                    <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>
                       {item.detail}
                     </p>
                   </div>
@@ -796,21 +796,21 @@ export default function App() {
                     </div>
 
                     <div>
-                      <h2 style={{ fontSize: '1.2rem', fontWeight: 700 }}>{study.title}</h2>
-                      <p className="text-muted" style={{ fontSize: '0.82rem', marginTop: '0.2rem' }}>
+                      <h2 style={{ fontSize: '1.22rem', fontWeight: 700, lineHeight: 1.32 }}>{study.title}</h2>
+                      <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.3rem', lineHeight: 1.5 }}>
                         {study.subtitle}
                       </p>
                     </div>
 
-                    <p className="text-secondary" style={{ fontSize: '0.88rem' }}>
+                    <p className="text-secondary" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>
                       {study.summary}
                     </p>
 
                     <div className="stats-grid">
                       {study.heroStats.map((st, i) => (
-                        <div key={i} className="subcard" style={{ padding: '0.65rem' }}>
-                          <div className="text-muted" style={{ fontSize: '0.68rem' }}>{st.label}</div>
-                          <div className="font-mono" style={{ fontSize: '0.78rem', fontWeight: 700, marginTop: '0.2rem' }}>
+                        <div key={i} className="subcard" style={{ padding: '0.75rem 0.85rem' }}>
+                          <div className="text-muted" style={{ fontSize: '0.73rem' }}>{st.label}</div>
+                          <div className="font-mono" style={{ fontSize: '0.84rem', fontWeight: 700, marginTop: '0.2rem' }}>
                             {st.value}
                           </div>
                         </div>
@@ -818,12 +818,12 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="divider-top flex-between" style={{ fontSize: '0.8rem' }}>
+                  <div className="divider-top flex-between" style={{ fontSize: '0.85rem' }}>
                     <span className="text-muted">
                       My Role: <strong style={{ color: 'var(--text-main)' }}>{study.role}</strong>
                     </span>
                     <span className="text-accent" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                      Open Full Case Study <ChevronRight size={15} />
+                      Open Full Case Study <ChevronRight size={15} className="icon-shift" />
                     </span>
                   </div>
                 </div>
@@ -1119,16 +1119,16 @@ export default function App() {
               {modalTab === 'summary' && (
                 <div key="summary" className="stack-md modal-tab-panel">
                   <div className="subcard stack-sm">
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Executive Summary</h3>
-                    <p className="text-secondary" style={{ fontSize: '0.88rem' }}>{activeCaseStudy.summary}</p>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>Executive Summary</h3>
+                    <p className="text-secondary" style={{ fontSize: '0.94rem', lineHeight: 1.68 }}>{activeCaseStudy.summary}</p>
                   </div>
 
                   <div className="stack-sm">
-                    <h3 className="section-title" style={{ fontSize: '1rem' }}>
+                    <h3 className="section-title" style={{ fontSize: '1.05rem' }}>
                       <AlertTriangle size={17} className="text-accent" /> Problem Statement & Structural Constraints
                     </h3>
                     {activeCaseStudy.problem.map((prob, idx) => (
-                      <div key={idx} className="subcard" style={{ fontSize: '0.86rem' }}>
+                      <div key={idx} className="subcard" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>
                         <strong className="font-mono text-accent">0{idx + 1}. </strong>
                         <span className="text-secondary">{prob}</span>
                       </div>
@@ -1136,12 +1136,12 @@ export default function App() {
                   </div>
 
                   <div className="stack-sm">
-                    <h3 className="section-title" style={{ fontSize: '1rem' }}>
+                    <h3 className="section-title" style={{ fontSize: '1.05rem' }}>
                       <CheckCircle2 size={17} className="text-accent" /> Key Product & Program Takeaways
                     </h3>
                     <div className="grid-3">
                       {activeCaseStudy.takeaways.map((tk, idx) => (
-                        <div key={idx} className="subcard" style={{ fontSize: '0.82rem' }}>
+                        <div key={idx} className="subcard" style={{ fontSize: '0.88rem', lineHeight: 1.6 }}>
                           {tk}
                         </div>
                       ))}
@@ -1155,8 +1155,8 @@ export default function App() {
                   {activeCaseStudy.solutionPillars.map((pillar, idx) => (
                     <div key={idx} className="subcard stack-sm">
                       <span className="eyebrow">Pillar 0{idx + 1}</span>
-                      <h4 style={{ fontSize: '0.98rem', fontWeight: 700 }}>{pillar.name}</h4>
-                      <p className="text-secondary" style={{ fontSize: '0.84rem' }}>{pillar.desc}</p>
+                      <h4 style={{ fontSize: '1.02rem', fontWeight: 700 }}>{pillar.name}</h4>
+                      <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>{pillar.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1166,15 +1166,15 @@ export default function App() {
                 <div key="gtm" className="stack-md modal-tab-panel">
                   <div className="subcard stack-sm">
                     <span className="eyebrow">Core Execution Thesis</span>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>{activeCaseStudy.gtmStrategy.headline}</h3>
-                    <p className="text-secondary" style={{ fontSize: '0.86rem' }}>{activeCaseStudy.gtmStrategy.metrics}</p>
+                    <h3 style={{ fontSize: '1.12rem', fontWeight: 700 }}>{activeCaseStudy.gtmStrategy.headline}</h3>
+                    <p className="text-secondary" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>{activeCaseStudy.gtmStrategy.metrics}</p>
                   </div>
 
                   <div className="stack-sm">
                     {activeCaseStudy.gtmStrategy.channels.map((ch, idx) => (
                       <div key={idx} className="subcard stack-sm">
-                        <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{ch.channel}</div>
-                        <p className="text-secondary" style={{ fontSize: '0.84rem' }}>{ch.detail}</p>
+                        <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{ch.channel}</div>
+                        <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>{ch.detail}</p>
                       </div>
                     ))}
                   </div>
