@@ -590,6 +590,20 @@ input:focus-visible {
   color: var(--primary-text);
 }
 
+.faith-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.faith-note strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
 .metric-value {
   font-family: 'JetBrains Mono', monospace;
   font-size: 1.5rem;

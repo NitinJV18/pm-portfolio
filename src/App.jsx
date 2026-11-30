@@ -22,6 +22,7 @@ import {
   Users,
   Download,
   Send,
+  Heart,
   RotateCcw,
   Target,
   ClipboardCheck,
@@ -377,6 +378,13 @@ export default function App() {
                 <a href={`tel:${PROFILE.phone}`} className="meta-link">
                   <Phone size={14} /> {PROFILE.phone}
                 </a>
+              </div>
+
+              <div className="faith-note">
+                <Heart size={14} className="text-accent" style={{ flexShrink: 0 }} />
+                <span>
+                  Student leader at <strong>Ignite Campus Ministry</strong> · Young adult leader &amp; worship team member at <strong>CityMovement Church Raleigh</strong>
+                </span>
               </div>
 
               <div className="grid-4 divider-top">
