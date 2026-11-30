@@ -1011,12 +1011,12 @@ export default function App() {
                 <span className="eyebrow">Verified Professional Credentials</span>
                 <h1 className="page-title">Certifications & Product Leadership Credentials</h1>
                 <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-                  Scrum Alliance CSPO®, Aha! Product Management Professional, and HRCI® / SHRM® dual-accredited Engineering Management credentials.
+                  NC State Shelton Leadership Center, Scrum Alliance CSPO®, Aha! Product Management Professional, and HRCI® / SHRM® dual-accredited Engineering Management credentials.
                 </p>
               </div>
             </div>
 
-            <div className="grid-3 stagger-grid">
+            <div className="grid-2 stagger-grid">
               {CERTIFICATIONS.map((cert) => {
                 const verificationIds = cert.certIds || [{ label: null, value: cert.certId }];
                 return (
@@ -1029,22 +1029,48 @@ export default function App() {
                         </span>
                       </div>
 
-                      <h2 style={{ fontSize: '1.15rem', fontWeight: 700 }}>{cert.name}</h2>
+                      <div className="stack-sm" style={{ gap: '0.35rem' }}>
+                        <h2 style={{ fontSize: '1.18rem', fontWeight: 700, lineHeight: 1.32 }}>{cert.name}</h2>
+                        {cert.summary && (
+                          <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.6 }}>
+                            {cert.summary}
+                          </p>
+                        )}
+                      </div>
 
                       <div className="grid-2" style={{ gap: '0.75rem' }}>
                         <div className="subcard">
-                          <div className="text-muted" style={{ fontSize: '0.7rem' }}>Issued On</div>
-                          <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700 }}>{cert.issued}</div>
+                          <div className="text-muted" style={{ fontSize: '0.72rem' }}>Completed / Issued</div>
+                          <div className="font-mono" style={{ fontSize: '0.84rem', fontWeight: 700, marginTop: '0.15rem' }}>{cert.issued}</div>
                         </div>
                         <div className="subcard">
-                          <div className="text-muted" style={{ fontSize: '0.7rem' }}>Valid Until</div>
-                          <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700 }}>{cert.validUntil}</div>
+                          <div className="text-muted" style={{ fontSize: '0.72rem' }}>Valid Until</div>
+                          <div className="font-mono" style={{ fontSize: '0.84rem', fontWeight: 700, marginTop: '0.15rem' }}>{cert.validUntil}</div>
                         </div>
                       </div>
 
+                      {Array.isArray(cert.modules) && cert.modules.length > 0 && (
+                        <div className="stack-sm">
+                          <div className="eyebrow" style={{ marginBottom: 0 }}>4 Completed Workshop Modules</div>
+                          <div className="stack-sm" style={{ gap: '0.5rem' }}>
+                            {cert.modules.map((mod, mIdx) => (
+                              <div key={mIdx} className="subcard" style={{ padding: '0.75rem 0.9rem' }}>
+                                <div style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--text-main)' }}>
+                                  <span className="font-mono text-accent">0{mIdx + 1}. </span>
+                                  {mod.title}
+                                </div>
+                                <div className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.5, marginTop: '0.2rem' }}>
+                                  {mod.detail}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
                       <div className="stack-sm">
                         <div className="eyebrow">Core Competencies Verified</div>
-                        <div className="btn-row" style={{ gap: '0.4rem' }}>
+                        <div className="btn-row" style={{ gap: '0.45rem' }}>
                           {cert.skills.map((sk, i) => (
                             <span key={i} className="tag">{sk}</span>
                           ))}
@@ -1053,8 +1079,37 @@ export default function App() {
                     </div>
 
                     <div className="divider-top stack-sm">
+                      {(cert.programUrl || cert.postUrl) && (
+                        <div className="btn-row" style={{ gap: '0.55rem' }}>
+                          {cert.postUrl && (
+                            <a
+                              href={cert.postUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="btn btn-outline"
+                              style={{ padding: '0.45rem 0.85rem', fontSize: '0.8rem' }}
+                            >
+                              <LinkedInLogo size={14} />
+                              LinkedIn Reflection
+                              <ArrowUpRight size={13} />
+                            </a>
+                          )}
+                          {cert.programUrl && (
+                            <a
+                              href={cert.programUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="btn btn-outline"
+                              style={{ padding: '0.45rem 0.85rem', fontSize: '0.8rem' }}
+                            >
+                              Program Overview
+                              <ExternalLink size={13} />
+                            </a>
+                          )}
+                        </div>
+                      )}
                       <div className="eyebrow" style={{ marginBottom: 0 }}>
-                        {verificationIds.length > 1 ? 'Verification Certificate IDs' : 'Verification Certificate ID'}
+                        {verificationIds.length > 1 ? 'Verification Certificate IDs' : 'Verification Credential'}
                       </div>
                       {verificationIds.map((item) => (
                         <div key={item.value} className="subcard flex-between" style={{ padding: '0.55rem 0.75rem', gap: '0.5rem', flexWrap: 'nowrap' }}>
@@ -1064,7 +1119,7 @@ export default function App() {
                                 {item.label}
                               </span>
                             )}
-                            <code className="font-mono" style={{ fontSize: '0.72rem', wordBreak: 'break-all' }}>
+                            <code className="font-mono" style={{ fontSize: '0.74rem', wordBreak: 'break-all' }}>
                               {item.value}
                             </code>
                           </div>
@@ -1331,7 +1386,7 @@ export default function App() {
             <span className="footer-sep" aria-hidden="true">•</span>
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="meta-link">linkedin.com/in/nitinjv</a>
             <span className="footer-sep" aria-hidden="true">•</span>
-            <span>CSPO® Certified (ID: {CERTIFICATIONS[0].certId})</span>
+            <span>CSPO® Certified (ID: {CERTIFICATIONS.find((c) => c.id === 'cspo')?.certId})</span>
           </div>
         </div>
       </footer>

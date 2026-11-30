@@ -134,7 +134,7 @@ export const JOURNEY_TIMELINE = [
   {
     id: 'ministry-lead',
     period: '2025 – Present',
-    shortDate: 'Present',
+    shortDate: '2025',
     shortTitle: 'Ignite & Church',
     track: 'leadership',
     trackLabel: 'Leadership',
@@ -145,6 +145,21 @@ export const JOURNEY_TIMELINE = [
     story:
       'Living out values rooted in my Christian faith—empathy, forgiveness, integrity, and going the extra mile—as a student leader at Ignite Campus Ministry and young adult leader & worship team member at CityMovement Church Raleigh.',
     highlights: ['Ignite Campus Ministry', 'CityMovement Raleigh', 'Servant Leadership']
+  },
+  {
+    id: 'shelton-lead',
+    period: 'March 2026',
+    shortDate: 'Mar 2026',
+    shortTitle: 'Shelton Center',
+    track: 'leadership',
+    trackLabel: 'Leadership',
+    chapter: 'Values-Based Leadership',
+    accent: true,
+    title: 'Graduated: Thriving in Interdisciplinary Teams Workshop Series',
+    org: 'Shelton Leadership Center — NC State University • Raleigh, NC',
+    story:
+      'Completed the 4-module hands-on leadership series practicing the people skills that make cross-functional teams work: aligning engineering strengths with diverse roles, building psychologically safe team cultures, collaborating ethically, and translating technical jargon for stakeholders with cultural humility.',
+    highlights: ['4-Module Certificate', 'Psychological Safety', 'Stakeholder Translation']
   }
 ];
 
@@ -853,6 +868,43 @@ export const CASE_STUDIES = [
 ];
 
 export const CERTIFICATIONS = [
+  {
+    id: 'shelton-interdisciplinary',
+    name: 'Thriving in Interdisciplinary Teams Workshop Series',
+    provider: 'Shelton Leadership Center — NC State University',
+    certId: 'NC State Shelton Leadership Center Graduate',
+    issued: 'March 2026',
+    validUntil: 'No Expiration',
+    status: 'Graduated & Verified',
+    programUrl: 'https://sheltonleadership.ncsu.edu/thriving-in-interdisciplinary-teams-workshop-series/',
+    postUrl: 'https://lnkd.in/p/egMFc8hh',
+    summary:
+      'Hands-on 4-module values-based leadership program practicing the people skills that make cross-functional engineering and business teams succeed.',
+    modules: [
+      {
+        title: 'Defining My Contributions',
+        detail: 'Aligned personal values and engineering strengths with team roles while recognizing diverse peer expertise.'
+      },
+      {
+        title: 'Building Interdisciplinary Team Culture',
+        detail: 'Counteracted disciplinary assumptions to foster psychological safety and empower every voice.'
+      },
+      {
+        title: 'Collaborating Ethically',
+        detail: 'Justified ethical team standards and articulated project purpose through culturally relevant communication.'
+      },
+      {
+        title: 'Engaging Communities',
+        detail: 'Practiced cultural humility and translated complex technical jargon into shared stakeholder language.'
+      }
+    ],
+    skills: [
+      'Values-Based Leadership',
+      'Psychological Safety & Culture',
+      'Ethical Cross-Functional Collaboration',
+      'Technical Jargon Translation & Cultural Humility'
+    ]
+  },
   {
     id: 'cspo',
     name: 'Certified Scrum Product Owner® (CSPO®)',

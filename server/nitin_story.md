@@ -17,5 +17,12 @@ Nitin's leadership style is deeply shaped by his **Christian faith**. Rather tha
 
 In Raleigh, he actively lives out this servant-leadership foundation as a **student leader at Ignite Campus Ministry** and a **young adult leader & worship team member at CityMovement Church Raleigh**. Earlier at VIT, he also led 15+ volunteers as **Centre Lead at ANOKHA-NGO**, running weekly education sessions for underprivileged students.
 
-## 4. What Excites Nitin Next: Global Impact
+## 4. Values-Based Interdisciplinary Leadership (Shelton Leadership Center — March 2026)
+In **March 2026**, Nitin graduated from the **Thriving in Interdisciplinary Teams Workshop Series** hosted by the **Shelton Leadership Center at NC State**. Recognizing that *"technical expertise is only half the battle,"* he completed four hands-on modules sharpening the human leadership skills that make cross-functional teams succeed:
+1. **Defining My Contributions to an Interdisciplinary Team:** Aligning personal values and engineering strengths with team roles while recognizing diverse peer expertise.
+2. **Building an Interdisciplinary Team Culture:** Fostering psychological safety and counteracting disciplinary assumptions so every voice feels empowered to speak up.
+3. **Collaborating Ethically in Interdisciplinary Teams:** Justifying ethical team standards and articulating purpose through inspirational, culturally relevant communication.
+4. **Engaging Communities with Interdisciplinary Teams:** Practicing cultural humility and translating complex technical jargon into a common vocabulary diverse stakeholders can understand.
+
+## 5. What Excites Nitin Next: Global Impact
 What genuinely energizes Nitin for his next chapter is **global impact—building anything that meaningfully makes a person's life better**. Whether operating as an **Engineering Manager**, **Product Manager**, **Project Manager**, or **Technical Program Manager (TPM)**, he thrives at the intersection of human-centered AI/technology, sound business economics, and high-trust team culture.

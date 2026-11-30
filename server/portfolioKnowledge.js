@@ -128,6 +128,21 @@ const PORTFOLIO_KNOWLEDGE = {
 
   certifications: [
     {
+      id: 'shelton-interdisciplinary',
+      name: 'Thriving in Interdisciplinary Teams Workshop Series',
+      provider: 'Shelton Leadership Center — NC State University',
+      issued: 'March 2026',
+      certId: 'NC State Shelton Leadership Center Graduate',
+      validUntil: 'No Expiration',
+      tracks: ['engineering', 'product', 'project', 'program'],
+      modules: [
+        'Defining My Contributions to an Interdisciplinary Team (aligning personal values & engineering strengths with team roles)',
+        'Building an Interdisciplinary Team Culture (psychological safety & counteracting disciplinary assumptions)',
+        'Collaborating Ethically in Interdisciplinary Teams (ethical team standards & inspirational, culturally relevant communication)',
+        'Engaging Communities with Interdisciplinary Teams (cultural humility & translating technical jargon into shared stakeholder language)'
+      ]
+    },
+    {
       id: 'cspo',
       name: 'Certified Scrum Product Owner (CSPO)',
       provider: 'Scrum Alliance',
