@@ -42,6 +42,10 @@ import {
   CERTIFICATIONS
 } from './data/portfolioData';
 import ChatMarkdown from './components/ChatMarkdown';
+import AgentTracePanel from './components/AgentTracePanel';
+import JdFitEvaluator from './components/JdFitEvaluator';
+import CascadeSimulator from './components/CascadeSimulator';
+import FinancialSimulator from './components/FinancialSimulator';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const AI_BACKEND_BASE = 'https://pm-portfolio-backend-1qdk.onrender.com';
@@ -59,7 +63,7 @@ const FEATURED_STUDY_IDS = ['ocean-view-pil', 'medical-nlp', 'openai-smb', 'cate
 const INITIAL_CHAT_HISTORY = [
   {
     sender: 'ai',
-    text: `Hi there! I'm **Nitin's Portfolio AI Assistant**. Ask me anything about:\n* His **Engineering, Product, Project & Technical Program Management** experience\n* **Agile & OKR delivery** at Amdocs (+25% sprint velocity, 90%+ Sprint Success KPI)\n* His **${CASE_STUDIES.length} projects & case studies** (Ocean View PIL, OpenAI SMB, NVIDIA Rubin, Caterpillar TaaS, Clinical NLP, and more)\n* Education, certifications, or servant-leadership background`
+    text: `Hi! I'm **Nitin's Tool-Using Portfolio Copilot Agent**. Unlike a plain chatbot, I call live tools to query verified portfolio data, run deterministic P&L simulations, and even control this website UI for you.\n* Ask me to **open any case study** (e.g., *"Show me Ocean View PIL and open its financials"*)\n* Test **"what-if" pricing & ROI math** (e.g., *"What if OpenAI SMB priced at $49/mo?"*)\n* Or switch modes above to run the **3-Agent JD Fit Evaluator** or **4-Brain Supply Chain Swarm**`
   }
 ];
 
@@ -83,10 +87,10 @@ function parseHashRoute() {
 }
 
 const SUGGESTED_PROMPTS = [
-  'Evaluate Nitin for a PM, TPM, Project & EM role',
-  'Tell me about Ocean View (NC State PIL)',
-  "Summarize Nitin's Agile & delivery metrics at Amdocs",
-  'Walk through the OpenAI SMB & Caterpillar TaaS models'
+  'Show me Ocean View PIL and open its financials',
+  'What if OpenAI SMB priced at $49/mo for 750K accounts?',
+  "Summarize Nitin's evidence for an Engineering Manager role",
+  "Explain Nitin's Agile & OKR impact at Amdocs"
 ];
 
 const LinkedInLogo = ({ size = 16, ...props }) => (
@@ -162,6 +166,7 @@ export default function App() {
   }, [activePage]);
 
   // Ask Portfolio AI Assistant State (Connected to Render Backend Proxy)
+  const [aiMode, setAiMode] = useState('copilot'); // 'copilot' | 'jd-evaluator' | 'cascade-swarm'
   const [chatQuery, setChatQuery] = useState('');
   const [chatHistory, setChatHistory] = useState(INITIAL_CHAT_HISTORY);
   const [isThinking, setIsThinking] = useState(false);
@@ -216,15 +221,25 @@ export default function App() {
     }
   }, [chatHistory, isThinking, activePage, serverStatus, wakeBackend]);
 
-  const openCaseStudy = useCallback((study) => {
+  const openCaseStudy = useCallback((study, tab = 'summary') => {
     setActiveCaseStudy(study);
-    setModalTab('summary');
+    setModalTab(tab);
     setCopiedLink(false);
     const nextHash = `#projects/${study.id}`;
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
   }, []);
+
+  const openStudyById = useCallback(
+    (studyId, tab = 'summary') => {
+      const found = CASE_STUDIES.find((s) => s.id === studyId);
+      if (found) {
+        openCaseStudy(found, tab);
+      }
+    },
+    [openCaseStudy]
+  );
 
   const closeCaseStudy = useCallback(() => {
     setActiveCaseStudy(null);
@@ -329,8 +344,29 @@ export default function App() {
 
       setChatHistory((prev) => [
         ...prev,
-        { sender: 'ai', text: data.reply || data.error || 'Sorry, no response received.' }
+        {
+          sender: 'ai',
+          text: data.reply || data.error || 'Sorry, no response received.',
+          trace: Array.isArray(data.trace) ? data.trace : [],
+          citations: Array.isArray(data.citations) ? data.citations : [],
+          actions: Array.isArray(data.actions) ? data.actions : [],
+          totalMs: data.totalMs,
+          guardrails: data.guardrails
+        }
       ]);
+
+      // Execute any UI tool actions triggered by the Copilot Agent
+      if (Array.isArray(data.actions) && data.actions.length > 0) {
+        for (const act of data.actions) {
+          if (act.type === 'open_case_study' && act.studyId) {
+            setTimeout(() => openStudyById(act.studyId, act.tab || 'summary'), 450);
+          } else if (act.type === 'navigate' && act.page) {
+            setTimeout(() => navigateTo(act.page), 450);
+          } else if (act.type === 'download_resume') {
+            window.open(PROFILE.resumePdfPath, '_blank', 'noreferrer');
+          }
+        }
+      }
     } catch {
       setChatHistory((prev) => [
         ...prev,
@@ -342,6 +378,15 @@ export default function App() {
     } finally {
       setIsThinking(false);
     }
+  };
+
+  const handleAskAiWithScenario = (promptText) => {
+    setActiveCaseStudy(null);
+    setActivePage('ai-assistant');
+    setAiMode('copilot');
+    window.history.pushState(null, '', '#ai-assistant');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => sendChatMessage(promptText), 120);
   };
 
   const handleSendMessage = (e) => {
@@ -901,153 +946,204 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== PAGE 4: ASK MY PORTFOLIO AI ASSISTANT ==================== */}
+        {/* ==================== PAGE 4: ASK MY PORTFOLIO AI (MULTI-AGENT HUB) ==================== */}
         {activePage === 'ai-assistant' && (
           <div key="ai-assistant" className="ai-page-stack page-transition">
             <div className="page-header ai-page-header">
               <div>
-                <span className="eyebrow">Recruiter AI Assistant • Multi-Turn Context</span>
+                <span className="eyebrow">Live AI Agent Lab • Function Calling, Multi-Agent & Guardrails</span>
                 <h1 className="page-title">Ask My Portfolio AI</h1>
                 <p className="text-muted" style={{ fontSize: '0.92rem', marginTop: '0.3rem' }}>
-                  Ask about Nitin's experience, all {CASE_STUDIES.length} case studies, or paste a job description to evaluate role fit.
+                  Interact with real tool-calling and multi-agent systems backed by grounded portfolio data and visible execution traces.
                 </p>
+              </div>
+
+              <div className="ai-mode-switcher" role="tablist" aria-label="AI Agent Modes">
+                {[
+                  { id: 'copilot', label: '1. Tool-Calling Copilot', icon: Sparkles },
+                  { id: 'jd-evaluator', label: '2. 3-Agent JD Fit Evaluator', icon: Target },
+                  { id: 'cascade-swarm', label: '3. 4-Brain Supply Chain Swarm', icon: Network }
+                ].map((mode) => {
+                  const ModeIcon = mode.icon;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={aiMode === mode.id}
+                      onClick={() => setAiMode(mode.id)}
+                      className={`ai-mode-btn ${aiMode === mode.id ? 'active' : ''}`}
+                    >
+                      <ModeIcon size={15} />
+                      <span>{mode.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="card chat-container">
-              <div className="chat-header">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
-                  <div className="chat-avatar chat-avatar-ai" style={{ width: '36px', height: '36px', marginTop: 0 }}>
-                    <Sparkles size={16} />
-                  </div>
-                  <div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700, lineHeight: 1.2 }}>Nitin's Portfolio Assistant</h3>
-                    <div className="text-muted" style={{ fontSize: '0.74rem' }}>Powered securely via Render & Gemini API</div>
-                  </div>
-                </div>
-                <div className="btn-row" style={{ gap: '0.5rem' }}>
-                  {serverStatus === 'ready' && (
-                    <span className="badge font-mono">
-                      <span className="ai-live-dot" aria-hidden="true" />
-                      AI Ready
-                    </span>
-                  )}
-                  {serverStatus === 'waking' && (
-                    <span className="badge badge-amber font-mono" title="Render free-tier server is starting up in the background">
-                      <span className="ai-live-dot ai-live-dot-waking" aria-hidden="true" />
-                      Waking up AI...
-                    </span>
-                  )}
-                  {serverStatus === 'offline' && (
-                    <button
-                      type="button"
-                      onClick={wakeBackend}
-                      className="badge badge-amber font-mono"
-                      style={{ cursor: 'pointer' }}
-                    >
-                      Wake AI Server
-                    </button>
-                  )}
-                  {chatHistory.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={handleResetChat}
-                      disabled={isThinking}
-                      className="btn btn-outline"
-                      style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem' }}
-                      title="Reset conversation"
-                    >
-                      <RotateCcw size={13} />
-                      New Chat
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <div className="chat-messages">
-                {chatHistory.map((msg, idx) => (
-                  <div
-                    key={idx}
-                    className={`chat-row ${msg.sender === 'user' ? 'chat-row-user' : 'chat-row-ai'}`}
-                  >
-                    <div className={`chat-avatar ${msg.sender === 'user' ? 'chat-avatar-user' : 'chat-avatar-ai'}`}>
-                      {msg.sender === 'user' ? 'YOU' : <Sparkles size={14} />}
+            {aiMode === 'copilot' && (
+              <div className="card chat-container page-transition">
+                <div className="chat-header">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+                    <div className="chat-avatar chat-avatar-ai" style={{ width: '36px', height: '36px', marginTop: 0 }}>
+                      <Sparkles size={16} />
                     </div>
-                    <div
-                      className={`chat-bubble ${msg.sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'}`}
-                    >
-                      <span className="chat-sender">
-                        {msg.sender === 'user' ? 'Recruiter / You' : 'Portfolio Assistant'}
-                      </span>
-                      {msg.sender === 'ai' ? (
-                        <ChatMarkdown content={msg.text} />
-                      ) : (
-                        <div>{msg.text}</div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-
-                {isThinking && (
-                  <div className="chat-row chat-row-ai">
-                    <div className="chat-avatar chat-avatar-ai">
-                      <Sparkles size={14} />
-                    </div>
-                    <div className="chat-bubble chat-bubble-ai">
-                      <span className="chat-sender">Portfolio Assistant</span>
-                      <div className="chat-typing">
-                        <span>
-                          {serverStatus === 'ready'
-                            ? 'Thinking'
-                            : 'Waking up server & thinking (first reply may take ~30s)'}
-                        </span>
-                        <span className="chat-typing-dots" aria-hidden="true">
-                          <span />
-                          <span />
-                          <span />
-                        </span>
+                    <div>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 700, lineHeight: 1.2 }}>Portfolio Copilot Agent</h3>
+                      <div className="text-muted" style={{ fontSize: '0.76rem' }}>
+                        Gemini Function Calling • 6 Grounded Tools • UI Actions &amp; Live Trace
                       </div>
                     </div>
                   </div>
-                )}
+                  <div className="btn-row" style={{ gap: '0.5rem' }}>
+                    {serverStatus === 'ready' && (
+                      <span className="badge font-mono">
+                        <span className="ai-live-dot" aria-hidden="true" />
+                        Agent Ready
+                      </span>
+                    )}
+                    {serverStatus === 'waking' && (
+                      <span className="badge badge-amber font-mono" title="Render free-tier server is starting up in the background">
+                        <span className="ai-live-dot ai-live-dot-waking" aria-hidden="true" />
+                        Waking up Agent...
+                      </span>
+                    )}
+                    {serverStatus === 'offline' && (
+                      <button
+                        type="button"
+                        onClick={wakeBackend}
+                        className="badge badge-amber font-mono"
+                        style={{ cursor: 'pointer' }}
+                      >
+                        Wake Agent Server
+                      </button>
+                    )}
+                    {chatHistory.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={handleResetChat}
+                        disabled={isThinking}
+                        className="btn btn-outline"
+                        style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem' }}
+                        title="Reset conversation"
+                      >
+                        <RotateCcw size={13} />
+                        New Chat
+                      </button>
+                    )}
+                  </div>
+                </div>
 
-                <div ref={chatEndRef} />
-              </div>
+                <div className="chat-messages">
+                  {chatHistory.map((msg, idx) => (
+                    <div
+                      key={idx}
+                      className={`chat-row ${msg.sender === 'user' ? 'chat-row-user' : 'chat-row-ai'}`}
+                    >
+                      <div className={`chat-avatar ${msg.sender === 'user' ? 'chat-avatar-user' : 'chat-avatar-ai'}`}>
+                        {msg.sender === 'user' ? 'YOU' : <Sparkles size={14} />}
+                      </div>
+                      <div
+                        className={`chat-bubble ${msg.sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'}`}
+                      >
+                        <span className="chat-sender">
+                          {msg.sender === 'user' ? 'Recruiter / You' : 'Portfolio Copilot Agent'}
+                        </span>
+                        {msg.sender === 'ai' ? (
+                          <>
+                            <ChatMarkdown content={msg.text} />
+                            <AgentTracePanel
+                              trace={msg.trace}
+                              citations={msg.citations}
+                              actions={msg.actions}
+                              totalMs={msg.totalMs}
+                              guardrails={msg.guardrails}
+                              onOpenStudyById={openStudyById}
+                            />
+                          </>
+                        ) : (
+                          <div>{msg.text}</div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
 
-              <div className="chat-suggestions">
-                {SUGGESTED_PROMPTS.map((prompt, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
+                  {isThinking && (
+                    <div className="chat-row chat-row-ai">
+                      <div className="chat-avatar chat-avatar-ai">
+                        <Sparkles size={14} />
+                      </div>
+                      <div className="chat-bubble chat-bubble-ai">
+                        <span className="chat-sender">Portfolio Copilot Agent</span>
+                        <div className="chat-typing">
+                          <span>
+                            {serverStatus === 'ready'
+                              ? 'Selecting tools & grounding response'
+                              : 'Waking up agent server & selecting tools (first reply may take ~30s)'}
+                          </span>
+                          <span className="chat-typing-dots" aria-hidden="true">
+                            <span />
+                            <span />
+                            <span />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div ref={chatEndRef} />
+                </div>
+
+                <div className="chat-suggestions">
+                  {SUGGESTED_PROMPTS.map((prompt, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      disabled={isThinking}
+                      onClick={() => sendChatMessage(prompt)}
+                      className="chat-chip"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
+
+                <form onSubmit={handleSendMessage} className="chat-input-bar">
+                  <input
+                    type="text"
+                    placeholder="Ask a question, request a what-if P&L simulation, or tell the agent to open any project..."
+                    value={chatQuery}
+                    onChange={(e) => setChatQuery(e.target.value)}
                     disabled={isThinking}
-                    onClick={() => sendChatMessage(prompt)}
-                    className="chat-chip"
+                    className="input-field"
+                    style={{ flex: 1 }}
+                  />
+                  <button
+                    type="submit"
+                    disabled={isThinking || !chatQuery.trim()}
+                    className="btn btn-primary"
                   >
-                    {prompt}
+                    <Send size={15} />
+                    {isThinking ? 'Running...' : 'Send'}
                   </button>
-                ))}
+                </form>
               </div>
+            )}
 
-              <form onSubmit={handleSendMessage} className="chat-input-bar">
-                <input
-                  type="text"
-                  placeholder="Ask about Nitin's experience, case studies, or paste a job description to check fit..."
-                  value={chatQuery}
-                  onChange={(e) => setChatQuery(e.target.value)}
-                  disabled={isThinking}
-                  className="input-field"
-                  style={{ flex: 1 }}
-                />
-                <button
-                  type="submit"
-                  disabled={isThinking || !chatQuery.trim()}
-                  className="btn btn-primary"
-                >
-                  <Send size={15} />
-                  {isThinking ? 'Sending...' : 'Send'}
-                </button>
-              </form>
-            </div>
+            {aiMode === 'jd-evaluator' && (
+              <JdFitEvaluator
+                apiBase={AI_BACKEND_BASE}
+                onOpenStudyById={openStudyById}
+                onServerReady={() => setServerStatus('ready')}
+              />
+            )}
+
+            {aiMode === 'cascade-swarm' && (
+              <div className="agent-panel-shell">
+                <CascadeSimulator apiBase={AI_BACKEND_BASE} />
+              </div>
+            )}
           </div>
         )}
 
@@ -1161,9 +1257,13 @@ export default function App() {
                 { id: 'summary', label: '1. Executive Summary & Problem' },
                 { id: 'architecture', label: '2. Product Architecture & Solution' },
                 { id: 'gtm', label: '3. Execution, GTM & Governance' },
-                { id: 'financials', label: '4. Metrics, P&L & Tradeoff Matrix' }
+                { id: 'financials', label: '4. Metrics, P&L & Tradeoff Matrix' },
+                ...(activeCaseStudy.id === 'nexaflow-cascade'
+                  ? [{ id: 'sandbox', label: '5. Live 4-Agent Sandbox' }]
+                  : [])
               ].map((t) => (
                 <button
+                  type="button"
                   key={t.id}
                   onClick={() => setModalTab(t.id)}
                   className={`nav-tab ${modalTab === t.id ? 'active' : ''}`}
@@ -1288,10 +1388,21 @@ export default function App() {
                     </table>
                   </div>
 
-                  <div className="subcard" style={{ fontSize: '0.84rem' }}>
+                  <div className="subcard" style={{ fontSize: '0.88rem', lineHeight: 1.6 }}>
                     <strong className="text-accent">Executive Model Note: </strong>
                     <span className="text-secondary">{activeCaseStudy.financials.note}</span>
                   </div>
+
+                  <FinancialSimulator
+                    studyId={activeCaseStudy.id}
+                    onAskAiWithScenario={handleAskAiWithScenario}
+                  />
+                </div>
+              )}
+
+              {modalTab === 'sandbox' && activeCaseStudy.id === 'nexaflow-cascade' && (
+                <div key="sandbox" className="modal-tab-panel">
+                  <CascadeSimulator apiBase={AI_BACKEND_BASE} compact />
                 </div>
               )}
             </div>
