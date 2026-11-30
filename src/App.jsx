@@ -84,12 +84,42 @@ const LinkedInLogo = ({ size = 16, ...props }) => (
 );
 
 export default function App() {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('nv-portfolio-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   const [activePage, setActivePage] = useState('overview');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
   const [modalTab, setModalTab] = useState('summary');
   const [copiedId, setCopiedId] = useState(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('nv-portfolio-theme', theme);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const updateScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 20 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0);
+    };
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('resize', updateScroll);
+    };
+  }, [activePage]);
 
   // Ask Portfolio AI Assistant State (Connected to Render Backend Proxy)
   const [chatQuery, setChatQuery] = useState('');
@@ -253,6 +283,11 @@ export default function App() {
     <div className={`app-shell ${theme === 'dark' ? 'dark-theme' : ''}`}>
       {/* Sticky Top Header */}
       <header className="site-header">
+        <div
+          className="scroll-progress"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          aria-hidden="true"
+        />
         <div className="container header-inner">
           <div className="header-brand-row">
             <div className="brand" onClick={() => navigateTo('overview')}>
@@ -316,9 +351,9 @@ export default function App() {
       <main className="container main-content">
         {/* ==================== PAGE 1: OVERVIEW ==================== */}
         {activePage === 'overview' && (
-          <div className="stack-lg">
+          <div key="overview" className="stack-lg page-transition">
             {/* Hero Section */}
-            <section className="card card-lg stack-md">
+            <section className="card card-lg hero-card stack-md">
               <div className="stack-sm">
                 <div>
                   <span className="badge">
@@ -336,7 +371,7 @@ export default function App() {
               <div className="btn-row hero-actions">
                 <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
                   Explore Projects ({CASE_STUDIES.length})
-                  <ChevronRight size={16} />
+                  <ChevronRight size={16} className="icon-shift" />
                 </button>
                 <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
                   <Sparkles size={16} />
@@ -387,9 +422,9 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="grid-4 divider-top">
+              <div className="grid-4 divider-top stagger-grid">
                 {IMPACT_METRICS.map((m, idx) => (
-                  <div key={idx} className="subcard">
+                  <div key={idx} className="subcard metric-card">
                     <div className="metric-value">{m.value}</div>
                     <div style={{ fontWeight: 700, fontSize: '0.88rem', marginTop: '0.2rem' }}>
                       {m.label}
@@ -411,7 +446,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="grid-4">
+              <div className="grid-4 stagger-grid">
                 {MANAGEMENT_PILLARS.map((pillar) => {
                   const PillarIcon = PILLAR_ICONS[pillar.id] || Layers;
                   return (
@@ -545,7 +580,7 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="grid-2">
+              <div className="grid-2 stagger-grid">
                 {CASE_STUDIES.filter((s) => FEATURED_STUDY_IDS.includes(s.id)).map((study) => (
                   <div
                     key={study.id}
@@ -583,7 +618,7 @@ export default function App() {
                       </div>
                       <div className="flex-between text-accent" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
                         <span>Inspect Case Study</span>
-                        <ArrowUpRight size={16} />
+                        <ArrowUpRight size={16} className="icon-shift" />
                       </div>
                     </div>
                   </div>
@@ -595,7 +630,7 @@ export default function App() {
 
         {/* ==================== PAGE 2: EXPERIENCE & BIO ==================== */}
         {activePage === 'experience' && (
-          <div className="stack-lg">
+          <div key="experience" className="stack-lg page-transition">
             <div className="page-header">
               <div>
                 <span className="eyebrow">Curriculum Vitae & Leadership</span>
@@ -715,7 +750,7 @@ export default function App() {
 
         {/* ==================== PAGE 3: PROJECTS & CASE STUDIES ==================== */}
         {activePage === 'projects' && (
-          <div className="stack-lg">
+          <div key="projects" className="stack-lg page-transition">
             <div className="page-header">
               <div>
                 <span className="eyebrow">Complete Portfolio Directory</span>
@@ -742,7 +777,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid-2">
+            <div key={selectedCategory} className="grid-2 stagger-grid">
               {filteredProjects.map((study) => (
                 <div
                   key={study.id}
@@ -799,7 +834,7 @@ export default function App() {
 
         {/* ==================== PAGE 4: ASK MY PORTFOLIO AI ASSISTANT ==================== */}
         {activePage === 'ai-assistant' && (
-          <div className="stack-lg">
+          <div key="ai-assistant" className="stack-lg page-transition">
             <div className="page-header">
               <div>
                 <span className="eyebrow">Recruiter AI Assistant</span>
@@ -949,7 +984,7 @@ export default function App() {
 
         {/* ==================== PAGE 5: CERTIFICATIONS ==================== */}
         {activePage === 'certifications' && (
-          <div className="stack-lg">
+          <div key="certifications" className="stack-lg page-transition">
             <div className="page-header">
               <div>
                 <span className="eyebrow">Verified Professional Credentials</span>
@@ -960,7 +995,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid-3">
+            <div className="grid-3 stagger-grid">
               {CERTIFICATIONS.map((cert) => {
                 const verificationIds = cert.certIds || [{ label: null, value: cert.certId }];
                 return (
@@ -1082,7 +1117,7 @@ export default function App() {
               </div>
 
               {modalTab === 'summary' && (
-                <div className="stack-md">
+                <div key="summary" className="stack-md modal-tab-panel">
                   <div className="subcard stack-sm">
                     <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Executive Summary</h3>
                     <p className="text-secondary" style={{ fontSize: '0.88rem' }}>{activeCaseStudy.summary}</p>
@@ -1116,7 +1151,7 @@ export default function App() {
               )}
 
               {modalTab === 'architecture' && (
-                <div className="grid-2">
+                <div key="architecture" className="grid-2 modal-tab-panel">
                   {activeCaseStudy.solutionPillars.map((pillar, idx) => (
                     <div key={idx} className="subcard stack-sm">
                       <span className="eyebrow">Pillar 0{idx + 1}</span>
@@ -1128,7 +1163,7 @@ export default function App() {
               )}
 
               {modalTab === 'gtm' && (
-                <div className="stack-md">
+                <div key="gtm" className="stack-md modal-tab-panel">
                   <div className="subcard stack-sm">
                     <span className="eyebrow">Core Execution Thesis</span>
                     <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>{activeCaseStudy.gtmStrategy.headline}</h3>
@@ -1147,7 +1182,7 @@ export default function App() {
               )}
 
               {modalTab === 'financials' && (
-                <div className="stack-md">
+                <div key="financials" className="stack-md modal-tab-panel">
                   <div className="table-wrapper">
                     <table className="data-table">
                       <thead>
