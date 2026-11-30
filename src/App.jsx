@@ -27,7 +27,8 @@ import {
   Target,
   ClipboardCheck,
   Network,
-  Cpu
+  Cpu,
+  Link2
 } from 'lucide-react';
 import {
   PROFILE,
@@ -62,11 +63,30 @@ const INITIAL_CHAT_HISTORY = [
   }
 ];
 
+const VALID_PAGES = new Set(['overview', 'experience', 'projects', 'certifications', 'ai-assistant']);
+
+function parseHashRoute() {
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  if (!raw) return { page: 'overview', study: null };
+
+  const [segment, subId] = raw.split('/');
+  if (segment === 'projects' && subId) {
+    const matched = CASE_STUDIES.find((c) => c.id === subId) || null;
+    return { page: 'projects', study: matched };
+  }
+
+  if (VALID_PAGES.has(segment)) {
+    return { page: segment, study: null };
+  }
+
+  return { page: 'overview', study: null };
+}
+
 const SUGGESTED_PROMPTS = [
-  'How does Nitin fit EM, PM, Project & TPM roles?',
-  "Summarize Nitin's Agile & delivery metrics",
-  'Tell me about the OpenAI SMB case study',
-  'What AI & ML systems has he built?'
+  'Evaluate Nitin for a PM, TPM, Project & EM role',
+  'Tell me about Ocean View (NC State PIL)',
+  "Summarize Nitin's Agile & delivery metrics at Amdocs",
+  'Walk through the OpenAI SMB & Caterpillar TaaS models'
 ];
 
 const LinkedInLogo = ({ size = 16, ...props }) => (
@@ -91,12 +111,25 @@ export default function App() {
       return 'dark';
     }
   });
-  const [activePage, setActivePage] = useState('overview');
+  const [activePage, setActivePage] = useState(() => parseHashRoute().page);
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [activeCaseStudy, setActiveCaseStudy] = useState(null);
+  const [activeCaseStudy, setActiveCaseStudy] = useState(() => parseHashRoute().study);
   const [modalTab, setModalTab] = useState('summary');
   const [copiedId, setCopiedId] = useState(null);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+
+  // Sync browser Back/Forward navigation with hash routes
+  useEffect(() => {
+    const handleHashChange = () => {
+      const next = parseHashRoute();
+      setActivePage(next.page);
+      setActiveCaseStudy(next.study);
+      if (next.study) setModalTab('summary');
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   useEffect(() => {
     const isDark = theme === 'dark';
@@ -183,20 +216,39 @@ export default function App() {
     }
   }, [chatHistory, isThinking, activePage, serverStatus, wakeBackend]);
 
+  const openCaseStudy = useCallback((study) => {
+    setActiveCaseStudy(study);
+    setModalTab('summary');
+    setCopiedLink(false);
+    const nextHash = `#projects/${study.id}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
+  }, []);
+
+  const closeCaseStudy = useCallback(() => {
+    setActiveCaseStudy(null);
+    setCopiedLink(false);
+    const fallbackHash = `#${activePage}`;
+    if (window.location.hash !== fallbackHash) {
+      window.history.pushState(null, '', fallbackHash);
+    }
+  }, [activePage]);
+
   // Lock background scroll & support Escape key while Case Study modal is open
   useEffect(() => {
     if (!activeCaseStudy) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveCaseStudy(null);
+      if (e.key === 'Escape') closeCaseStudy();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activeCaseStudy]);
+  }, [activeCaseStudy, closeCaseStudy]);
 
   const navItems = [
     { id: 'overview', label: 'Overview', shortLabel: 'Overview', icon: Layers },
@@ -217,8 +269,21 @@ export default function App() {
   ];
 
   const navigateTo = (pageId) => {
+    setActiveCaseStudy(null);
     setActivePage(pageId);
+    const nextHash = `#${pageId}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const copyShareLink = () => {
+    if (!activeCaseStudy) return;
+    const url = `${window.location.origin}${window.location.pathname}#projects/${activeCaseStudy.id}`;
+    navigator.clipboard.writeText(url);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
   };
 
   const categories = [
@@ -243,6 +308,9 @@ export default function App() {
     const userMsg = rawMessage.trim();
     if (!userMsg || isThinking) return;
 
+    // Pass recent conversation turns (excluding the static greeting) for multi-turn memory
+    const recentHistory = chatHistory.slice(1).slice(-8);
+
     setChatQuery('');
     setChatHistory((prev) => [...prev, { sender: 'user', text: userMsg }]);
     setIsThinking(true);
@@ -251,7 +319,7 @@ export default function App() {
       const response = await fetch(`${AI_BACKEND_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMsg })
+        body: JSON.stringify({ message: userMsg, history: recentHistory })
       });
 
       const data = await response.json();
@@ -261,7 +329,7 @@ export default function App() {
 
       setChatHistory((prev) => [
         ...prev,
-        { sender: 'ai', text: data.reply || 'Sorry, no response received.' }
+        { sender: 'ai', text: data.reply || data.error || 'Sorry, no response received.' }
       ]);
     } catch {
       setChatHistory((prev) => [
@@ -591,10 +659,7 @@ export default function App() {
                 {CASE_STUDIES.filter((s) => FEATURED_STUDY_IDS.includes(s.id)).map((study) => (
                   <div
                     key={study.id}
-                    onClick={() => {
-                      setActiveCaseStudy(study);
-                      setModalTab('summary');
-                    }}
+                    onClick={() => openCaseStudy(study)}
                     className="card card-interactive"
                   >
                     <div className="stack-sm">
@@ -788,10 +853,7 @@ export default function App() {
               {filteredProjects.map((study) => (
                 <div
                   key={study.id}
-                  onClick={() => {
-                    setActiveCaseStudy(study);
-                    setModalTab('summary');
-                  }}
+                  onClick={() => openCaseStudy(study)}
                   className="card card-interactive"
                 >
                   <div className="stack-md">
@@ -841,13 +903,13 @@ export default function App() {
 
         {/* ==================== PAGE 4: ASK MY PORTFOLIO AI ASSISTANT ==================== */}
         {activePage === 'ai-assistant' && (
-          <div key="ai-assistant" className="stack-lg page-transition">
-            <div className="page-header">
+          <div key="ai-assistant" className="ai-page-stack page-transition">
+            <div className="page-header ai-page-header">
               <div>
-                <span className="eyebrow">Recruiter AI Assistant</span>
-                <h1 className="page-title">Ask My Portfolio AI (Recruiter Assistant)</h1>
-                <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-                  Recruiters and hiring managers can instantly query Nitin's experience, leadership style, and all {CASE_STUDIES.length} strategic case studies.
+                <span className="eyebrow">Recruiter AI Assistant • Multi-Turn Context</span>
+                <h1 className="page-title">Ask My Portfolio AI</h1>
+                <p className="text-muted" style={{ fontSize: '0.92rem', marginTop: '0.3rem' }}>
+                  Ask about Nitin's experience, all {CASE_STUDIES.length} case studies, or paste a job description to evaluate role fit.
                 </p>
               </div>
             </div>
@@ -969,7 +1031,7 @@ export default function App() {
               <form onSubmit={handleSendMessage} className="chat-input-bar">
                 <input
                   type="text"
-                  placeholder="Ask a question about Nitin's experience (e.g., Agile metrics, OpenAI strategy)..."
+                  placeholder="Ask about Nitin's experience, case studies, or paste a job description to check fit..."
                   value={chatQuery}
                   onChange={(e) => setChatQuery(e.target.value)}
                   disabled={isThinking}
@@ -1076,20 +1138,20 @@ export default function App() {
 
       {/* ==================== CASE STUDY DEEP-DIVE MODAL ==================== */}
       {activeCaseStudy && (
-        <div className="modal-backdrop" onClick={() => setActiveCaseStudy(null)}>
+        <div className="modal-backdrop" onClick={closeCaseStudy}>
           <div className="modal-window" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <div className="stack-sm">
                 <div className="btn-row">
                   <span className="badge">{activeCaseStudy.category}</span>
-                  <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                  <span className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
                     {activeCaseStudy.organization} • {activeCaseStudy.date}
                   </span>
                 </div>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 700 }}>{activeCaseStudy.title}</h2>
-                <p className="text-muted" style={{ fontSize: '0.85rem' }}>{activeCaseStudy.subtitle}</p>
+                <p className="text-muted" style={{ fontSize: '0.88rem' }}>{activeCaseStudy.subtitle}</p>
               </div>
-              <button onClick={() => setActiveCaseStudy(null)} className="theme-btn">
+              <button type="button" onClick={closeCaseStudy} className="theme-btn" aria-label="Close modal">
                 <X size={18} />
               </button>
             </div>
@@ -1125,6 +1187,15 @@ export default function App() {
 
               {modalTab === 'summary' && (
                 <div key="summary" className="stack-md modal-tab-panel">
+                  {activeCaseStudy.visual && (
+                    <figure className="modal-visual">
+                      <img src={activeCaseStudy.visual.src} alt={activeCaseStudy.visual.alt} loading="lazy" />
+                      {activeCaseStudy.visual.caption && (
+                        <figcaption>{activeCaseStudy.visual.caption}</figcaption>
+                      )}
+                    </figure>
+                  )}
+
                   <div className="subcard stack-sm">
                     <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>Executive Summary</h3>
                     <p className="text-secondary" style={{ fontSize: '0.94rem', lineHeight: 1.68 }}>{activeCaseStudy.summary}</p>
@@ -1226,10 +1297,14 @@ export default function App() {
             </div>
 
             <div className="modal-footer">
-              <div className="text-muted" style={{ fontSize: '0.78rem' }}>
+              <div className="text-muted" style={{ fontSize: '0.82rem' }}>
                 Authored by <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong>
               </div>
               <div className="btn-row">
+                <button type="button" onClick={copyShareLink} className="btn btn-outline">
+                  {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
+                  {copiedLink ? 'Link Copied' : 'Copy Share Link'}
+                </button>
                 {activeCaseStudy.liveUrl && (
                   <a
                     href={activeCaseStudy.liveUrl}
@@ -1240,7 +1315,7 @@ export default function App() {
                     Open Live Project Link <ExternalLink size={14} />
                   </a>
                 )}
-                <button onClick={() => setActiveCaseStudy(null)} className="btn btn-secondary">
+                <button type="button" onClick={closeCaseStudy} className="btn btn-secondary">
                   Close Window
                 </button>
               </div>

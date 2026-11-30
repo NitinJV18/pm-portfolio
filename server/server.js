@@ -3,10 +3,67 @@ const cors = require('cors');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.set('trust proxy', 1);
 
-const SYSTEM_CONTEXT = `You are Nitin Jeremiah Vedanand's portfolio AI assistant. Answer recruiter and hiring manager questions professionally, concisely, and accurately using his verified background. Nitin is an Engineering Management graduate targeting Engineering Manager, Product Manager, Project Manager, and Technical Program Manager (TPM) roles—tailor your framing to whichever discipline the recruiter asks about:
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://nitinjv18.github.io',
+  'http://localhost:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:4173'
+];
+
+const extraOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+const ALLOWED_ORIGINS = new Set([...DEFAULT_ALLOWED_ORIGINS, ...extraOrigins]);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow same-origin / server-to-server / health checks with no Origin header
+      if (!origin || ALLOWED_ORIGINS.has(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Origin not allowed by CORS policy'));
+    },
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type']
+  })
+);
+
+app.use(express.json({ limit: '32kb' }));
+
+// Lightweight in-memory IP rate limiter (30 requests / 15 min per IP)
+const RATE_WINDOW_MS = 15 * 60 * 1000;
+const RATE_MAX_REQUESTS = 30;
+const rateBuckets = new Map();
+
+function rateLimitChat(req, res, next) {
+  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip);
+
+  if (!bucket || now > bucket.resetAt) {
+    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return next();
+  }
+
+  if (bucket.count >= RATE_MAX_REQUESTS) {
+    const retryAfterSec = Math.ceil((bucket.resetAt - now) / 1000);
+    res.set('Retry-After', String(retryAfterSec));
+    return res.status(429).json({
+      error: 'Too many requests. Please wait a few minutes before asking another question.'
+    });
+  }
+
+  bucket.count += 1;
+  return next();
+}
+
+const SYSTEM_CONTEXT = `You are Nitin Jeremiah Vedanand's portfolio AI assistant. Answer recruiter and hiring manager questions professionally, concisely, and accurately using his verified background. Nitin is an Engineering Management graduate targeting Engineering Manager, Product Manager, Project Manager, and Technical Program Manager (TPM) roles—tailor your framing to whichever discipline the recruiter asks about (including evaluating fit if they paste a job description):
 
 - Education: Master of Engineering Management (M.E.M.) at North Carolina State University (Aug 2025 – May 2027, 3.9 GPA); B.Tech in Computer Science Engineering with Business Systems at Vellore Institute of Technology (3.4 GPA).
 - Experience:
@@ -25,7 +82,7 @@ const SYSTEM_CONTEXT = `You are Nitin Jeremiah Vedanand's portfolio AI assistant
   8. NexaFlow Logistics ("The Cascade Interceptor"): 4-Brain agentic supply chain orchestration ($300K MVP, 8-day payback model).
   9. James Webb Space Telescope (JWST) & CSA: Mission-critical supply chain & FGS/NIRISS program risk governance case study.
 - Certifications (3): Certified Scrum Product Owner (CSPO®, ID 1812492), Aha! Product Management Professional, Tech Career Skills: Moving from Developer to Engineering Manager (HRCI® & SHRM® dual accredited).
-- Leadership: Ignite Campus Ministry & CityMovement Church Raleigh, Zealous Community & Events Host (60+ participants), ANOKHA-NGO Centre Lead (15+ volunteers).
+- Values & Leadership: Guided by Christian faith and servant leadership—student leader at Ignite Campus Ministry, young adult leader & worship team member at CityMovement Church Raleigh, Zealous Community & Events Host (60+ participants), ANOKHA-NGO Centre Lead (15+ volunteers).
 
 Formatting rules:
 - Use short paragraphs and clean Markdown bullet points (- or *) on separate lines.
@@ -36,44 +93,66 @@ app.get('/', (req, res) => {
   res.json({ status: "Nitin's Portfolio AI Backend is live and running!" });
 });
 
-app.post('/api/chat', async (req, res) => {
+app.post('/api/chat', rateLimitChat, async (req, res) => {
   try {
-    const { message } = req.body;
+    const rawMessage = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
+    const rawHistory = Array.isArray(req.body?.history) ? req.body.history : [];
     const apiKey = process.env.GEMINI_API_KEY;
 
-    if (!apiKey) {
-      console.error("API Key missing on server environment.");
-      return res.status(500).json({ error: "Gemini API key not configured on server." });
+    if (!rawMessage) {
+      return res.status(400).json({ error: 'Message is required.' });
     }
 
-    const apiResponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent?key=${apiKey}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          { role: "user", parts: [{ text: SYSTEM_CONTEXT + "\n\nUser Question: " + message }] }
-        ]
-      })
-    });
+    if (rawMessage.length > 2500) {
+      return res.status(400).json({ error: 'Message is too long (max 2,500 characters).' });
+    }
+
+    if (!apiKey) {
+      console.error('API Key missing on server environment.');
+      return res.status(500).json({ error: 'Gemini API key not configured on server.' });
+    }
+
+    // Build multi-turn conversation contents (up to the last 8 turns for context)
+    const sanitizedHistory = rawHistory
+      .slice(-8)
+      .filter((item) => item && typeof item.text === 'string' && item.text.trim())
+      .map((item) => ({
+        role: item.sender === 'user' ? 'user' : 'model',
+        parts: [{ text: item.text.trim().slice(0, 2000) }]
+      }));
+
+    const contents = [
+      ...sanitizedHistory,
+      { role: 'user', parts: [{ text: rawMessage }] }
+    ];
+
+    const apiResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_CONTEXT }] },
+          contents
+        })
+      }
+    );
 
     const data = await apiResponse.json();
-    
-    // Log full response in Render dashboard logs to debug any API error
-    console.log("Gemini API Response:", JSON.stringify(data, null, 2));
 
     if (data.error) {
+      console.error('Gemini API Error:', data.error.message);
       return res.status(500).json({ error: data.error.message });
     }
 
-    // Safely extract text across potential response schemas
-    const reply = 
-      data.candidates?.[0]?.content?.parts?.[0]?.text || 
-      data.candidates?.[0]?.output || 
+    const reply =
+      data.candidates?.[0]?.content?.parts?.[0]?.text ||
+      data.candidates?.[0]?.output ||
       "Sorry, I couldn't generate a response right now.";
-    
+
     res.json({ reply });
   } catch (error) {
-    console.error("Server Error:", error);
+    console.error('Server Error:', error);
     res.status(500).json({ error: error.message });
   }
 });

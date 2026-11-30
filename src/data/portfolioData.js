@@ -328,6 +328,11 @@ export const CASE_STUDIES = [
     date: 'Fall 2026',
     organization: 'NC State Product Innovation Lab (Team Snorkel)',
     role: 'Product Architecture, Technical Specs, Prototyping & Risk/FMEA',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/ocean-view-blueprint.jpg`,
+      alt: 'Ocean View 6-step face-scan kiosk journey, anthropometric measurement diagram, and Ocean View Fit Card',
+      caption: 'Ocean View end-to-end 6-step kiosk workflow, 30+ point facial anthropometry diagram, and guest Fit Card (NC State PIL)'
+    },
     heroStats: [
       { label: 'First Kiosk Set BOM', value: '$15,611 (-$3.4K)' },
       { label: '3-Kiosk Hardware', value: '$5,858 (-37%)' },
