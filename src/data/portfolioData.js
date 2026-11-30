@@ -17,79 +17,134 @@ export const PROFILE = {
 
 export const JOURNEY_TIMELINE = [
   {
-    id: 'vit-foundation',
-    period: '2019 – 2023',
-    chapter: 'Foundation & Service',
-    tag: 'Education & NGO',
-    tracks: ['education', 'leadership'],
-    title: 'B.Tech in CS & Business Systems + ANOKHA-NGO',
+    id: 'vit-edu',
+    period: 'Aug 2019 – Aug 2023',
+    shortDate: '2019',
+    shortTitle: 'VIT B.Tech',
+    track: 'education',
+    trackLabel: 'Education',
+    chapter: 'Academic Foundation',
+    title: 'B.Tech in Computer Science & Business Systems',
     org: 'Vellore Institute of Technology (VIT) • Vellore, India',
     story:
-      'Built my technical core in software engineering, machine learning, and business systems while leading 15+ volunteers at ANOKHA-NGO—delivering weekly classes for underprivileged students and seeing firsthand how organized teams change lives.',
-    highlights: ['3.4 GPA', '15+ Volunteers Led', 'Hackathon Lead']
+      'Built my engineering foundation across software architecture, machine learning, databases, and business systems—graduating with a 3.4 GPA while leading department hackathons and mathathons.',
+    highlights: ['3.4 / 4.0 GPA', 'CS + Business Systems', 'Hackathon Lead']
   },
   {
-    id: 'early-product-builds',
-    period: '2022 – 2023',
-    chapter: '0-to-1 Product Execution',
-    tag: 'Career',
-    tracks: ['career'],
-    title: 'Data Analytics & First Revenue-Driving Launches',
-    org: 'Dreams Clues & ECBEE Innovations • India',
+    id: 'anokha-lead',
+    period: 'Dec 2019 – Aug 2023',
+    shortDate: 'Dec 2019',
+    shortTitle: 'ANOKHA-NGO',
+    track: 'leadership',
+    trackLabel: 'Leadership',
+    chapter: 'Community Service',
+    title: 'Centre Lead, PR & Design — ANOKHA-NGO',
+    org: 'ANOKHA-NGO • Vellore, India',
     story:
-      'Turned user feedback and SQL/Power BI analytics into +20% CSAT at Dreams Clues, then owned web and mobile features from wireframes to CI/CD launch at ECBEE—contributing to $480K in projected revenue and cutting release cycles by 25%.',
-    highlights: ['$480K Projected Revenue', '+20% CSAT', '-25% Release Cycles']
+      'Managed 15+ volunteers to deliver weekly educational sessions for underprivileged students, coordinating logistics and using impact metrics to present our mission and retain sponsors.',
+    highlights: ['15+ Volunteers Led', 'Sponsor Reporting', 'Weekly Education Ops']
   },
   {
-    id: 'amdocs-turning-point',
+    id: 'dreams-exp',
+    period: 'Apr 2022 – May 2022',
+    shortDate: 'Apr 2022',
+    shortTitle: 'Dreams Clues',
+    track: 'experience',
+    trackLabel: 'Experience',
+    chapter: 'Product Analytics',
+    title: 'Data Analysis Intern',
+    org: 'Dreams Clues • Delhi, India',
+    story:
+      'Analyzed customer behavior and competitor trends with Python, SQL, and Power BI—accelerating roadmap decisions by 15% and driving product iterations that lifted CSAT by 20% in two quarters.',
+    highlights: ['+20% CSAT', '+15% Faster Decisions', 'Python / SQL / Power BI']
+  },
+  {
+    id: 'ecbee-exp',
+    period: 'Nov 2022 – May 2023',
+    shortDate: 'Nov 2022',
+    shortTitle: 'ECBEE',
+    track: 'experience',
+    trackLabel: 'Experience',
+    chapter: '0-to-1 Feature Ownership',
+    title: 'Software Developer Intern',
+    org: 'ECBEE Innovations Pvt Ltd • Chennai, India',
+    story:
+      'Owned web features from wireframes to launch contributing to $480K in projected revenue, and led cross-platform Android & iOS mobile CI/CD via Capacitor—cutting release cycles by 25%.',
+    highlights: ['$480K Projected Revenue', '-25% Release Cycles', 'Mobile CI/CD']
+  },
+  {
+    id: 'amdocs-exp',
     period: 'Aug 2023 – Jul 2025',
+    shortDate: 'Aug 2023',
+    shortTitle: 'Amdocs',
+    track: 'experience',
+    trackLabel: 'Experience',
     chapter: 'The Turning Point',
-    tag: 'Career Inflection',
-    tracks: ['career'],
     accent: true,
-    title: '2 Years at Amdocs — Choosing to Understand the Whole Business',
+    title: 'Software Engineering Associate — Choosing the Whole Business',
     org: 'Amdocs • Pune, India',
     story:
-      'Delivered 3 product pillars in 6 months (+25% sprint velocity, 90%+ Sprint Success KPI in Azure & JIRA). After two years in software engineering, I realized I didn\'t want to stay siloed in just coding—I wanted to understand and lead a business end-to-end.',
-    highlights: ['+25% Sprint Velocity', '90%+ Sprint KPI', 'Pivot to Management']
+      'Led Azure & JIRA roadmap/OKR alignment to boost sprint velocity by 25%, sustain 90%+ Sprint Success KPI, and deliver 3 product pillars in 6 months. After 2 years building software, I knew I wanted to understand and lead a business as a whole—not just code.',
+    highlights: ['+25% Sprint Velocity', '90%+ Sprint KPI', '3 Pillars in 6 Mos']
   },
   {
-    id: 'malaysia-culture',
+    id: 'malaysia-lead',
     period: 'Oct 2023 – Jul 2025',
-    chapter: 'Defining Leadership Moment',
-    tag: 'Global Culture',
-    tracks: ['leadership'],
+    shortDate: '2024',
+    shortTitle: 'Malaysia Forum',
+    track: 'leadership',
+    trackLabel: 'Leadership',
+    chapter: 'Defining Moment',
     accent: true,
-    title: 'Setting Organizational Culture & Building a Team From Scratch in Malaysia',
+    title: 'Global Forum & Culture Building From Scratch (Malaysia)',
     org: 'Zealous Community & International Forum • Malaysia',
     story:
-      'Hosted cross-cultural conferences for 60+ participants—highlighted by an international gathering in Malaysia with people from around the world. Learned how to shape organizational culture and build a high-trust team from scratch through empathy, forgiveness, and integrity.',
+      'Hosted cross-cultural conferences for 60+ participants—including a defining experience in Malaysia interacting with people from all over the world, learning firsthand how to set organizational culture and build a team from scratch.',
     highlights: ['Malaysia Global Forum', '60+ Participants', 'Culture From Scratch']
   },
   {
-    id: 'ncsu-current',
-    period: 'Aug 2025 – Present',
-    chapter: 'Current Chapter',
-    tag: 'M.E.M. & Leadership',
-    tracks: ['education', 'career', 'leadership'],
+    id: 'ncsu-edu',
+    period: 'Aug 2025 – May 2027',
+    shortDate: 'Aug 2025',
+    shortTitle: 'NC State M.E.M.',
+    track: 'education',
+    trackLabel: 'Education',
+    chapter: 'Current Degree',
     accent: true,
-    title: 'NC State M.E.M. (3.9 GPA), Operations & Community Leadership',
+    title: 'Master of Engineering Management (M.E.M.)',
     org: 'North Carolina State University • Raleigh, NC',
     story:
-      'Connecting AI, product strategy, economics, and PLM through projects like Ocean View (PIL) and Clinical NLP while managing operations & risk for 52+ clubs at Carmichael Facility. Grounded daily as a student leader at Ignite Campus Ministry and young adult leader & worship team member at CityMovement Church Raleigh.',
-    highlights: ['3.9 GPA • CSPO®', '52+ Clubs Managed', 'Ignite & CityMovement']
+      'Uniting engineering, AI, applied economics, and Product Lifecycle Management (3.9 GPA)—shipping hands-on builds like Ocean View (Product Innovation Lab) and Clinical BERT NLP alongside CSPO® certification.',
+    highlights: ['3.9 / 4.0 GPA', 'CSPO® Certified', 'Ocean View PIL']
   },
   {
-    id: 'next-chapter',
-    period: 'What\'s Next',
-    chapter: 'Global Impact',
-    tag: 'Mission Forward',
-    tracks: ['career', 'leadership'],
-    title: 'Leading Products, Programs & Teams That Make Lives Better',
-    org: 'Open to Engineering, Product, Project & Technical Program Management Roles',
+    id: 'ncsu-exp',
+    period: 'Aug 2025 – Present',
+    shortDate: 'Aug 2025',
+    shortTitle: 'NC State Ops',
+    track: 'experience',
+    trackLabel: 'Experience',
+    chapter: 'Current Role',
+    title: 'Program Manager Assistant',
+    org: 'NC State Carmichael Facility • Raleigh, NC',
     story:
-      'Excited by global-scale problems where thoughtful technology genuinely improves everyday life—bringing engineering depth, full-business thinking, and a go-the-extra-mile mindset to every team I join.',
-    highlights: ['Global Impact', 'EM / PM / Project / TPM', 'Human-Centered AI']
+      'Managing end-to-end operations, scheduling, game-day execution, and risk compliance across a portfolio of 52+ university sports and recreation clubs.',
+    highlights: ['52+ Clubs Managed', 'Risk & Safety Compliance', 'Cross-Functional Ops']
+  },
+  {
+    id: 'ministry-lead',
+    period: '2025 – Present',
+    shortDate: 'Present',
+    shortTitle: 'Ignite & Church',
+    track: 'leadership',
+    trackLabel: 'Leadership',
+    chapter: 'Faith & Community',
+    accent: true,
+    title: 'Student & Young Adult Ministry Leadership',
+    org: 'Ignite Campus Ministry & CityMovement Church • Raleigh, NC',
+    story:
+      'Living out values rooted in my Christian faith—empathy, forgiveness, integrity, and going the extra mile—as a student leader at Ignite Campus Ministry and young adult leader & worship team member at CityMovement Church Raleigh.',
+    highlights: ['Ignite Campus Ministry', 'CityMovement Raleigh', 'Servant Leadership']
   }
 ];
 
