@@ -3,8 +3,8 @@ export const PROFILE = {
   shortName: 'Nitin Vedanand',
   role: 'Engineering Management • Product, Project & Program Manager',
   credentialsBadge: 'CSPO® • M.E.M. @ NC State (3.9 GPA)',
-  tagline: 'Bridging engineering execution with Product, Project & Program leadership — building AI systems and high-velocity teams.',
-  bio: 'Master of Engineering Management candidate at NC State (3.9 GPA), CSPO®-certified leader, and former Software Engineering Associate at Amdocs. Guided by servant leadership, I operate at the intersection of Engineering Management, Product Strategy, Project Delivery, and Technical Program Governance—translating technical complexity into measurable business outcomes.',
+  tagline: 'turning complex engineering into clear business impact.',
+  bio: 'NC State M.E.M. candidate (3.9 GPA), CSPO®, and former Software Engineer at Amdocs. Guided by values rooted in my Christian faith, I bring integrity, empathy, and servant leadership to Product, Project, Program, and Engineering Management.',
   location: 'Raleigh, NC',
   phone: '984-382-9995',
   emailPrimary: 'nitinjvedanand@gmail.com',
@@ -18,58 +18,54 @@ export const PROFILE = {
 export const MANAGEMENT_PILLARS = [
   {
     id: 'product',
-    eyebrow: '01 · Product Management',
-    title: 'Strategy, Roadmaps & P&L',
-    summary:
-      '0-to-1 product discovery, pricing architecture, GTM strategy, and customer-centric feature ownership backed by financial modeling.',
-    proof: ['CSPO® & Aha! Certified', '$480K Feature Revenue', '$1.21B / $80M Case Models']
+    eyebrow: '01 · Product',
+    title: 'Strategy & Roadmaps',
+    summary: '0-to-1 discovery, GTM pricing, and P&L-backed product ownership.',
+    proof: ['CSPO® & Aha!', '$480K Feature Revenue']
   },
   {
     id: 'project',
-    eyebrow: '02 · Project Management',
-    title: 'Agile Delivery & Execution',
-    summary:
-      'End-to-end scope, schedule, sprint predictability, and CI/CD release orchestration across distributed software and mobile teams.',
-    proof: ['+25% Sprint Velocity', '90%+ Sprint Success KPI', '-25% Release Cycles']
+    eyebrow: '02 · Project',
+    title: 'Agile Delivery',
+    summary: 'Predictable sprint execution, scope control, and CI/CD releases.',
+    proof: ['+25% Velocity', '90%+ Sprint KPI']
   },
   {
     id: 'program',
-    eyebrow: '03 · Program Management',
-    title: 'Cross-Functional Governance',
-    summary:
-      'Multi-pillar roadmap alignment, operational risk compliance, supplier coordination, and Product Lifecycle Management (PLM).',
-    proof: ['3 Product Pillars in 6 Mos', '52+ Clubs Ops & Risk', 'JWST & PLM Governance']
+    eyebrow: '03 · Program',
+    title: 'Cross-Team Governance',
+    summary: 'Multi-pillar alignment, risk compliance, and lifecycle planning.',
+    proof: ['3 Pillars in 6 Mos', '52+ Clubs Ops']
   },
   {
     id: 'engineering',
-    eyebrow: '04 · Engineering Management',
-    title: 'Technical & People Leadership',
-    summary:
-      'Hands-on fluency in AI/ML systems and software architecture paired with servant-led mentoring, coaching, and stakeholder alignment.',
-    proof: ['99% BERT / 98% EEG ML', 'HRCI® & SHRM® Accredited', 'Former SWE @ Amdocs']
+    eyebrow: '04 · Engineering',
+    title: 'Technical Leadership',
+    summary: 'Hands-on AI/ML fluency paired with people-first team leadership.',
+    proof: ['99% Clinical NLP', 'HRCI® & SHRM®']
   }
 ];
 
 export const IMPACT_METRICS = [
   {
-    label: 'Sprint Velocity & Predictability',
+    label: 'Agile Delivery',
     value: '+25% / 90%+',
-    sub: 'Agile & OKR roadmaps at Amdocs across 3 product pillars'
+    sub: 'Sprint velocity & KPI at Amdocs'
   },
   {
-    label: 'Projected Feature Value',
+    label: 'Product Revenue',
     value: '$480K',
-    sub: 'Concept-to-launch UX & mobile CI/CD at ECBEE Innovations'
+    sub: 'Concept-to-launch UX at ECBEE'
   },
   {
-    label: 'Strategic Case Models',
+    label: 'Strategic Models',
     value: '$1.21B / $80M',
-    sub: 'OpenAI SMB 3-Yr P&L & Caterpillar Autonomous TaaS ARR'
+    sub: 'OpenAI SMB & Cat TaaS blueprints'
   },
   {
-    label: 'Applied AI & ML Accuracy',
-    value: '99% PHI / 98% EEG',
-    sub: 'Clinical BERT De-identification (-60% audits) & Biometric ML'
+    label: 'Applied AI Accuracy',
+    value: '99% / 98%',
+    sub: 'Clinical BERT PHI & EEG ML'
   }
 ];
 

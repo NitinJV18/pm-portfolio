@@ -22,7 +22,6 @@ import {
   Users,
   Download,
   Send,
-  Heart,
   RotateCcw,
   Target,
   ClipboardCheck,
@@ -52,6 +51,8 @@ const PILLAR_ICONS = {
   program: Network,
   engineering: Cpu
 };
+
+const FEATURED_STUDY_IDS = ['ocean-view-pil', 'medical-nlp', 'openai-smb', 'caterpillar-taas'];
 
 const INITIAL_CHAT_HISTORY = [
   {
@@ -317,30 +318,32 @@ export default function App() {
           <div className="stack-lg">
             {/* Hero Section */}
             <section className="card card-lg stack-md">
-              <div>
-                <span className="badge">
-                  Open to Engineering Manager, Product, Project & Technical Program Manager Roles
-                </span>
-                <h1 className="hero-title">
+              <div className="stack-sm">
+                <div>
+                  <span className="badge">
+                    Engineering • Product • Project • Program Management
+                  </span>
+                </div>
+                <h1 className="hero-title" style={{ margin: '0.25rem 0 0' }}>
                   Hi, I’m {PROFILE.shortName} — <span className="hero-highlight">{PROFILE.tagline}</span>
                 </h1>
-                <p className="text-secondary" style={{ fontSize: '1.02rem', lineHeight: '1.6' }}>
+                <p className="text-secondary hero-bio">
                   {PROFILE.bio}
                 </p>
               </div>
 
               <div className="btn-row hero-actions">
                 <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
-                  Explore All {CASE_STUDIES.length} Projects & Case Studies
+                  Explore Projects ({CASE_STUDIES.length})
                   <ChevronRight size={16} />
                 </button>
-                <button onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
+                <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
                   <Sparkles size={16} />
                   Ask My Portfolio AI
-                  <span className="ai-live-dot" aria-hidden="true" />
-                </button>
-                <button onClick={() => navigateTo('experience')} className="btn btn-secondary">
-                  View Work Experience & Education
+                  <span
+                    className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+                    aria-hidden="true"
+                  />
                 </button>
                 <a
                   href={PROFILE.resumePdfPath}
@@ -350,7 +353,7 @@ export default function App() {
                   className="btn btn-outline"
                 >
                   <Download size={16} />
-                  Download Resume PDF
+                  Resume PDF
                 </a>
                 <a
                   href={PROFILE.linkedin}
@@ -368,40 +371,22 @@ export default function App() {
                 <span className="meta-link">
                   <MapPin size={14} /> {PROFILE.location}
                 </span>
-                <a href={`tel:${PROFILE.phone}`} className="meta-link">
-                  <Phone size={14} /> {PROFILE.phone}
-                </a>
                 <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">
                   <Mail size={14} /> {PROFILE.emailPrimary}
                 </a>
-                <a href={`mailto:${PROFILE.emailAcademic}`} className="meta-link">
-                  <GraduationCap size={14} /> {PROFILE.emailAcademic}
+                <a href={`tel:${PROFILE.phone}`} className="meta-link">
+                  <Phone size={14} /> {PROFILE.phone}
                 </a>
-              </div>
-
-              {/* Subtle Faith & Servant Leadership Callout Card */}
-              <div className="subcard" style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', padding: '1.15rem', borderColor: 'var(--border-color)' }}>
-                <div style={{ padding: '0.45rem', borderRadius: '0.4rem', background: 'var(--primary-soft)', color: 'var(--primary)' }}>
-                  <Heart size={18} />
-                </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--text-main)' }}>
-                    Community & Ministry Leadership
-                  </div>
-                  <p className="text-secondary" style={{ fontSize: '0.84rem', marginTop: '0.15rem' }}>
-                    Grounded in Christian values and servant leadership. Active as a student leader at <strong>Ignite Campus Ministry</strong> and a young adult leader & worship team member at <strong>CityMovement Church Raleigh</strong>.
-                  </p>
-                </div>
               </div>
 
               <div className="grid-4 divider-top">
                 {IMPACT_METRICS.map((m, idx) => (
                   <div key={idx} className="subcard">
                     <div className="metric-value">{m.value}</div>
-                    <div style={{ fontWeight: 700, fontSize: '0.9rem', marginTop: '0.25rem' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.88rem', marginTop: '0.2rem' }}>
                       {m.label}
                     </div>
-                    <div className="text-muted" style={{ fontSize: '0.78rem', marginTop: '0.2rem' }}>
+                    <div className="text-muted" style={{ fontSize: '0.76rem', marginTop: '0.15rem' }}>
                       {m.sub}
                     </div>
                   </div>
@@ -413,12 +398,9 @@ export default function App() {
             <section className="stack-md">
               <div className="flex-between">
                 <div>
-                  <span className="eyebrow">Engineering Management Scope</span>
-                  <h2 className="section-title">Product, Project, Program & Engineering Leadership</h2>
+                  <span className="eyebrow">Core Focus</span>
+                  <h2 className="section-title">How I Lead Across Disciplines</h2>
                 </div>
-                <span className="text-muted" style={{ fontSize: '0.82rem' }}>
-                  Bridging engineering execution with cross-functional business outcomes
-                </span>
               </div>
 
               <div className="grid-4">
@@ -430,13 +412,13 @@ export default function App() {
                         <PillarIcon size={18} />
                       </div>
                       <span className="eyebrow" style={{ marginBottom: 0 }}>{pillar.eyebrow}</span>
-                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                      <h3 style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-main)' }}>
                         {pillar.title}
                       </h3>
-                      <p className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.55, flex: 1 }}>
+                      <p className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.5, flex: 1 }}>
                         {pillar.summary}
                       </p>
-                      <div className="btn-row" style={{ gap: '0.35rem', paddingTop: '0.45rem' }}>
+                      <div className="btn-row" style={{ gap: '0.35rem', paddingTop: '0.35rem' }}>
                         {pillar.proof.map((item, idx) => (
                           <span key={idx} className="tag" style={{ fontSize: '0.7rem' }}>{item}</span>
                         ))}
@@ -447,42 +429,45 @@ export default function App() {
               </div>
             </section>
 
-            {/* Experience & Education Split */}
+            {/* Concise Career & Education Snapshot */}
             <section className="grid-split">
               <div className="card stack-md">
                 <div className="flex-between">
                   <div>
-                    <span className="eyebrow">Career Track Record</span>
-                    <h2 className="section-title">Work Experience</h2>
+                    <span className="eyebrow">Experience Snapshot</span>
+                    <h2 className="section-title">Career Track Record</h2>
                   </div>
                   <button
+                    type="button"
                     onClick={() => navigateTo('experience')}
                     className="btn btn-outline"
                     style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem' }}
                   >
-                    Full Resume View <ChevronRight size={14} />
+                    Full Bio & Resume <ChevronRight size={14} />
                   </button>
                 </div>
 
-                <div className="stack-md">
+                <div className="stack-sm">
                   {EXPERIENCE.map((exp) => (
-                    <div key={exp.id} className="subcard stack-sm">
+                    <div key={exp.id} className="subcard stack-sm" style={{ padding: '0.9rem 1rem' }}>
                       <div className="flex-between">
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>
+                          <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
                             {exp.role} <span className="text-accent">@ {exp.company}</span>
                           </div>
-                          <div className="text-muted" style={{ fontSize: '0.78rem' }}>
-                            {exp.type} • {exp.location}
+                          <div className="text-muted" style={{ fontSize: '0.76rem' }}>
+                            {exp.type}
                           </div>
                         </div>
-                        <span className="tag font-mono">{exp.period}</span>
+                        <span className="tag font-mono" style={{ fontSize: '0.72rem' }}>{exp.period}</span>
                       </div>
-                      <ul className="stack-sm text-secondary" style={{ fontSize: '0.84rem', paddingLeft: '1rem' }}>
-                        {exp.highlights.map((bullet, idx) => (
-                          <li key={idx}>{bullet}</li>
+                      <div className="btn-row" style={{ gap: '0.35rem' }}>
+                        {exp.metrics.map((metric, mIdx) => (
+                          <span key={mIdx} className="badge font-mono" style={{ fontSize: '0.68rem' }}>
+                            {metric}
+                          </span>
                         ))}
-                      </ul>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -494,39 +479,44 @@ export default function App() {
                     <span className="eyebrow">Academic Foundation</span>
                     <h2 className="section-title">Education</h2>
                   </div>
-                  <div className="stack-md">
+                  <div className="stack-sm">
                     {EDUCATION.map((edu, idx) => (
-                      <div key={idx} className="subcard stack-sm">
+                      <div key={idx} className="subcard stack-sm" style={{ padding: '0.9rem 1rem' }}>
                         <div className="flex-between">
                           <div>
-                            <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{edu.school}</div>
-                            <div className="text-accent" style={{ fontSize: '0.82rem', fontWeight: 600 }}>
+                            <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{edu.school}</div>
+                            <div className="text-accent" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
                               {edu.degree}
                             </div>
                           </div>
                           <span className="badge font-mono">GPA: {edu.gpa}</span>
                         </div>
-                        <div className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                        <div className="text-muted font-mono" style={{ fontSize: '0.74rem' }}>
                           {edu.period} • {edu.location}
-                        </div>
-                        <div className="btn-row" style={{ gap: '0.4rem', marginTop: '0.25rem' }}>
-                          {edu.coursework.map((cw, cIdx) => (
-                            <span key={cIdx} className="tag">{cw}</span>
-                          ))}
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="card stack-md">
-                  <h2 className="section-title">Engineering, Product, Project & Program Toolkit</h2>
+                <div className="card stack-sm">
+                  <div className="flex-between">
+                    <h2 className="section-title" style={{ fontSize: '1.1rem' }}>Core Toolkit</h2>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo('certifications')}
+                      className="meta-link"
+                      style={{ fontSize: '0.78rem', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}
+                    >
+                      {CERTIFICATIONS.length} Credentials <ChevronRight size={13} />
+                    </button>
+                  </div>
                   {SKILL_GROUPS.map((grp, idx) => (
-                    <div key={idx} className="stack-sm">
-                      <div className="eyebrow">{grp.title}</div>
-                      <div className="btn-row" style={{ gap: '0.4rem' }}>
-                        {grp.items.map((skill, sIdx) => (
-                          <span key={sIdx} className="tag">{skill}</span>
+                    <div key={idx} className="stack-sm" style={{ gap: '0.4rem' }}>
+                      <div className="eyebrow" style={{ marginBottom: 0 }}>{grp.title}</div>
+                      <div className="btn-row" style={{ gap: '0.35rem' }}>
+                        {grp.items.slice(0, 5).map((skill, sIdx) => (
+                          <span key={sIdx} className="tag" style={{ fontSize: '0.72rem' }}>{skill}</span>
                         ))}
                       </div>
                     </div>
@@ -539,16 +529,16 @@ export default function App() {
             <section className="stack-md">
               <div className="flex-between">
                 <div>
-                  <span className="eyebrow">Selected Work & Strategic Blueprints</span>
-                  <h2 className="section-title">Featured Product Builds & Case Studies</h2>
+                  <span className="eyebrow">Selected Work</span>
+                  <h2 className="section-title">Featured Projects & Case Studies</h2>
                 </div>
-                <button onClick={() => navigateTo('projects')} className="btn btn-outline">
+                <button type="button" onClick={() => navigateTo('projects')} className="btn btn-outline">
                   View All {CASE_STUDIES.length} Projects <ChevronRight size={15} />
                 </button>
               </div>
 
-              <div className="grid-3">
-                {CASE_STUDIES.slice(0, 6).map((study) => (
+              <div className="grid-2">
+                {CASE_STUDIES.filter((s) => FEATURED_STUDY_IDS.includes(s.id)).map((study) => (
                   <div
                     key={study.id}
                     onClick={() => {
@@ -564,10 +554,10 @@ export default function App() {
                           {study.date}
                         </span>
                       </div>
-                      <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: '0.25rem' }}>
+                      <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginTop: '0.15rem' }}>
                         {study.title}
                       </h3>
-                      <p className="text-secondary" style={{ fontSize: '0.84rem' }}>
+                      <p className="text-secondary line-clamp-2" style={{ fontSize: '0.84rem' }}>
                         {study.summary}
                       </p>
                     </div>
@@ -584,7 +574,7 @@ export default function App() {
                         ))}
                       </div>
                       <div className="flex-between text-accent" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
-                        <span>Inspect Full Case Study</span>
+                        <span>Inspect Case Study</span>
                         <ArrowUpRight size={16} />
                       </div>
                     </div>
