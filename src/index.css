@@ -1509,237 +1509,133 @@ input:focus-visible {
   background-color: #f59e0b;
 }
 
-.gantt-scroll {
+/* Horizontal Git-Branch SVG Timeline */
+.gitgraph-scroll {
   overflow-x: auto;
-  padding-bottom: 0.35rem;
+  border-radius: 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  padding: 0.85rem 0.75rem 0.6rem;
   -webkit-overflow-scrolling: touch;
 }
 
-.gantt-board {
-  min-width: 740px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.gantt-axis-row {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  align-items: center;
-  gap: 0.85rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.gantt-lane-head-spacer {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.gantt-axis-track {
-  position: relative;
-  height: 1.8rem;
-}
-
-.gantt-year-tick {
-  position: absolute;
-  bottom: 0.15rem;
-  transform: translateX(-50%);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.gantt-today-pill {
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
-  padding: 0.12rem 0.48rem;
-  border-radius: 999px;
-  background-color: #10b981;
-  color: #022c22;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
-  z-index: 4;
-}
-
-.gantt-lanes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.gantt-lane-row {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.gantt-lane-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.gantt-lane-track {
-  position: relative;
-  border-radius: 0.75rem;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  overflow: hidden;
-}
-
-.gantt-gridline {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background-color: var(--border-color);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.gantt-today-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  transform: translateX(-50%);
-  background: repeating-linear-gradient(
-    to bottom,
-    #10b981 0,
-    #10b981 5px,
-    transparent 5px,
-    transparent 9px
-  );
-  z-index: 3;
-  pointer-events: none;
-}
-
-.gantt-bar {
-  position: absolute;
-  height: 32px;
-  border-radius: 0.55rem;
-  border: 1.5px solid transparent;
-  padding: 0 0.55rem;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  font-family: inherit;
-  overflow: hidden;
-  z-index: 2;
-  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
-}
-
-.gantt-bar:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-  z-index: 5;
-}
-
-.gantt-bar.track-experience {
-  background-color: rgba(20, 184, 166, 0.2);
-  border-color: rgba(20, 184, 166, 0.55);
-  color: #ccfbf1;
-}
-
-.gantt-bar.track-education {
-  background-color: rgba(56, 189, 248, 0.2);
-  border-color: rgba(56, 189, 248, 0.55);
-  color: #e0f2fe;
-}
-
-.gantt-bar.track-leadership {
-  background-color: rgba(245, 158, 11, 0.18);
-  border-color: rgba(245, 158, 11, 0.55);
-  color: #fef3c7;
-}
-
-.app-shell:not(.dark-theme) .gantt-bar.track-experience {
-  background-color: rgba(13, 148, 136, 0.14);
-  color: #115e59;
-}
-
-.app-shell:not(.dark-theme) .gantt-bar.track-education {
-  background-color: rgba(2, 132, 199, 0.14);
-  color: #075985;
-}
-
-.app-shell:not(.dark-theme) .gantt-bar.track-leadership {
-  background-color: rgba(217, 119, 6, 0.14);
-  color: #92400e;
-}
-
-.gantt-bar.is-projected {
-  border-style: dashed;
-}
-
-.gantt-bar-progress {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background-color: rgba(56, 189, 248, 0.24);
-  pointer-events: none;
-}
-
-.gantt-bar.is-selected {
-  border-style: solid;
-  border-width: 2px;
-  box-shadow: 0 0 0 3px var(--primary-soft), 0 8px 18px -6px rgba(0, 0, 0, 0.35);
-  z-index: 6;
-}
-
-.gantt-bar.track-experience.is-selected {
-  background-color: #0f766e;
-  border-color: #5eead4;
-  color: #ffffff;
-}
-
-.gantt-bar.track-education.is-selected {
-  background-color: #0369a1;
-  border-color: #7dd3fc;
-  color: #ffffff;
-}
-
-.gantt-bar.track-leadership.is-selected {
-  background-color: #b45309;
-  border-color: #fde68a;
-  color: #ffffff;
-}
-
-.gantt-bar-content {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-width: 0;
+.gitgraph-svg {
+  display: block;
   width: 100%;
+  min-width: 780px;
+  height: auto;
+  overflow: visible;
 }
 
-.gantt-bar-pulse {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background-color: #34d399;
-  flex-shrink: 0;
-  box-shadow: 0 0 8px #34d399;
+.gitgraph-gridline {
+  stroke: var(--border-color);
+  stroke-width: 1;
+  opacity: 0.45;
 }
 
-.gantt-bar-text {
-  font-size: 0.74rem;
+.gitgraph-year {
+  fill: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gitgraph-lane-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
   font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.gitgraph-lane-tag.track-education {
+  fill: #38bdf8;
+}
+
+.gitgraph-lane-tag.track-experience {
+  fill: #14b8a6;
+}
+
+.gitgraph-lane-tag.track-leadership {
+  fill: #f59e0b;
+}
+
+.gitgraph-trunk {
+  stroke: var(--border-color);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.gitgraph-trunk-future {
+  stroke: var(--border-color);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 5;
+  opacity: 0.4;
+}
+
+.gitgraph-today-line {
+  stroke: #10b981;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+}
+
+.gitgraph-today-text {
+  fill: #022c22;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.gitgraph-branch {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.22s ease, filter 0.2s ease;
+}
+
+.gitgraph-branch:hover {
+  filter: brightness(1.12);
+}
+
+.gitgraph-branch.is-dimmed {
+  opacity: 0.22;
+}
+
+.gitgraph-branch.is-dimmed:hover {
+  opacity: 0.55;
+}
+
+.gitgraph-label {
+  fill: var(--text-secondary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  user-select: none;
+  transition: fill 0.18s ease;
+}
+
+.gitgraph-label.is-selected {
+  fill: var(--text-main);
+  font-weight: 700;
+}
+
+.gitgraph-head-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: headPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes headPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.08;
+  }
 }
 
 .gantt-status-live {
