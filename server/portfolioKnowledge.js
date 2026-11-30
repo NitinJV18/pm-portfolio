@@ -78,7 +78,8 @@ const PORTFOLIO_KNOWLEDGE = {
       'Guided by Christian faith and servant leadership (integrity, empathy, people-first execution)',
       'Student Leader at Ignite Campus Ministry (2025 – Present)',
       'Young Adult Leader & Worship Team Member at CityMovement Church Raleigh (2025 – Present)',
-      'Zealous Community & Events Host for 60+ international participants (Oct 2023 – Jul 2025)',
+      'International Global Forum in Malaysia (3-day event, Aug 2024): learned cross-cultural organizational culture-setting and building teams from scratch',
+      'Zealous Community (Sep 2024 – Jul 2025): Worship Team member and Coordinator for Community Events (60+ participants)',
       'Centre Lead, PR & Design at ANOKHA-NGO managing 15+ volunteers (Dec 2019 – Aug 2023)'
     ]
   },

@@ -80,8 +80,28 @@ function buildBranchGeometry(item) {
     };
   }
 
-  // Sub-branch off Leadership (Shelton Leadership Center — Mar 2026)
+  // Point / short-event sub-branches off Leadership (Malaysia 3-day forum in Aug 2024 & Shelton Center in Mar 2026)
   if (item.laneRow === 1) {
+    if (item.id === 'malaysia-forum') {
+      const xNode = xStart;
+      const xOut = xNode - 24;
+      const xMerge = xNode + 22;
+      const curveOut = sCurve(xOut, Y_MAIN, xNode, Y_SUB);
+      const curveIn = sCurve(xNode, Y_SUB, xMerge, Y_LEAD);
+      return {
+        y: Y_SUB,
+        xStart: xNode,
+        xEnd: xNode,
+        xMid: xNode,
+        extendsFuture: false,
+        solidPath: `${curveOut} ${curveIn.replace(/^M [^ ]+ [^ ]+ /, '')}`,
+        futurePath: null,
+        nodes: [{ x: xNode, y: Y_SUB, kind: 'milestone' }],
+        labelX: xNode - 8,
+        labelY: Y_SUB + 22
+      };
+    }
+
     const xBranchStart = xStart - 16;
     const xBranchEnd = Math.max(xEnd, xStart + 26);
     const xMergeEnd = xBranchEnd + 16;
@@ -341,7 +361,8 @@ export default function JourneyTimeline({
                 .replace(' — M.E.M. (3.9)', ' M.E.M.')
                 .replace(' — SWE Associate', '')
                 .replace(' — Program Mgr Asst', ' Ops')
-                .replace('Zealous & Malaysia Forum', 'Malaysia Forum')
+                .replace('Zealous Community', 'Zealous')
+                .replace('Malaysia Forum', "Malaysia (Aug '24)")
                 .replace('ANOKHA-NGO Lead', 'ANOKHA-NGO')
                 .replace('ECBEE Intern', 'ECBEE');
 

@@ -108,23 +108,43 @@ export const JOURNEY_TIMELINE = [
     highlights: ['+25% Sprint Velocity', '90%+ Sprint KPI', '3 Pillars in 6 Mos']
   },
   {
-    id: 'malaysia-lead',
-    start: '2023-10',
-    end: '2025-07',
+    id: 'malaysia-forum',
+    start: '2024-08',
+    end: '2024-08',
     isCurrent: false,
-    laneRow: 0,
-    period: 'Oct 2023 – Jul 2025',
-    duration: '1 yr 10 mos',
-    shortTitle: 'Zealous & Malaysia Forum',
+    laneRow: 1,
+    isMilestone: true,
+    period: 'August 2024 (3-Day Event)',
+    duration: '3-Day Event',
+    shortTitle: 'Malaysia Forum',
     track: 'leadership',
     trackLabel: 'Leadership',
     chapter: 'Defining Moment',
     accent: true,
-    title: 'Global Forum & Culture Building From Scratch (Malaysia)',
-    org: 'Zealous Community & International Forum • Malaysia',
+    title: 'International Forum in Malaysia — Setting Culture & Building a Team From Scratch',
+    org: 'International Community & Mentorship Forum • Malaysia',
     story:
-      'Hosted cross-cultural conferences for 60+ participants—including a defining experience in Malaysia interacting with people from all over the world, learning firsthand how to set organizational culture and build a team from scratch.',
-    highlights: ['Malaysia Global Forum', '60+ Participants', 'Culture From Scratch']
+      'A defining 3-day global gathering in August 2024 where I interacted with people from all over the world and learned firsthand the fundamentals of setting healthy organizational culture and building a cohesive team from scratch.',
+    highlights: ['3-Day Global Forum', 'Aug 2024 • Malaysia', 'Culture From Scratch']
+  },
+  {
+    id: 'zealous-lead',
+    start: '2024-09',
+    end: '2025-07',
+    isCurrent: false,
+    laneRow: 0,
+    period: 'Sep 2024 – Jul 2025',
+    duration: '11 mos',
+    shortTitle: 'Zealous Community',
+    track: 'leadership',
+    trackLabel: 'Leadership',
+    chapter: 'Community & Worship Leadership',
+    accent: true,
+    title: 'Worship Team & Community Events Coordinator — Zealous',
+    org: 'Zealous Community',
+    story:
+      'Put the culture-building lessons from Malaysia straight into action—serving on the worship team and coordinating community-driven events and discussion groups for 60+ participants, leading with empathy, forgiveness, integrity, and going the extra mile.',
+    highlights: ['Worship Team', 'Community Events Coordinator', '60+ Participants']
   },
   {
     id: 'ncsu-edu',
@@ -351,11 +371,18 @@ export const LEADERSHIP = [
       'Serving as a student leader at Ignite Campus Ministry and young adult leader / worship team member at CityMovement Church Raleigh, grounding leadership in community care, integrity, and service.'
   },
   {
-    role: 'Zealous Community & Events Host',
-    org: 'International Community & Mentorship Forum',
-    period: 'Oct 2023 – Jul 2025',
+    role: 'Worship Team & Community Events Coordinator',
+    org: 'Zealous Community',
+    period: 'Sep 2024 – Jul 2025',
     detail:
-      'Hosted community-driven conferences and discussion groups for 60+ participants, including an international forum in Malaysia focused on fostering mentorship, inclusive community-building, and cross-cultural collaboration.'
+      'Served on the worship team and coordinated community events and discussion groups for 60+ participants—building welcoming, high-trust community culture through empathy, integrity, and servant leadership.'
+  },
+  {
+    role: 'Global Forum Participant & Culture Builder',
+    org: 'International Community & Mentorship Forum (Malaysia)',
+    period: 'August 2024 (3-Day Event)',
+    detail:
+      'Participated in a 3-day international forum in Malaysia with peers from around the world, learning firsthand how to set intentional organizational culture and build a cohesive team from scratch.'
   },
   {
     role: 'Centre Lead, PR & Design',
