@@ -123,7 +123,7 @@ const PORTFOLIO_KNOWLEDGE = {
       tracks: ['product', 'engineering'],
       metrics: ['+20% CSAT in 2 quarters', '+15% faster decisions', 'Python, SQL & Power BI'],
       summary:
-        'Analyzed market trends and continuous user feedback via Python, SQL, and Power BI—accelerating roadmap decisions by 15% and increasing CSAT by 20%.'
+        'Analyzed market trends and continuous user feedback with Python, SQL, and Power BI, speeding up roadmap decisions by 15% and raising customer satisfaction (CSAT) by 20%.'
     }
   ],
 
@@ -131,7 +131,7 @@ const PORTFOLIO_KNOWLEDGE = {
     {
       id: 'shelton-interdisciplinary',
       name: 'Thriving in Interdisciplinary Teams Workshop Series',
-      provider: 'Shelton Leadership Center — NC State University',
+      provider: 'Shelton Leadership Center, NC State University',
       issued: 'March 2026',
       certId: 'NC State Shelton Leadership Center Graduate',
       validUntil: 'No Expiration',
@@ -208,7 +208,7 @@ const PORTFOLIO_KNOWLEDGE = {
     },
     {
       id: 'openai-smb',
-      title: 'OpenAI: ChatGPT Business — "The Missing Middle"',
+      title: 'OpenAI: ChatGPT Business ("The Missing Middle")',
       category: 'Product & GTM Strategy',
       date: 'April 2026',
       role: 'Product Strategy, GTM & 3-Year Financial Modeling',

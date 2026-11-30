@@ -456,7 +456,7 @@ export default function App() {
                   </span>
                 </div>
                 <h1 className="hero-title" style={{ margin: '0.25rem 0 0' }}>
-                  Hi, I’m {PROFILE.shortName} — <span className="hero-highlight">{PROFILE.tagline}</span>
+                  Hi, I’m {PROFILE.shortName}. <span className="hero-highlight">{PROFILE.tagline}</span>
                 </h1>
                 <p className="text-secondary hero-bio">
                   {PROFILE.bio}
@@ -677,7 +677,7 @@ export default function App() {
                       <div>
                         <span className="eyebrow">{exp.type}</span>
                         <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>
-                          {exp.role} — <span className="text-accent">{exp.company}</span>
+                          {exp.role} at <span className="text-accent">{exp.company}</span>
                         </h3>
                         <div className="text-muted" style={{ fontSize: '0.8rem' }}>{exp.location}</div>
                       </div>
@@ -779,7 +779,7 @@ export default function App() {
                   Product Builds, AI Pipelines & Strategic Case Studies ({filteredProjects.length})
                 </h1>
                 <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-                  Click any project card to open the full interactive dossier, architecture breakdown, and financial model.
+                  Click any project card to read the full breakdown, solution design, and financial model.
                 </p>
               </div>
 
@@ -858,7 +858,7 @@ export default function App() {
                 <span className="eyebrow">Portfolio Q&amp;A &amp; Job Description Fitter</span>
                 <h1 className="page-title">Ask My Portfolio AI</h1>
                 <p className="text-muted" style={{ fontSize: '0.92rem', marginTop: '0.3rem' }}>
-                  Ask anything about Nitin's story, experience, and {CASE_STUDIES.length} case studies—or paste a full Job Description to evaluate role fit.
+                  Ask anything about Nitin's story, experience, and {CASE_STUDIES.length} case studies, or paste a full Job Description to check role fit.
                 </p>
               </div>
             </div>

@@ -357,12 +357,11 @@ export default function JourneyTimeline({
               const isDimmed = activeTrack !== 'all' && item.track !== activeTrack;
 
               const shortDisplay = item.shortTitle
-                .replace(' — B.Tech CS & Business', ' B.Tech')
-                .replace(' — M.E.M. (3.9)', ' M.E.M.')
-                .replace(' — SWE Associate', '')
-                .replace(' — Program Mgr Asst', ' Ops')
+                .replace(' B.Tech CS & Business', ' B.Tech')
+                .replace(' M.E.M. (3.9)', ' M.E.M.')
+                .replace(' SWE Associate', '')
+                .replace(' Program Mgr Asst', ' Ops')
                 .replace('Zealous Community', 'Zealous')
-                .replace('Malaysia Forum', "Malaysia (Aug '24)")
                 .replace('ANOKHA-NGO Lead', 'ANOKHA-NGO')
                 .replace('ECBEE Intern', 'ECBEE');
 
