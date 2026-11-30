@@ -1,15 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   Briefcase,
   Award,
-  Cpu,
+  Sparkles,
   Layers,
   ExternalLink,
   ChevronRight,
   CheckCircle2,
   AlertTriangle,
   ShieldCheck,
-  Terminal,
   Copy,
   Check,
   X,
@@ -23,7 +22,8 @@ import {
   Users,
   Download,
   Send,
-  Heart
+  Heart,
+  RotateCcw
 } from 'lucide-react';
 import {
   PROFILE,
@@ -35,6 +35,23 @@ import {
   CASE_STUDIES,
   CERTIFICATIONS
 } from './data/portfolioData';
+import ChatMarkdown from './components/ChatMarkdown';
+
+const CURRENT_YEAR = new Date().getFullYear();
+
+const INITIAL_CHAT_HISTORY = [
+  {
+    sender: 'ai',
+    text: `Hi there! I'm **Nitin's Portfolio AI Assistant**. Ask me anything about:\n* His **Product & Technical Program Management** experience\n* **Agile & OKR metrics** at Amdocs (+25% sprint velocity, 90%+ Sprint Success KPI)\n* His **${CASE_STUDIES.length} projects & case studies** (OpenAI SMB, NVIDIA Rubin, Caterpillar TaaS, Clinical NLP, and more)\n* Education, certifications, or leadership background`
+  }
+];
+
+const SUGGESTED_PROMPTS = [
+  "Summarize Nitin's PM & Agile impact",
+  'Tell me about the OpenAI SMB case study',
+  'What AI & ML systems has he built?',
+  'Explain his Caterpillar TaaS strategy'
+];
 
 const LinkedInLogo = ({ size = 16, ...props }) => (
   <svg
@@ -60,12 +77,20 @@ export default function App() {
 
   // Ask Portfolio AI Assistant State (Connected to Render Backend Proxy)
   const [chatQuery, setChatQuery] = useState('');
-  const [chatHistory, setChatHistory] = useState([
-    {
-      sender: 'ai',
-      text: "Hi there! I'm Nitin's portfolio AI assistant. Feel free to ask me anything about his product management experience, Agile metrics at Amdocs, case studies (like OpenAI or Caterpillar), or his leadership background!"
+  const [chatHistory, setChatHistory] = useState(INITIAL_CHAT_HISTORY);
+  const [isThinking, setIsThinking] = useState(false);
+  const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    if (activePage === 'ai-assistant') {
+      chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  ]);
+  }, [chatHistory, isThinking, activePage]);
+
+  const navigateTo = (pageId) => {
+    setActivePage(pageId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const categories = [
     'All',
@@ -74,7 +99,7 @@ export default function App() {
     'Systems, PLM & Supply Chain'
   ];
 
-  const filteredProjects = React.useMemo(() => {
+  const filteredProjects = useMemo(() => {
     if (selectedCategory === 'All') return CASE_STUDIES;
     return CASE_STUDIES.filter((p) => p.category === selectedCategory);
   }, [selectedCategory]);
@@ -85,14 +110,13 @@ export default function App() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-const handleSendMessage = async (e) => {
-    e.preventDefault();
-    if (!chatQuery.trim()) return;
+  const sendChatMessage = async (rawMessage) => {
+    const userMsg = rawMessage.trim();
+    if (!userMsg || isThinking) return;
 
-    const userMsg = chatQuery;
     setChatQuery('');
     setChatHistory((prev) => [...prev, { sender: 'user', text: userMsg }]);
-    setChatHistory((prev) => [...prev, { sender: 'ai', text: 'Thinking...' }]);
+    setIsThinking(true);
 
     try {
       const response = await fetch('https://pm-portfolio-backend-1qdk.onrender.com/api/chat', {
@@ -102,26 +126,40 @@ const handleSendMessage = async (e) => {
       });
 
       const data = await response.json();
-      
-      setChatHistory((prev) => {
-        const newHistory = [...prev];
-        newHistory.pop(); // remove "Thinking..."
-        return [...newHistory, { sender: 'ai', text: data.reply || 'Sorry, no response received.' }];
-      });
-    } catch (error) {
-      setChatHistory((prev) => {
-        const newHistory = [...prev];
-        newHistory.pop();
-        return [...newHistory, { sender: 'ai', text: 'Error connecting to the AI assistant server. Please try again later.' }];
-      });
+
+      setChatHistory((prev) => [
+        ...prev,
+        { sender: 'ai', text: data.reply || 'Sorry, no response received.' }
+      ]);
+    } catch {
+      setChatHistory((prev) => [
+        ...prev,
+        {
+          sender: 'ai',
+          text: 'Error connecting to the AI assistant server. Please try again in a moment.'
+        }
+      ]);
+    } finally {
+      setIsThinking(false);
     }
+  };
+
+  const handleSendMessage = (e) => {
+    e.preventDefault();
+    sendChatMessage(chatQuery);
+  };
+
+  const handleResetChat = () => {
+    if (isThinking) return;
+    setChatHistory(INITIAL_CHAT_HISTORY);
+    setChatQuery('');
   };
   return (
     <div className={`app-shell ${theme === 'dark' ? 'dark-theme' : ''}`}>
       {/* Sticky Top Header */}
       <header className="site-header">
         <div className="container header-inner">
-          <div className="brand" onClick={() => setActivePage('overview')}>
+          <div className="brand" onClick={() => navigateTo('overview')}>
             <div className="brand-avatar">NV</div>
             <div>
               <div className="brand-name">
@@ -136,19 +174,20 @@ const handleSendMessage = async (e) => {
             {[
               { id: 'overview', label: 'Overview', icon: Layers },
               { id: 'experience', label: 'Experience & Bio', icon: GraduationCap },
-              { id: 'projects', label: 'Projects & Case Studies (10)', icon: Briefcase },
-              { id: 'ai-assistant', label: 'Ask My Portfolio AI', icon: Cpu },
-              { id: 'certifications', label: 'Credentials (4)', icon: Award }
+              { id: 'projects', label: `Projects & Case Studies (${CASE_STUDIES.length})`, icon: Briefcase },
+              { id: 'certifications', label: `Credentials (${CERTIFICATIONS.length})`, icon: Award },
+              { id: 'ai-assistant', label: 'Ask My Portfolio AI', icon: Sparkles, isAi: true }
             ].map((item) => {
               const Icon = item.icon;
               return (
                 <button
                   key={item.id}
-                  onClick={() => setActivePage(item.id)}
-                  className={`nav-tab ${activePage === item.id ? 'active' : ''}`}
+                  onClick={() => navigateTo(item.id)}
+                  className={`nav-tab ${item.isAi ? 'nav-tab-ai' : ''} ${activePage === item.id ? 'active' : ''}`}
                 >
                   <Icon size={15} />
                   <span>{item.label}</span>
+                  {item.isAi && <span className="ai-live-dot" aria-hidden="true" />}
                 </button>
               );
             })}
@@ -184,11 +223,16 @@ const handleSendMessage = async (e) => {
               </div>
 
               <div className="btn-row">
-                <button onClick={() => setActivePage('projects')} className="btn btn-primary">
-                  Explore All 10 Projects & Case Studies
+                <button onClick={() => navigateTo('projects')} className="btn btn-primary">
+                  Explore All {CASE_STUDIES.length} Projects & Case Studies
                   <ChevronRight size={16} />
                 </button>
-                <button onClick={() => setActivePage('experience')} className="btn btn-secondary">
+                <button onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
+                  <Sparkles size={16} />
+                  Ask My Portfolio AI
+                  <span className="ai-live-dot" aria-hidden="true" />
+                </button>
+                <button onClick={() => navigateTo('experience')} className="btn btn-secondary">
                   View Work Experience & Education
                 </button>
                 <a
@@ -267,7 +311,7 @@ const handleSendMessage = async (e) => {
                     <h2 className="section-title">Work Experience</h2>
                   </div>
                   <button
-                    onClick={() => setActivePage('experience')}
+                    onClick={() => navigateTo('experience')}
                     className="btn btn-outline"
                     style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem' }}
                   >
@@ -353,8 +397,8 @@ const handleSendMessage = async (e) => {
                   <span className="eyebrow">Selected Work & Strategic Blueprints</span>
                   <h2 className="section-title">Featured Product Builds & Case Studies</h2>
                 </div>
-                <button onClick={() => setActivePage('projects')} className="btn btn-outline">
-                  View All 10 Projects <ChevronRight size={15} />
+                <button onClick={() => navigateTo('projects')} className="btn btn-outline">
+                  View All {CASE_STUDIES.length} Projects <ChevronRight size={15} />
                 </button>
               </div>
 
@@ -489,7 +533,7 @@ const handleSendMessage = async (e) => {
                           {edu.degree}
                         </p>
                       </div>
-                      <span className="badge font-mono">CGPA: {edu.gpa}</span>
+                      <span className="badge font-mono">GPA: {edu.gpa}</span>
                     </div>
                     <div className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
                       {edu.period} • {edu.location}
@@ -617,62 +661,120 @@ const handleSendMessage = async (e) => {
                 <span className="eyebrow">Recruiter AI Assistant</span>
                 <h1 className="page-title">Ask My Portfolio AI (Recruiter Assistant)</h1>
                 <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-                  Recruiters and hiring managers can instantly query Nitin's experience, leadership style, and strategic case studies.
+                  Recruiters and hiring managers can instantly query Nitin's experience, leadership style, and all {CASE_STUDIES.length} strategic case studies.
                 </p>
               </div>
             </div>
 
-            <div className="card stack-md" style={{ display: 'flex', flexDirection: 'column', height: '560px', maxWidth: '800px', margin: '0 auto', width: '100%' }}>
-              <div className="flex-between" style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <div className="brand-avatar" style={{ width: '32px', height: '32px', fontSize: '0.85rem' }}>AI</div>
+            <div className="card chat-container">
+              <div className="chat-header">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+                  <div className="chat-avatar chat-avatar-ai" style={{ width: '36px', height: '36px', marginTop: 0 }}>
+                    <Sparkles size={16} />
+                  </div>
                   <div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Nitin's Portfolio Assistant</h3>
-                    <div className="text-muted" style={{ fontSize: '0.72rem' }}>Powered securely via Render & Gemini API</div>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 700, lineHeight: 1.2 }}>Nitin's Portfolio Assistant</h3>
+                    <div className="text-muted" style={{ fontSize: '0.74rem' }}>Powered securely via Render & Gemini API</div>
                   </div>
                 </div>
-                <span className="badge font-mono">Live Proxy</span>
+                <div className="btn-row" style={{ gap: '0.5rem' }}>
+                  <span className="badge font-mono">
+                    <span className="ai-live-dot" aria-hidden="true" />
+                    Live Proxy
+                  </span>
+                  {chatHistory.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={handleResetChat}
+                      disabled={isThinking}
+                      className="btn btn-outline"
+                      style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem' }}
+                      title="Reset conversation"
+                    >
+                      <RotateCcw size={13} />
+                      New Chat
+                    </button>
+                  )}
+                </div>
               </div>
 
-              <div className="stack-md" style={{ flex: 1, overflowY: 'auto', paddingRight: '0.25rem' }}>
+              <div className="chat-messages">
                 {chatHistory.map((msg, idx) => (
                   <div
                     key={idx}
-                    style={{
-                      display: 'flex',
-                      justifyContent: msg.sender === 'user' ? 'flex-end' : 'flex-start'
-                    }}
+                    className={`chat-row ${msg.sender === 'user' ? 'chat-row-user' : 'chat-row-ai'}`}
                   >
+                    <div className={`chat-avatar ${msg.sender === 'user' ? 'chat-avatar-user' : 'chat-avatar-ai'}`}>
+                      {msg.sender === 'user' ? 'YOU' : <Sparkles size={14} />}
+                    </div>
                     <div
-                      className="subcard"
-                      style={{
-                        maxWidth: '85%',
-                        background: msg.sender === 'user' ? 'var(--primary-soft)' : 'var(--card-bg)',
-                        borderColor: msg.sender === 'user' ? 'var(--primary)' : 'var(--border-color)',
-                        fontSize: '0.86rem'
-                      }}
+                      className={`chat-bubble ${msg.sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'}`}
                     >
-                      <strong style={{ display: 'block', fontSize: '0.72rem', marginBottom: '0.2rem', color: 'var(--text-muted)' }}>
+                      <span className="chat-sender">
                         {msg.sender === 'user' ? 'Recruiter / You' : 'Portfolio Assistant'}
-                      </strong>
-                      {msg.text}
+                      </span>
+                      {msg.sender === 'ai' ? (
+                        <ChatMarkdown content={msg.text} />
+                      ) : (
+                        <div>{msg.text}</div>
+                      )}
                     </div>
                   </div>
                 ))}
+
+                {isThinking && (
+                  <div className="chat-row chat-row-ai">
+                    <div className="chat-avatar chat-avatar-ai">
+                      <Sparkles size={14} />
+                    </div>
+                    <div className="chat-bubble chat-bubble-ai">
+                      <span className="chat-sender">Portfolio Assistant</span>
+                      <div className="chat-typing">
+                        <span>Thinking</span>
+                        <span className="chat-typing-dots" aria-hidden="true">
+                          <span />
+                          <span />
+                          <span />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div ref={chatEndRef} />
               </div>
 
-              <form onSubmit={handleSendMessage} className="btn-row" style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
+              <div className="chat-suggestions">
+                {SUGGESTED_PROMPTS.map((prompt, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    disabled={isThinking}
+                    onClick={() => sendChatMessage(prompt)}
+                    className="chat-chip"
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+
+              <form onSubmit={handleSendMessage} className="chat-input-bar">
                 <input
                   type="text"
                   placeholder="Ask a question about Nitin's experience (e.g., Agile metrics, OpenAI strategy)..."
                   value={chatQuery}
                   onChange={(e) => setChatQuery(e.target.value)}
+                  disabled={isThinking}
                   className="input-field"
                   style={{ flex: 1 }}
                 />
-                <button type="submit" className="btn btn-primary">
+                <button
+                  type="submit"
+                  disabled={isThinking || !chatQuery.trim()}
+                  className="btn btn-primary"
+                >
                   <Send size={15} />
-                  Send
+                  {isThinking ? 'Sending...' : 'Send'}
                 </button>
               </form>
             </div>
@@ -923,18 +1025,32 @@ const handleSendMessage = async (e) => {
         </div>
       )}
 
+      {/* Floating Quick-Access AI Assistant Launcher */}
+      {activePage !== 'ai-assistant' && !activeCaseStudy && (
+        <button
+          type="button"
+          onClick={() => navigateTo('ai-assistant')}
+          className="ai-fab"
+          aria-label="Open Ask My Portfolio AI Assistant"
+        >
+          <Sparkles size={16} />
+          <span>Ask My Portfolio AI</span>
+          <span className="ai-live-dot" aria-hidden="true" />
+        </button>
+      )}
+
       {/* Footer */}
       <footer className="site-footer">
         <div className="container flex-between">
           <div>
-            © {new Date().getFullYear()} <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong> • {PROFILE.role}
+            © {CURRENT_YEAR} <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong> • {PROFILE.role}
           </div>
           <div className="btn-row" style={{ gap: '1rem' }}>
             <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">{PROFILE.emailPrimary}</a>
             <span>•</span>
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="meta-link">linkedin.com/in/nitinjv</a>
             <span>•</span>
-            <span>CSPO® Certified (ID: 1812492)</span>
+            <span>CSPO® Certified (ID: {CERTIFICATIONS[0].certId})</span>
           </div>
         </div>
       </footer>

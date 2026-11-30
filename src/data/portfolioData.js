@@ -10,7 +10,7 @@ export const PROFILE = {
   emailPrimary: 'nitinjvedanand@gmail.com',
   emailAcademic: 'njvedana@ncsu.edu',
   linkedin: 'https://www.linkedin.com/in/nitinjv/',
-  resumePdfPath: '/Nitin_Resume.pdf',
+  resumePdfPath: `${import.meta.env.BASE_URL}Nitin_Resume.pdf`,
   kaggleUrl: 'https://www.kaggle.com/code/nitinvedanand/eeg-confusion-prediction-full-eda-ml/edit',
   aiSimUrl: 'https://ncsu-camp.onrender.com/'
 };
