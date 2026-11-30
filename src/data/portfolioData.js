@@ -3,8 +3,8 @@ export const PROFILE = {
   shortName: 'Nitin Vedanand',
   role: 'Engineering Management • Product, Project & Program Manager',
   credentialsBadge: 'CSPO® • M.E.M. @ NC State (3.9 GPA)',
-  tagline: 'turning complex engineering into clear business impact.',
-  bio: 'NC State M.E.M. candidate (3.9 GPA), CSPO®, and former Software Engineer at Amdocs. Guided by values rooted in my Christian faith, I bring integrity, empathy, and servant leadership to Product, Project, Program, and Engineering Management.',
+  tagline: 'building teams and products that make lives better.',
+  bio: 'Former Software Engineer at Amdocs turned NC State M.E.M. candidate (3.9 GPA) and CSPO®. Grounded in values shaped by my Christian faith—empathy, forgiveness, integrity, and going the extra mile—I bridge engineering with business strategy to drive global impact.',
   location: 'Raleigh, NC',
   phone: '984-382-9995',
   emailPrimary: 'nitinjvedanand@gmail.com',
@@ -14,6 +14,84 @@ export const PROFILE = {
   kaggleUrl: 'https://www.kaggle.com/code/nitinvedanand/eeg-confusion-prediction-full-eda-ml/edit',
   aiSimUrl: 'https://ncsu-camp.onrender.com/'
 };
+
+export const JOURNEY_TIMELINE = [
+  {
+    id: 'vit-foundation',
+    period: '2019 – 2023',
+    chapter: 'Foundation & Service',
+    tag: 'Education & NGO',
+    tracks: ['education', 'leadership'],
+    title: 'B.Tech in CS & Business Systems + ANOKHA-NGO',
+    org: 'Vellore Institute of Technology (VIT) • Vellore, India',
+    story:
+      'Built my technical core in software engineering, machine learning, and business systems while leading 15+ volunteers at ANOKHA-NGO—delivering weekly classes for underprivileged students and seeing firsthand how organized teams change lives.',
+    highlights: ['3.4 GPA', '15+ Volunteers Led', 'Hackathon Lead']
+  },
+  {
+    id: 'early-product-builds',
+    period: '2022 – 2023',
+    chapter: '0-to-1 Product Execution',
+    tag: 'Career',
+    tracks: ['career'],
+    title: 'Data Analytics & First Revenue-Driving Launches',
+    org: 'Dreams Clues & ECBEE Innovations • India',
+    story:
+      'Turned user feedback and SQL/Power BI analytics into +20% CSAT at Dreams Clues, then owned web and mobile features from wireframes to CI/CD launch at ECBEE—contributing to $480K in projected revenue and cutting release cycles by 25%.',
+    highlights: ['$480K Projected Revenue', '+20% CSAT', '-25% Release Cycles']
+  },
+  {
+    id: 'amdocs-turning-point',
+    period: 'Aug 2023 – Jul 2025',
+    chapter: 'The Turning Point',
+    tag: 'Career Inflection',
+    tracks: ['career'],
+    accent: true,
+    title: '2 Years at Amdocs — Choosing to Understand the Whole Business',
+    org: 'Amdocs • Pune, India',
+    story:
+      'Delivered 3 product pillars in 6 months (+25% sprint velocity, 90%+ Sprint Success KPI in Azure & JIRA). After two years in software engineering, I realized I didn\'t want to stay siloed in just coding—I wanted to understand and lead a business end-to-end.',
+    highlights: ['+25% Sprint Velocity', '90%+ Sprint KPI', 'Pivot to Management']
+  },
+  {
+    id: 'malaysia-culture',
+    period: 'Oct 2023 – Jul 2025',
+    chapter: 'Defining Leadership Moment',
+    tag: 'Global Culture',
+    tracks: ['leadership'],
+    accent: true,
+    title: 'Setting Organizational Culture & Building a Team From Scratch in Malaysia',
+    org: 'Zealous Community & International Forum • Malaysia',
+    story:
+      'Hosted cross-cultural conferences for 60+ participants—highlighted by an international gathering in Malaysia with people from around the world. Learned how to shape organizational culture and build a high-trust team from scratch through empathy, forgiveness, and integrity.',
+    highlights: ['Malaysia Global Forum', '60+ Participants', 'Culture From Scratch']
+  },
+  {
+    id: 'ncsu-current',
+    period: 'Aug 2025 – Present',
+    chapter: 'Current Chapter',
+    tag: 'M.E.M. & Leadership',
+    tracks: ['education', 'career', 'leadership'],
+    accent: true,
+    title: 'NC State M.E.M. (3.9 GPA), Operations & Community Leadership',
+    org: 'North Carolina State University • Raleigh, NC',
+    story:
+      'Connecting AI, product strategy, economics, and PLM through projects like Ocean View (PIL) and Clinical NLP while managing operations & risk for 52+ clubs at Carmichael Facility. Grounded daily as a student leader at Ignite Campus Ministry and young adult leader & worship team member at CityMovement Church Raleigh.',
+    highlights: ['3.9 GPA • CSPO®', '52+ Clubs Managed', 'Ignite & CityMovement']
+  },
+  {
+    id: 'next-chapter',
+    period: 'What\'s Next',
+    chapter: 'Global Impact',
+    tag: 'Mission Forward',
+    tracks: ['career', 'leadership'],
+    title: 'Leading Products, Programs & Teams That Make Lives Better',
+    org: 'Open to Engineering, Product, Project & Technical Program Management Roles',
+    story:
+      'Excited by global-scale problems where thoughtful technology genuinely improves everyday life—bringing engineering depth, full-business thinking, and a go-the-extra-mile mindset to every team I join.',
+    highlights: ['Global Impact', 'EM / PM / Project / TPM', 'Human-Centered AI']
+  }
+];
 
 export const MANAGEMENT_PILLARS = [
   {

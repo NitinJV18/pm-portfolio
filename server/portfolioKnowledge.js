@@ -1,4 +1,45 @@
 // Grounded portfolio knowledge base & deterministic calculation tools for server-side AI agents.
+const fs = require('fs');
+const path = require('path');
+
+function loadPersonalStoryMarkdown() {
+  try {
+    return fs.readFileSync(path.join(__dirname, 'nitin_story.md'), 'utf8').trim();
+  } catch {
+    return '';
+  }
+}
+
+function getPersonalStory({ topic } = {}) {
+  const fullMarkdown = loadPersonalStoryMarkdown();
+  if (!fullMarkdown) {
+    return {
+      found: false,
+      summary: 'Personal story file not loaded.',
+      content: ''
+    };
+  }
+
+  const kw = (topic || '').toLowerCase().trim();
+  if (!kw || kw === 'all') {
+    return {
+      found: true,
+      source: 'server/nitin_story.md',
+      content: fullMarkdown
+    };
+  }
+
+  // Split by ## headings to return the most relevant section(s), falling back to full story
+  const sections = fullMarkdown.split(/\n(?=##\s+)/);
+  const matched = sections.filter((sec) => sec.toLowerCase().includes(kw));
+
+  return {
+    found: true,
+    source: 'server/nitin_story.md',
+    matchedSections: matched.length,
+    content: matched.length > 0 ? matched.join('\n\n') : fullMarkdown
+  };
+}
 
 const PORTFOLIO_KNOWLEDGE = {
   profile: {
@@ -411,5 +452,7 @@ module.exports = {
   PORTFOLIO_KNOWLEDGE,
   searchCaseStudies,
   getRoleEvidence,
-  runFinancialSimulation
+  runFinancialSimulation,
+  getPersonalStory,
+  loadPersonalStoryMarkdown
 };

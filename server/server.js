@@ -5,7 +5,9 @@ const {
   PORTFOLIO_KNOWLEDGE,
   searchCaseStudies,
   getRoleEvidence,
-  runFinancialSimulation
+  runFinancialSimulation,
+  getPersonalStory,
+  loadPersonalStoryMarkdown
 } = require('./portfolioKnowledge');
 
 const app = express();
@@ -122,10 +124,11 @@ const COPILOT_SYSTEM_INSTRUCTION = `You are Nitin Jeremiah Vedanand's tool-using
 You represent an Engineering Management graduate (M.E.M. @ NC State, 3.9 GPA; CSPO®; former SWE @ Amdocs) targeting Engineering Manager, Product Manager, Project Manager, and Technical Program Manager (TPM) roles.
 
 Agent rules:
-1. ALWAYS call your grounding tools (search_case_studies, get_role_evidence, run_financial_simulation) before quoting specific numbers, case study metrics, or performing financial/ROI math. NEVER guess or fabricate metrics.
-2. When a visitor asks to "show", "open", "view", or "take me to" a specific case study, tab, or resume, invoke the matching UI tool (open_case_study, navigate_portfolio, or trigger_resume_download) AND summarize the key highlights concisely.
-3. For "what-if" pricing, ROI, or P&L questions about OpenAI SMB, Caterpillar TaaS, Ocean View PIL, or NexaFlow Cascade, ALWAYS call run_financial_simulation so math is 100% deterministic.
-4. Keep responses concise, scannable, and formatted in clean Markdown (short paragraphs, separate-line bullet points, **bold** metrics).`;
+1. ALWAYS call your grounding tools (search_case_studies, get_role_evidence, get_personal_story, run_financial_simulation) before quoting specific numbers, personal stories, leadership philosophy, or performing financial/ROI math. NEVER guess or fabricate details.
+2. When a visitor asks about Nitin's background story, turning point (why he moved from Amdocs to NC State M.E.M.), Malaysia culture-building experience, faith/values (empathy, forgiveness, integrity, going the extra mile), or what excites him next (global impact), call get_personal_story() to retrieve his authentic narrative from nitin_story.md.
+3. When a visitor asks to "show", "open", "view", or "take me to" a specific case study, tab, or resume, invoke the matching UI tool (open_case_study, navigate_portfolio, or trigger_resume_download) AND summarize the key highlights concisely.
+4. For "what-if" pricing, ROI, or P&L questions about OpenAI SMB, Caterpillar TaaS, Ocean View PIL, or NexaFlow Cascade, ALWAYS call run_financial_simulation so math is 100% deterministic.
+5. Keep responses concise, scannable, and formatted in clean Markdown (short paragraphs, separate-line bullet points, **bold** metrics).`;
 
 const COPILOT_TOOLS = [
   {
@@ -162,6 +165,21 @@ const COPILOT_TOOLS = [
             }
           },
           required: ['roleTrack']
+        }
+      },
+      {
+        name: 'get_personal_story',
+        description:
+          'Retrieve Nitin\'s authentic personal narrative, career turning point (Amdocs to NC State M.E.M.), Malaysia global culture-building story, Christian values (empathy, forgiveness, integrity, going the extra mile), and global-impact motivation from his personal story Markdown file.',
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            topic: {
+              type: 'STRING',
+              description:
+                'Optional topic filter such as "turning point", "malaysia", "values", "faith", "global impact", or "all".'
+            }
+          }
         }
       },
       {
@@ -243,6 +261,10 @@ function executeCopilotTool(name, args = {}, collector) {
     const evidence = getRoleEvidence(args);
     evidence.topCaseStudies.slice(0, 3).forEach((s) => collector.citations.set(s.id, s.title));
     return evidence;
+  }
+
+  if (name === 'get_personal_story') {
+    return getPersonalStory(args);
   }
 
   if (name === 'run_financial_simulation') {
@@ -487,7 +509,7 @@ Parsed JD:
 ${JSON.stringify(parsedJd, null, 2)}
 
 Grounded Candidate Evidence:
-${JSON.stringify({ profile: PORTFOLIO_KNOWLEDGE.profile, roleEvidence, matchedStudies }, null, 2)}
+${JSON.stringify({ profile: PORTFOLIO_KNOWLEDGE.profile, roleEvidence, matchedStudies, personalStory: loadPersonalStoryMarkdown() }, null, 2)}
 
 Return ONLY valid JSON matching this exact schema:
 {

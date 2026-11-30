@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import {
   PROFILE,
+  JOURNEY_TIMELINE,
   MANAGEMENT_PILLARS,
   IMPACT_METRICS,
   EDUCATION,
@@ -46,6 +47,7 @@ import AgentTracePanel from './components/AgentTracePanel';
 import JdFitEvaluator from './components/JdFitEvaluator';
 import CascadeSimulator from './components/CascadeSimulator';
 import FinancialSimulator from './components/FinancialSimulator';
+import JourneyTimeline from './components/JourneyTimeline';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const AI_BACKEND_BASE = 'https://pm-portfolio-backend-1qdk.onrender.com';
@@ -557,6 +559,13 @@ export default function App() {
               </div>
             </section>
 
+            {/* Interactive Story & Journey Timeline (Option A: Natural Narrative Flow) */}
+            <JourneyTimeline
+              items={JOURNEY_TIMELINE}
+              onViewFullResume={() => navigateTo('experience')}
+              onAskAboutStory={handleAskAiWithScenario}
+            />
+
             {/* Engineering Management 4-Pillar Scope */}
             <section className="stack-md">
               <div className="flex-between">
@@ -589,102 +598,6 @@ export default function App() {
                     </div>
                   );
                 })}
-              </div>
-            </section>
-
-            {/* Concise Career & Education Snapshot */}
-            <section className="grid-split">
-              <div className="card stack-md">
-                <div className="flex-between">
-                  <div>
-                    <span className="eyebrow">Experience Snapshot</span>
-                    <h2 className="section-title">Career Track Record</h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('experience')}
-                    className="btn btn-outline"
-                    style={{ padding: '0.45rem 0.85rem', fontSize: '0.82rem' }}
-                  >
-                    Full Bio & Resume <ChevronRight size={14} />
-                  </button>
-                </div>
-
-                <div className="stack-sm">
-                  {EXPERIENCE.map((exp) => (
-                    <div key={exp.id} className="subcard stack-sm" style={{ padding: '1.05rem 1.15rem' }}>
-                      <div className="flex-between">
-                        <div>
-                          <div style={{ fontWeight: 700, fontSize: '0.98rem', lineHeight: 1.35 }}>
-                            {exp.role} <span className="text-accent">@ {exp.company}</span>
-                          </div>
-                          <div className="text-muted" style={{ fontSize: '0.82rem', marginTop: '0.15rem' }}>
-                            {exp.type}
-                          </div>
-                        </div>
-                        <span className="tag font-mono" style={{ fontSize: '0.75rem' }}>{exp.period}</span>
-                      </div>
-                      <div className="btn-row" style={{ gap: '0.4rem' }}>
-                        {exp.metrics.map((metric, mIdx) => (
-                          <span key={mIdx} className="badge font-mono" style={{ fontSize: '0.72rem' }}>
-                            {metric}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="stack-md">
-                <div className="card stack-md">
-                  <div>
-                    <span className="eyebrow">Academic Foundation</span>
-                    <h2 className="section-title">Education</h2>
-                  </div>
-                  <div className="stack-sm">
-                    {EDUCATION.map((edu, idx) => (
-                      <div key={idx} className="subcard stack-sm" style={{ padding: '1.05rem 1.15rem' }}>
-                        <div className="flex-between">
-                          <div>
-                            <div style={{ fontWeight: 700, fontSize: '0.98rem', lineHeight: 1.35 }}>{edu.school}</div>
-                            <div className="text-accent" style={{ fontSize: '0.86rem', fontWeight: 600, marginTop: '0.15rem' }}>
-                              {edu.degree}
-                            </div>
-                          </div>
-                          <span className="badge font-mono">GPA: {edu.gpa}</span>
-                        </div>
-                        <div className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
-                          {edu.period} • {edu.location}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="card stack-md">
-                  <div className="flex-between">
-                    <h2 className="section-title" style={{ fontSize: '1.15rem' }}>Core Toolkit</h2>
-                    <button
-                      type="button"
-                      onClick={() => navigateTo('certifications')}
-                      className="meta-link"
-                      style={{ fontSize: '0.82rem', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}
-                    >
-                      {CERTIFICATIONS.length} Credentials <ChevronRight size={14} />
-                    </button>
-                  </div>
-                  {SKILL_GROUPS.map((grp, idx) => (
-                    <div key={idx} className="stack-sm" style={{ gap: '0.5rem' }}>
-                      <div className="eyebrow" style={{ marginBottom: 0 }}>{grp.title}</div>
-                      <div className="btn-row" style={{ gap: '0.45rem' }}>
-                        {grp.items.slice(0, 5).map((skill, sIdx) => (
-                          <span key={sIdx} className="tag" style={{ fontSize: '0.76rem' }}>{skill}</span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
             </section>
 
@@ -845,7 +758,7 @@ export default function App() {
 
             <section className="stack-md">
               <h2 className="section-title">
-                <Users size={20} className="text-accent" /> Leadership & Community Engagement
+                <Users size={20} className="text-accent" /> Leadership &amp; Community Engagement
               </h2>
               <div className="grid-3">
                 {LEADERSHIP.map((item, idx) => (
@@ -858,6 +771,24 @@ export default function App() {
                     <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>
                       {item.detail}
                     </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="stack-md">
+              <h2 className="section-title">
+                <Cpu size={20} className="text-accent" /> Engineering, Product, Project &amp; Program Toolkit
+              </h2>
+              <div className="grid-3">
+                {SKILL_GROUPS.map((grp, idx) => (
+                  <div key={idx} className="card stack-sm">
+                    <div className="eyebrow" style={{ marginBottom: 0 }}>{grp.title}</div>
+                    <div className="btn-row" style={{ gap: '0.45rem', paddingTop: '0.25rem' }}>
+                      {grp.items.map((skill, sIdx) => (
+                        <span key={sIdx} className="tag">{skill}</span>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
