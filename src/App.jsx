@@ -386,27 +386,15 @@ export default function App() {
           aria-hidden="true"
         />
         <div className="container header-inner">
-          <div className="header-brand-row">
-            <div className="brand" onClick={() => navigateTo('overview')}>
-              <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
-              <div className="brand-text">
-                <div className="brand-name">
-                  <span>{PROFILE.name}</span>
-                  <span className="badge brand-badge">{PROFILE.credentialsBadge}</span>
-                </div>
-                <div className="brand-role">{PROFILE.role}</div>
+          <div className="brand" onClick={() => navigateTo('overview')}>
+            <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
+            <div className="brand-text">
+              <div className="brand-name">
+                <span>{PROFILE.name}</span>
+                <span className="badge brand-badge">{PROFILE.credentialsBadge}</span>
               </div>
+              <div className="brand-role">{PROFILE.role}</div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-              className="theme-btn theme-btn-compact"
-              title="Toggle Light / Dark Mode"
-              aria-label="Toggle Light or Dark Mode"
-            >
-              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-            </button>
           </div>
 
           <nav className="nav-bar" aria-label="Primary navigation">
@@ -430,17 +418,17 @@ export default function App() {
                 </button>
               );
             })}
-
-            <button
-              type="button"
-              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-              className="theme-btn theme-btn-desktop"
-              title="Toggle Light / Dark Mode"
-              aria-label="Toggle Light or Dark Mode"
-            >
-              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-            </button>
           </nav>
+
+          <button
+            type="button"
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            className="theme-btn header-theme-btn"
+            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+            aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+          >
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+          </button>
         </div>
       </header>
 
