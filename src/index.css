@@ -167,7 +167,7 @@ input:focus-visible {
 
 .main-content {
   flex: 1;
-  padding: 2.75rem 1.75rem 3.5rem;
+  padding: 1.85rem 1.75rem 3rem;
 }
 
 .main-content-fullscreen {
@@ -623,7 +623,7 @@ input:focus-visible {
 .stack-lg {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2.25rem;
 }
 
 .stack-md {
@@ -721,7 +721,7 @@ input:focus-visible {
     padding: 0 2.25rem;
   }
   .main-content:not(.main-content-fullscreen) {
-    padding: 2.75rem 2.25rem 3.25rem;
+    padding: 2rem 2.25rem 3rem;
   }
   .modal-window {
     max-width: 1080px;
@@ -729,19 +729,85 @@ input:focus-visible {
 }
 
 /* Hero & Metrics */
+.hero-compact {
+  padding: 1.85rem 2.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-  align-items: start;
+  gap: 1.5rem;
+  align-items: center;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 960px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr);
     gap: 2.25rem;
     align-items: center;
   }
+}
+
+.hero-title.hero-title-compact {
+  font-size: clamp(1.68rem, 2.55vw, 2.3rem);
+  line-height: 1.22;
+  margin: 0.1rem 0 0;
+  text-wrap: pretty;
+}
+
+.hero-bio-compact {
+  font-size: 0.98rem;
+  line-height: 1.66;
+  max-width: 66ch;
+}
+
+.hero-bio-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.15rem 1.3rem;
+  border-radius: 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.hero-bio-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-bio-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.hero-bio-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.hero-bio-value {
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.hero-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
 }
 
 .hero-snapshot {

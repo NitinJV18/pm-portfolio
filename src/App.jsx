@@ -457,58 +457,92 @@ export default function App() {
         {/* ==================== PAGE 1: OVERVIEW (BIO-FIRST LANDING) ==================== */}
         {activePage === 'overview' && (
           <div key="overview" className="stack-lg page-transition">
-            {/* Clean Personal Bio Hero */}
-            <section className="card card-lg hero-card stack-md">
-              <div className="stack-sm">
-                <div>
-                  <span className="badge">
-                    NC State M.E.M. (3.9 GPA) • CSPO® • Raleigh, NC
-                  </span>
+            {/* Clean Two-Column Personal Bio Hero */}
+            <section className="card hero-card hero-compact">
+              <div className="hero-grid">
+                <div className="stack-sm" style={{ gap: '0.95rem' }}>
+                  <div>
+                    <span className="badge">
+                      NC State M.E.M. (3.9 GPA) • CSPO® • Raleigh, NC
+                    </span>
+                  </div>
+
+                  <h1 className="hero-title hero-title-compact">
+                    Hi, I’m {PROFILE.shortName}.{' '}
+                    <span className="hero-highlight">{PROFILE.tagline}</span>
+                  </h1>
+
+                  <p className="text-secondary hero-bio-compact">
+                    {PROFILE.bio}
+                  </p>
+
+                  <div className="btn-row hero-actions" style={{ paddingTop: '0.2rem' }}>
+                    <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
+                      Explore Projects ({CASE_STUDIES.length})
+                      <ChevronRight size={16} className="icon-shift" />
+                    </button>
+                    <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
+                      <Sparkles size={16} />
+                      Ask My Portfolio AI
+                      <span
+                        className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <a
+                      href={PROFILE.resumePdfPath}
+                      target="_blank"
+                      rel="noreferrer"
+                      download="Nitin_Jeremiah_Vedanand_Resume.pdf"
+                      className="btn btn-outline"
+                    >
+                      <Download size={16} />
+                      Resume PDF
+                    </a>
+                    <a
+                      href={PROFILE.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-outline"
+                    >
+                      <LinkedInLogo size={16} />
+                      LinkedIn
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
                 </div>
-                <h1 className="hero-title" style={{ margin: '0.3rem 0 0', maxWidth: '24ch' }}>
-                  Hi, I’m {PROFILE.shortName}. <span className="hero-highlight">{PROFILE.tagline}</span>
-                </h1>
-                <p className="text-secondary hero-bio">
-                  {PROFILE.bio}
-                </p>
+
+                {/* Right Column: Minimalist Bio Quick-Facts */}
+                <aside className="hero-bio-panel" aria-label="Personal overview">
+                  <div className="hero-bio-item">
+                    <span className="hero-bio-label">Currently</span>
+                    <span className="hero-bio-value">
+                      M.E.M. Candidate at NC State (3.9 GPA) &amp; Program Manager Assistant
+                    </span>
+                  </div>
+                  <div className="hero-bio-item">
+                    <span className="hero-bio-label">Background</span>
+                    <span className="hero-bio-value">
+                      2 years in enterprise software engineering &amp; Agile delivery at Amdocs
+                    </span>
+                  </div>
+                  <div className="hero-bio-item">
+                    <span className="hero-bio-label">Values</span>
+                    <span className="hero-bio-value">
+                      Christian faith values: empathy, forgiveness, integrity &amp; going the extra mile
+                    </span>
+                  </div>
+                  <div className="hero-bio-item">
+                    <span className="hero-bio-label">Community</span>
+                    <span className="hero-bio-value">
+                      <Heart size={13} className="text-accent" style={{ display: 'inline', verticalAlign: '-2px', marginRight: '0.35rem' }} />
+                      Ignite Campus Ministry &amp; CityMovement Church Raleigh
+                    </span>
+                  </div>
+                </aside>
               </div>
 
-              <div className="btn-row hero-actions">
-                <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
-                  Explore Projects ({CASE_STUDIES.length})
-                  <ChevronRight size={16} className="icon-shift" />
-                </button>
-                <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
-                  <Sparkles size={16} />
-                  Ask My Portfolio AI
-                  <span
-                    className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
-                    aria-hidden="true"
-                  />
-                </button>
-                <a
-                  href={PROFILE.resumePdfPath}
-                  target="_blank"
-                  rel="noreferrer"
-                  download="Nitin_Jeremiah_Vedanand_Resume.pdf"
-                  className="btn btn-outline"
-                >
-                  <Download size={16} />
-                  Resume PDF
-                </a>
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline"
-                >
-                  <LinkedInLogo size={16} />
-                  LinkedIn
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
-
-              <div className="hero-bio-footer divider-top">
+              <div className="hero-bottom-bar divider-top">
                 <div className="meta-strip" style={{ paddingTop: 0 }}>
                   <span className="meta-link">
                     <MapPin size={14} /> {PROFILE.location}
@@ -520,13 +554,9 @@ export default function App() {
                     <Phone size={14} /> {PROFILE.phone}
                   </a>
                 </div>
-
-                <div className="faith-note">
-                  <Heart size={14} className="text-accent" style={{ flexShrink: 0 }} />
-                  <span>
-                    Student leader at <strong>Ignite Campus Ministry</strong> · Young adult leader &amp; worship team at <strong>CityMovement Church Raleigh</strong>
-                  </span>
-                </div>
+                <span className="text-accent font-mono" style={{ fontSize: '0.76rem', fontWeight: 600 }}>
+                  Open to Engineering, Product, Project &amp; TPM Roles
+                </span>
               </div>
             </section>
 
