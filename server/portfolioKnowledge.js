@@ -60,6 +60,8 @@ const PORTFOLIO_KNOWLEDGE = {
     gtmMetrics: study.gtmStrategy?.metrics,
     financialNote: study.financials?.note,
     takeaways: study.takeaways,
+    ...(study.liveUrl ? { liveUrl: study.liveUrl } : {}),
+    ...(study.repoUrl ? { repoUrl: study.repoUrl } : {}),
     ...(study.artifacts
       ? {
           artifacts: study.artifacts.map(({ type, title, pages }) => ({

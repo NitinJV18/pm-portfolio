@@ -10,7 +10,9 @@ import {
   FileText,
   ChevronLeft,
   ChevronRight,
-  Maximize2
+  Maximize2,
+  Globe,
+  Code2
 } from 'lucide-react';
 import { PROFILE, CASE_STUDIES } from '../data/portfolioData';
 import { copyTextSafe } from '../utils/clipboard';
@@ -257,13 +259,13 @@ export default function CaseStudyModal({
                 </p>
               </div>
 
-              {study.artifacts?.length > 0 && (
+              {(study.artifacts?.length > 0 || study.liveUrl || study.repoUrl) && (
                 <div className="stack-sm">
                   <h3 className="section-title" style={{ fontSize: '1.05rem' }}>
-                    <FileText size={17} className="text-accent" /> Project Artifacts
+                    <FileText size={17} className="text-accent" /> Project Artifacts &amp; Links
                   </h3>
-                  {study.artifacts.map((artifact, idx) => (
-                    <div key={idx} className="artifact-card">
+                  {study.artifacts?.map((artifact, idx) => (
+                    <div key={`pdf-${idx}`} className="artifact-card">
                       <div className="artifact-card-main">
                         <div className="artifact-icon-box" aria-hidden="true">
                           <FileText size={19} />
@@ -290,6 +292,56 @@ export default function CaseStudyModal({
                       </a>
                     </div>
                   ))}
+                  {study.liveUrl && (
+                    <div className="artifact-card">
+                      <div className="artifact-card-main">
+                        <div className="artifact-icon-box" aria-hidden="true">
+                          <Globe size={19} />
+                        </div>
+                        <div style={{ minWidth: 0 }}>
+                          <div className="artifact-meta-row">
+                            <span className="artifact-title">
+                              {study.liveUrlLabel || 'Live Interactive Project'}
+                            </span>
+                            <span className="badge font-mono">Live Link</span>
+                          </div>
+                          <p className="artifact-subtitle">{study.liveUrl}</p>
+                        </div>
+                      </div>
+                      <a
+                        href={study.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn-primary"
+                      >
+                        {study.liveUrlLabel || 'Open Link'} <ExternalLink size={14} />
+                      </a>
+                    </div>
+                  )}
+                  {study.repoUrl && (
+                    <div className="artifact-card">
+                      <div className="artifact-card-main">
+                        <div className="artifact-icon-box" aria-hidden="true">
+                          <Code2 size={19} />
+                        </div>
+                        <div style={{ minWidth: 0 }}>
+                          <div className="artifact-meta-row">
+                            <span className="artifact-title">GitHub Source Repository</span>
+                            <span className="badge font-mono">Open Source</span>
+                          </div>
+                          <p className="artifact-subtitle">{study.repoUrl}</p>
+                        </div>
+                      </div>
+                      <a
+                        href={study.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn-outline"
+                      >
+                        View Repo <ExternalLink size={14} />
+                      </a>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -445,6 +497,16 @@ export default function CaseStudyModal({
                 className={study.artifacts?.length ? 'btn btn-outline' : 'btn btn-primary'}
               >
                 {study.liveUrlLabel || 'Open Live Project Link'} <ExternalLink size={14} />
+              </a>
+            )}
+            {study.repoUrl && (
+              <a
+                href={study.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-outline"
+              >
+                <Code2 size={14} /> GitHub Repo <ExternalLink size={14} />
               </a>
             )}
             <button type="button" onClick={onClose} className="btn btn-secondary">

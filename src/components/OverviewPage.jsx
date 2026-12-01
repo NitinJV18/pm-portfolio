@@ -224,7 +224,7 @@ export default function OverviewPage({
             </div>
             <h3 className="explore-card-title">Projects &amp; Case Studies ({CASE_STUDIES.length})</h3>
             <p className="explore-card-desc">
-              Student-AI Math ML Capstone, Ocean View PIL, Clinical BERT NLP, OpenAI SMB, Caterpillar TaaS, NVIDIA Rubin, and more.
+              Student-AI Math ML Capstone, NCSU Camp AI Simulator, Ocean View PIL, Clinical BERT NLP, OpenAI SMB, NVIDIA Rubin, and more.
             </p>
           </button>
 

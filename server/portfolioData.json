@@ -601,6 +601,127 @@
       ]
     },
     {
+      "id": "ncsu-camp",
+      "title": "Inside Alex's Brain: NCSU AI Admissions Simulator & Strategy Studio",
+      "subtitle": "Full-Stack Dual-Mode Gemini Web App for College Readiness Workshops & Personalized Audits",
+      "category": "Technical & AI Builds",
+      "date": "Summer 2026",
+      "organization": "NC State Summer Camp EdTech Build",
+      "role": "Full-Stack AI Product Engineer & Prompt Architect",
+      "liveUrl": "https://ncsu-camp.onrender.com/",
+      "liveUrlLabel": "Open Live App",
+      "repoUrl": "https://github.com/NitinJV18/NCSU-Camp",
+      "visual": {
+        "src": "projects/ncsu-camp.svg",
+        "alt": "Dual-mode NCSU Camp AI admissions dashboard showing four color-coded readiness pillars connected to an eight-round Gemini chat workspace",
+        "caption": "Dual-mode NC State summer camp web app combining an 8-round classroom role-play simulator with an 8-stage personal admissions audit studio"
+      },
+      "heroStats": [
+        {
+          "label": "Interactive Modes",
+          "value": "2 (Sim + Personal)"
+        },
+        {
+          "label": "Guided Curriculum",
+          "value": "8 Rounds + 8 Stages"
+        },
+        {
+          "label": "Live Telemetry",
+          "value": "4 Real-Time Pillars"
+        },
+        {
+          "label": "AI & Resilience",
+          "value": "Gemini + 5x Backoff"
+        }
+      ],
+      "summary": "Designed and deployed an NC State themed full-stack AI web application (Node.js, Express, Gemini 3.5 Flash) built for high school college-readiness summer camps. Features two independent workspaces in a single mobile-first interface: an 8-round collaborative classroom simulator (\"Inside Alex's Brain\") where student teams balance 4 competing priorities across Junior Spring to Senior Spring, and a private 8-stage Personal Strategy Space that audits a student's real profile and generates a customized Application Project Roadmap.",
+      "problem": [
+        "Passive Workshop Fatigue: High schoolers in college-readiness camps tune out slide lectures on admissions strategy and struggle to internalize how real tradeoffs compound across academics, activities, essays, and family finances.",
+        "Prestige & Pay-to-Play Traps: Students face intense peer pressure around $3,000 pay-to-play camps, 18-school Ivy+ application overload, robotic AI-rewritten personal statements, and binding Early Decision debt risks.",
+        "Concurrent Classroom API Reliability: Running an AI-powered workshop for an entire room of students simultaneously on a shared API key triggers HTTP 429 rate-limit spikes that normally break live classroom demos."
+      ],
+      "solutionPillars": [
+        {
+          "name": "1. Mode 1: 8-Round Collaborative Simulator (Inside Alex's Brain)",
+          "desc": "Splits a student team into 4 rotating roles (The Brain, The Heart, The Voice, The Reality Check) across 3 Acts (The Setup, The Grind, The Verdict), culminating in a Co-op Round 8 tradeoff between $90K out-of-state debt and a full-ride in-state Honors offer."
+        },
+        {
+          "name": "2. Mode 2: 8-Stage Personal Admissions Diagnostic Studio",
+          "desc": "Independent workspace guiding individual students through Academic Base, Core Interests, Activity Profile, Impact Metrics, Essay Conception, College List Design, Financial Context, and Timeline Mastery."
+        },
+        {
+          "name": "3. Structured AI Metric-Ledger Parsing",
+          "desc": "Prompt-engineered Gemini 3.5 Flash to return concise 2-sentence blunt admissions critiques ending in bracketed metric deltas ([ACADEMIC_POWER: +/- X], etc.), parsed via RegEx to update the 4 live sidebar meters (clamped 0 to 95 so room for growth always remains)."
+        },
+        {
+          "name": "4. Automated Post-Session Audit & Risk Register",
+          "desc": "Computes final Synergy Averages and Profile Archetypes (Balanced Scholar >=85, Safe Bet >=70, Burnout Profile <70), then synthesizes the full 8-turn transcript into a structured Strategic Performance Audit with PM work packages and a Risk Mitigation Register."
+        },
+        {
+          "name": "5. Classroom-Hardened Express Backend & Mobile UI",
+          "desc": "Engineered a 5-attempt exponential backoff retry wrapper (2s to 32s) for Gemini HTTP 429 quota bursts, paired with a zero-build modular ES6 frontend whose sidebar collapses into a clean 2x2 score bar on phones."
+        }
+      ],
+      "gtmStrategy": {
+        "headline": "Experiential AI Workshops Built for Live High School Classrooms",
+        "channels": [
+          {
+            "channel": "Facilitated Team Simulation (Rounds 1–8)",
+            "detail": "Students take turns as the Active Typist for their assigned role (Brain, Heart, Voice, Reality Check), debating real-world dilemmas like SAT vs. AP finals, ghosted recommenders, and waitlist LOCI recovery before submitting each move."
+          },
+          {
+            "channel": "Self-Paced Student Takeaway (My Strategy Space)",
+            "detail": "After the group game, students switch tabs to input their own GPA, activities, essay concepts, and budget limits, leaving camp with an individualized 3-track Application Project Roadmap."
+          },
+          {
+            "channel": "Zero-Friction Cloud Deployment on Render",
+            "detail": "Shipped with Express static serving and zero client build overhead so camp organizers can share one URL across laptops and phones with zero account logins or installation."
+          }
+        ],
+        "metrics": "Delivers 16 structured admissions scenarios (8 group simulation rounds + 8 personal diagnostic stages), 4 real-time metric meters per workspace, and automatic end-of-session strategic audit reports."
+      },
+      "financials": {
+        "headers": [
+          "System Module",
+          "Architecture & Stack",
+          "Design Constraint Solved",
+          "Product Impact"
+        ],
+        "rows": [
+          [
+            "Dual Workspace Engine",
+            "Vanilla ES6 Modules (gameConfig + personalConfig)",
+            "Isolated state for group game vs. private student audit",
+            "Instant tab switching without losing progress or logs"
+          ],
+          [
+            "Prompt & Ledger Parser",
+            "Gemini 3.5 Flash + Strict RegEx Metric Ledger",
+            "Prevented verbose LLM fluff and ungrounded scores",
+            "2-sentence blunt feedback + real-time 0–95 dashboard updates"
+          ],
+          [
+            "Quota Resilience Layer",
+            "Express /api/chat + 5x Exponential Backoff",
+            "HTTP 429 spikes during concurrent classroom usage",
+            "Smooth multi-team workshop runs on a single API key"
+          ],
+          [
+            "End-of-Session Reports",
+            "Full-Transcript Synthesis + PM Risk Register",
+            "Turning gameplay into concrete real-world action",
+            "Outputs Archetype scorecards + 3 actionable execution tracks"
+          ]
+        ],
+        "note": "Live production deployment hosted on Render (ncsu-camp.onrender.com) with full source code published on GitHub (NitinJV18/NCSU-Camp)."
+      },
+      "takeaways": [
+        "Applied product and project management frameworks (work packages, risk registers, and KPI scorecards) directly inside an interactive EdTech AI experience.",
+        "Designed deterministic structured-output prompts and RegEx ledger parsing so LLM responses reliably drive live UI telemetry without heavy frontend dependencies.",
+        "Built classroom-grade reliability with exponential backoff 429 retry logic and a responsive mobile 2x2 dashboard layout tailored for live camp workshops."
+      ]
+    },
+    {
       "id": "medical-nlp",
       "title": "Clinical NLP: Automated Medical Note De-Identification",
       "subtitle": "BERT-Based Protected Health Information (PHI) Detection & Compliance MLOps Pipeline",

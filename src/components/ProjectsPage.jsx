@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronRight, FileText, ExternalLink, Search, X } from 'lucide-react';
+import { ChevronRight, FileText, ExternalLink, Search, X, Globe } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 
 const CATEGORIES = [
@@ -134,7 +134,7 @@ export default function ProjectsPage({
                     loading="lazy"
                   />
                   <span className="badge project-card-badge">{study.category}</span>
-                  {study.artifacts?.[0]?.src && (
+                  {study.artifacts?.[0]?.src ? (
                     <a
                       href={study.artifacts[0].src}
                       target="_blank"
@@ -149,7 +149,22 @@ export default function ProjectsPage({
                       <span>PDF Report</span>
                       <ExternalLink size={11} />
                     </a>
-                  )}
+                  ) : study.liveUrl ? (
+                    <a
+                      href={study.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      onKeyDown={(e) => e.stopPropagation()}
+                      className="project-card-artifact-pill"
+                      aria-label={`${study.liveUrlLabel || 'Open live project'} for ${study.title}`}
+                      title={study.liveUrlLabel || 'Open live project'}
+                    >
+                      <Globe size={12} />
+                      <span>{study.liveUrlLabel === 'Open Live App' ? 'Live App' : 'Live Link'}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  ) : null}
                 </div>
               )}
 

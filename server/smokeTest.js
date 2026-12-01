@@ -9,7 +9,7 @@ const publicDir = path.join(__dirname, '..', 'public');
 // 1. Validate core profile and data collections
 assert.ok(data.PROFILE?.name === 'Nitin Jeremiah Vedanand', 'PROFILE.name must be full name');
 assert.ok(data.PROFILE?.emailPrimary?.includes('@'), 'PROFILE.emailPrimary must be valid');
-assert.ok(Array.isArray(data.CASE_STUDIES) && data.CASE_STUDIES.length >= 10, 'Expected at least 10 case studies');
+assert.ok(Array.isArray(data.CASE_STUDIES) && data.CASE_STUDIES.length >= 11, 'Expected at least 11 case studies');
 assert.ok(Array.isArray(data.CERTIFICATIONS) && data.CERTIFICATIONS.length >= 4, 'Expected at least 4 certifications');
 assert.ok(Array.isArray(data.JOURNEY_TIMELINE) && data.JOURNEY_TIMELINE.length >= 10, 'Expected full timeline milestones');
 

@@ -74,6 +74,10 @@ function NodeBox({ x, y, w, h, eyebrow, title, sub, variant = 'default' }) {
 }
 
 const DIAGRAM_META = {
+  'ncsu-camp': {
+    eyebrow: 'Dual-Mode AI Simulation & Telemetry Architecture',
+    caption: 'Classroom 8-round simulation and personal diagnostic space backed by Gemini 3.5 Flash with 429 exponential backoff and live RegEx metric parsing'
+  },
   'student-ai-math-ml': {
     eyebrow: 'End-to-End ML & Educator Triage Pipeline',
     caption: 'SHA-256 verified Bastani et al. (2025) linkage through student-grouped 5-fold CV and 10% capacity Streamlit educator triage'
@@ -122,6 +126,31 @@ export default function CaseStudyDiagram({ studyId, onExpand, expanded = false }
 
   const renderSvg = () => {
     switch (studyId) {
+      case 'ncsu-camp':
+        return (
+          <svg viewBox="0 0 880 240" className="diag-svg" role="img" aria-label={meta.caption}>
+            <ArrowDefs idPrefix="camp" />
+            <NodeBox x={18} y={16} w={190} h={68} eyebrow="MODE 1 · CLASSROOM" title="Inside Alex's Brain" sub="8 Rounds • 4 Team Roles" variant="accent" />
+            <NodeBox x={18} y={96} w={190} h={68} eyebrow="MODE 2 · 1-ON-1 STUDIO" title="My Strategy Space" sub="8-Stage Personal Audit" />
+
+            <line x1={208} y1={50} x2={252} y2={78} className="diag-line" markerEnd="url(#camp-arrow)" />
+            <line x1={208} y1={130} x2={252} y2={104} className="diag-line" markerEnd="url(#camp-arrow)" />
+
+            <NodeBox x={258} y={34} w={196} h={112} eyebrow="EXPRESS API + RETRY" title="Gemini 3.5 Flash" sub="5x Exp. Backoff on 429" variant="accent" />
+            <line x1={454} y1={90} x2={492} y2={90} className="diag-line" markerEnd="url(#camp-arrow)" />
+
+            <NodeBox x={498} y={34} w={172} h={112} eyebrow="LEDGER PARSER" title="4-Pillar RegEx" sub="Clamped 0–95 Live Scores" />
+            <line x1={670} y1={90} x2={706} y2={90} className="diag-line-amber" markerEnd="url(#camp-arrow-amber)" />
+
+            <NodeBox x={712} y={34} w={150} h={112} eyebrow="END-OF-SESSION" title="AI Audit Report" sub="Archetype + Risk Plan" variant="amber" />
+
+            <rect x={18} y={182} width={844} height={42} rx={10} className="diag-strip" />
+            <text x={440} y={208} textAnchor="middle" className="diag-strip-text">
+              4 Live Metrics: Academic Power • Impact &amp; Passion • Unique Story • Mental Health / Budget | Mobile 2x2 Grid &amp; Render Hosting
+            </text>
+          </svg>
+        );
+
       case 'student-ai-math-ml':
         return (
           <svg viewBox="0 0 880 230" className="diag-svg" role="img" aria-label={meta.caption}>
