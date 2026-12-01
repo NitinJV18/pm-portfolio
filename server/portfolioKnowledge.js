@@ -48,6 +48,7 @@ const PORTFOLIO_KNOWLEDGE = {
   caseStudies: rawData.CASE_STUDIES.map((study) => ({
     id: study.id,
     title: study.title,
+    projectType: study.projectType,
     category: study.category,
     date: study.date,
     organization: study.organization,

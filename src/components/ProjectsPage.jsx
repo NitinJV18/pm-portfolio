@@ -186,10 +186,17 @@ export default function ProjectsPage({
 
               <div className="project-card-body">
                 <div className="stack-md">
-                  <div className="flex-between">
-                    <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
-                      {study.organization}
-                    </span>
+                  <div className="flex-between" style={{ gap: '0.5rem' }}>
+                    <div className="btn-row" style={{ gap: '0.45rem' }}>
+                      {study.projectType && (
+                        <span className="tag font-mono" style={{ fontSize: '0.68rem', padding: '0.16rem 0.5rem' }}>
+                          {study.projectType}
+                        </span>
+                      )}
+                      <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                        {study.organization}
+                      </span>
+                    </div>
                     <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
                       {study.date}
                     </span>

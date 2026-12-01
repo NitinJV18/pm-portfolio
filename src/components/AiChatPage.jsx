@@ -20,8 +20,8 @@ const WELCOME_PROMPT_CARDS = [
   },
   {
     tag: 'Case Studies',
-    title: 'Ocean View PIL & OpenAI SMB',
-    prompt: 'Summarize the key decisions, architecture, and numbers behind Ocean View PIL and OpenAI ChatGPT Business.'
+    title: 'FitSeal PIL & OpenAI SMB',
+    prompt: 'Summarize the key decisions, VOC pivot, architecture, and numbers behind FitSeal (NC State PIL) and OpenAI ChatGPT Business.'
   },
   {
     tag: 'Execution & Ops',

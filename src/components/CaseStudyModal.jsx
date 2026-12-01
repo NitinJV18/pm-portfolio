@@ -152,6 +152,11 @@ export default function CaseStudyModal({
           <div className="stack-sm">
             <div className="btn-row">
               <span className="badge">{study.category}</span>
+              {study.projectType && (
+                <span className="tag font-mono" style={{ fontSize: '0.72rem', padding: '0.18rem 0.55rem' }}>
+                  {study.projectType}
+                </span>
+              )}
               <span className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
                 {study.organization} • {study.date}
               </span>

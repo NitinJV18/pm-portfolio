@@ -90,9 +90,9 @@ const DIAGRAM_META = {
     eyebrow: 'Biometric ML Pipeline',
     caption: 'Multi-channel EEG signal processing through classical ML benchmarking and deep learning'
   },
-  'ocean-view-pil': {
-    eyebrow: 'B2B2C System & BOM Architecture',
-    caption: 'Privacy-first face-scan app connected to 3 portable marine-grade kiosks (-$3,433 value-engineered BOM)'
+  'fitseal-pil': {
+    eyebrow: 'B2B Scan-to-Fit SaaS & 3-Station Kiosk Architecture',
+    caption: 'Brand-neutral face-scan app plugging into operator fleets & booking tools with optional 3-station kiosks ($7,028 BOM → $2.14M Yr 5 Rev)'
   },
   'openai-smb': {
     eyebrow: 'Market Positioning & Embedded GTM Flow',
@@ -214,27 +214,35 @@ export default function CaseStudyDiagram({ studyId, onExpand, expanded = false }
           </svg>
         );
 
-      case 'ocean-view-pil':
+      case 'fitseal-pil':
         return (
-          <svg viewBox="0 0 880 245" className="diag-svg" role="img" aria-label={meta.caption}>
-            <ArrowDefs idPrefix="ov" />
-            <NodeBox x={18} y={54} w={194} h={108} eyebrow="ON-DEVICE APP" title="Face-Scan Fit" sub="30+ Points • No Photos" variant="accent" />
+          <svg viewBox="0 0 880 250" className="diag-svg" role="img" aria-label={meta.caption}>
+            <ArrowDefs idPrefix="fs" />
+            <NodeBox x={18} y={40} w={196} h={124} eyebrow="BRAND-NEUTRAL APP" title="FitSeal Face Scan" sub="15+ Seal Metrics" variant="accent" />
+            <text x={116} y={142} textAnchor="middle" className="diag-sub">
+              Works With Any Fleet
+            </text>
 
-            <line x1={212} y1={108} x2={256} y2={48} className="diag-line" markerEnd="url(#ov-arrow)" />
-            <line x1={212} y1={108} x2={256} y2={108} className="diag-line" markerEnd="url(#ov-arrow)" />
-            <line x1={212} y1={108} x2={256} y2={168} className="diag-line" markerEnd="url(#ov-arrow)" />
+            <line x1={214} y1={102} x2={256} y2={42} className="diag-line" markerEnd="url(#fs-arrow)" />
+            <line x1={214} y1={102} x2={256} y2={102} className="diag-line" markerEnd="url(#fs-arrow)" />
+            <line x1={214} y1={102} x2={256} y2={162} className="diag-line" markerEnd="url(#fs-arrow)" />
 
-            <NodeBox x={264} y={14} w={296} h={58} title="Kiosk A: Scan & Pre-Check-In" sub="$3,422 BOM (27&quot; PCAP + Lock Mount)" />
-            <NodeBox x={264} y={82} w={296} h={58} title="Kiosk B: 4-Size Storage & Charge" sub="$1,211 BOM (48-Port 5V Charging)" />
-            <NodeBox x={264} y={150} w={296} h={58} title="Kiosk C: RFID Return & Wash" sub="$1,225 BOM (Marine 5052 Aluminum)" />
+            <NodeBox x={264} y={12} w={296} h={58} title="Station A: Onsite Scanning" sub="$3,752 BOM (27&quot; PCAP + Camera)" />
+            <NodeBox x={264} y={76} w={296} h={58} title="Station B: Storage &amp; Check-Out" sub="$1,631 BOM (4-Size Drawers &amp; Charge)" />
+            <NodeBox x={264} y={140} w={296} h={58} title="Station C: RFID Return &amp; Wash" sub="$1,645 BOM (Reef-Safe Cleaning)" />
 
-            <line x1={560} y1={43} x2={610} y2={108} className="diag-line" markerEnd="url(#ov-arrow)" />
-            <line x1={560} y1={111} x2={610} y2={108} className="diag-line" markerEnd="url(#ov-arrow)" />
-            <line x1={560} y1={179} x2={610} y2={108} className="diag-line" markerEnd="url(#ov-arrow)" />
+            <line x1={560} y1={41} x2={610} y2={102} className="diag-line" markerEnd="url(#fs-arrow)" />
+            <line x1={560} y1={105} x2={610} y2={102} className="diag-line" markerEnd="url(#fs-arrow)" />
+            <line x1={560} y1={169} x2={610} y2={102} className="diag-line" markerEnd="url(#fs-arrow)" />
 
-            <NodeBox x={618} y={40} w={244} h={136} eyebrow="B2B2C OUTCOME" title="48-Mask Fleet Set" sub="$15,611 Total (-$3,433 Saved)" variant="amber" />
-            <text x={740} y={154} textAnchor="middle" className="diag-sub">
-              ESP32-S3 POV Camera Upgrades
+            <NodeBox x={618} y={32} w={244} h={140} eyebrow="5-YEAR B2B SCALE" title="$2.14M Yr 5 Rev" sub="400 Shops • +$670K Profit" variant="amber" />
+            <text x={740} y={150} textAnchor="middle" className="diag-sub">
+              $7,028 Kiosk BOM / $10K Pkg
+            </text>
+
+            <rect x={18} y={208} width={844} height={32} rx={8} className="diag-strip" />
+            <text x={440} y={229} textAnchor="middle" className="diag-strip-text">
+              Software-First GTM: FareHarbor / Peek / Rezdy Integration • $99–$199/mo SaaS • Mfr. Listings &amp; Fit Data
             </text>
           </svg>
         );

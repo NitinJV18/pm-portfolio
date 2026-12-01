@@ -46,7 +46,8 @@ function parseHashRoute() {
 
   const [segment, subId] = raw.split('/');
   if (segment === 'projects' && subId) {
-    const matched = CASE_STUDIES.find((c) => c.id === subId) || null;
+    const resolvedId = subId === 'ocean-view-pil' ? 'fitseal-pil' : subId;
+    const matched = CASE_STUDIES.find((c) => c.id === resolvedId) || null;
     return { page: 'projects', study: matched };
   }
 

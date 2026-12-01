@@ -48,7 +48,7 @@ const diagramSource = fs.readFileSync(
 
 let artifactCount = 0;
 for (const study of data.CASE_STUDIES) {
-  assert.ok(study.id && study.title && study.summary, `Incomplete case study: ${study.id}`);
+  assert.ok(study.id && study.title && study.summary && study.projectType, `Incomplete case study: ${study.id}`);
   assert.ok(Array.isArray(study.heroStats) && study.heroStats.length === 4, `${study.id} should have 4 heroStats`);
   assert.ok(
     diagramSource.includes(`'${study.id}'`),
@@ -70,7 +70,7 @@ for (const study of data.CASE_STUDIES) {
     }
   }
 }
-assert.ok(artifactCount >= 6, `Expected at least 6 PDF artifacts, found ${artifactCount}`);
+assert.ok(artifactCount >= 7, `Expected at least 7 PDF artifacts, found ${artifactCount}`);
 
 // 3. Verify AI knowledge loader & personal story markdown
 const storyMd = loadPersonalStoryMarkdown();

@@ -216,11 +216,11 @@
       "accent": true,
       "title": "Master of Engineering Management (MEM)",
       "org": "North Carolina State University • Raleigh, NC",
-      "story": "Integrating applied AI, engineering economics, and Product Lifecycle Management while maintaining a 3.9 GPA. Delivered hands-on projects including Ocean View (Product Innovation Lab) and Clinical BERT NLP alongside earning CSPO® certification.",
+      "story": "Integrating applied AI, engineering economics, and Product Lifecycle Management while maintaining a 3.9 GPA. Delivered hands-on projects including FitSeal (Product Innovation Lab) and Clinical BERT NLP alongside earning CSPO® certification.",
       "highlights": [
         "3.9 / 4.0 GPA",
         "CSPO® Certified",
-        "Ocean View PIL"
+        "FitSeal PIL"
       ]
     },
     {
@@ -460,12 +460,276 @@
   ],
   "CASE_STUDIES": [
     {
+      "id": "fitseal-pil",
+      "title": "FitSeal: Brand-Neutral Scan-to-Fit Snorkel Ecosystem (PIL)",
+      "subtitle": "B2B Face-Scan Fitting SaaS, Modular 3-Station Rental Kiosks & 5-Year Venture Plan",
+      "projectType": "Product Lab Venture",
+      "category": "Product & GTM Strategy",
+      "date": "Fall 2026",
+      "organization": "NC State Product Innovation Lab",
+      "role": "Product Architecture, VOC Pivot, BOM & Risk/FMEA",
+      "artifacts": [
+        {
+          "type": "pdf",
+          "title": "FitSeal: Product Design & Development Report (Milestone 3)",
+          "subtitle": "Full 43-page product venture report covering PADI market sizing, VOC & dive-shop research, competitive analysis, CAD/kiosk prototypes, Pugh matrices, and 5-year P&L.",
+          "pages": 43,
+          "src": "reports/fitseal-pil-report.pdf"
+        }
+      ],
+      "visual": {
+        "coverSrc": "projects/ocean-view-cover.jpg",
+        "src": "projects/ocean-view-blueprint.jpg",
+        "contain": true,
+        "alt": "FitSeal 6-step face-scan kiosk journey, 30+ point facial anthropometry diagram, and guest Fit Card",
+        "caption": "FitSeal (originally piloted as Ocean View) 6-step kiosk workflow, 30+ point facial anthropometry diagram, and guest Fit Card (NC State PIL)"
+      },
+      "heroStats": [
+        {
+          "label": "Year 5 Revenue",
+          "value": "$2.14M (+$670K Net)"
+        },
+        {
+          "label": "PADI SaaS TAM",
+          "value": "$11.88M (6.6K Shops)"
+        },
+        {
+          "label": "3-Kiosk Unit BOM",
+          "value": "$7,028 ($10K Pkg)"
+        },
+        {
+          "label": "Top VOC Pain",
+          "value": "3.59/5 Leaks & Fog"
+        }
+      ],
+      "summary": "Co-developed FitSeal (\"Find your fit. Explore below.\") in NC State's Product Innovation Lab. Used Voice-of-Customer (VOC) evidence (30 survey respondents, 4 user interviews, and a consultation with the owner of Carolina Dive Center) to persuade faculty to pivot away from a complex AR/HUD and SOS-button snorkel mask toward a brand-neutral B2B scan-to-fit SaaS app and optional 3-station kiosk ecosystem that works with operators' existing mask fleets. Built a working face-scan prototype, CAD/kiosk models, weighted Pugh matrices, and a 5-year financial plan reaching profitability in Year 4 and $2.14M revenue in Year 5.",
+      "problem": [
+        "Mask Fit Is the Root Cause: VOC research identified fogging and leaks (3.59/5) and rental gear cleanliness (3.44/5) as top frustrations. Consultation with Carolina Dive Center confirmed improper fit across diverse face shapes, nose bridges, and cheek contours drives most fogging and leak complaints.",
+        "Trial-and-Error Operator Bottlenecks: Dive shops and tour guides lose valuable pre-excursion time manually handing out and swapping masks while tracking hygiene and inventory across guided groups (preferred by 64% of snorkelers).",
+        "Brand-Locked & Disconnected Tools: Existing face-scan apps (Cressi MaskFit AR, Oceans Optics) only recommend their own single brand, while dive-shop software (DivePlanner Pro, Bloowatch) and booking platforms (FareHarbor, Peek, Rezdy) track bookings and gear without fit matching."
+      ],
+      "solutionPillars": [
+        {
+          "name": "1. Brand-Neutral Face-Scan Fitting App (Working Prototype)",
+          "desc": "Scans 15+ facial width, vertical, and seal-critical dimensions (nose bridge depth, cheek contour, temple width) during booking or onsite to match guests to the best-fitting mask from any brand in an operator's existing inventory."
+        },
+        {
+          "name": "2. 3-Station Modular Kiosk Ecosystem ($7,028 BOM)",
+          "desc": "Optional aluminum kiosk stations: Station A (Onsite Scanning, $3,752 BOM with 27\" PCAP touchscreen), Station B (4-Size Storage & Check-Out, $1,631 BOM), and Station C (RFID Return & Reef-Safe Wash, $1,645 BOM), priced at $10,000 per package."
+        },
+        {
+          "name": "3. Software-First B2B SaaS + Ecosystem Integrations",
+          "desc": "Plugs into booking tools operators already pay for (FareHarbor, Peek, Rezdy) via $99/mo dive-shop and $199/mo large-operator subscriptions, removing hardware replacement barriers and enabling Year 1 software pilots."
+        },
+        {
+          "name": "4. Weighted Pugh Selection & Hardware De-Risking",
+          "desc": "Scored concepts across Manufacturability (20%), User Satisfaction (30%), Technical Feasibility (25%), and Cost (25%). Eliminated low-feasibility AR displays (1.82) and motorized mounts, removing underwater electrical safety and SOS liability."
+        },
+        {
+          "name": "5. Multi-Stream Monetization & Biometric Privacy Governance",
+          "desc": "Combines recurring operator SaaS, Year 3+ kiosk packages, manufacturer database listings ($2.5K–$10K/yr), anonymized fit-data licensing, and 5% excursion booking commissions built with clear biometric consent and retention limits."
+        }
+      ],
+      "gtmStrategy": {
+        "headline": "\"Find Your Fit. Explore Below.\": Software-First Phased B2B Rollout",
+        "channels": [
+          {
+            "channel": "Phase 1: North American Dive Shop Pilots (Year 1)",
+            "detail": "Launch the SaaS MVP (face scan, fit database, operator dashboard) across 10 dive shops and 1 regional snorkel operator in the Carolinas and Florida to validate fit-time savings, seal accuracy, and instructor adoption."
+          },
+          {
+            "channel": "Phase 2: Global Tour Operators & Kiosk Launch (Year 2)",
+            "detail": "Scale the digital SaaS globally across tour operators (40 paying shops in Year 2, 100 in Year 3), introduce the 3-station kiosk package ($10K), and onboard initial mask manufacturer database partners."
+          },
+          {
+            "channel": "Phase 3: Resorts, Cruises & Adjacent Gear Markets (Years 3–5)",
+            "detail": "Expand into resort water-sports teams and cruise lines (37.2M annual passengers via CLIA 2026) targeting 400 paying businesses by Year 5, while extending brand-neutral face scanning to snowboarding and motocross."
+          }
+        ],
+        "metrics": "Bottom-up PADI benchmark: 6,600 dive centers ($11.88M TAM), 3,300 SAM ($5.94M), and 400 paying Year 5 operators ($720K SaaS SOM + $1.42M kiosks, manufacturer listings, data licensing & commissions = $2.14M total Year 5 revenue)."
+      },
+      "financials": {
+        "headers": [
+          "5-Year Financial Model",
+          "Year 1",
+          "Year 3",
+          "Year 4 (Profitable)",
+          "Year 5 Target"
+        ],
+        "rows": [
+          [
+            "Paying Shops / Operators",
+            "12",
+            "100",
+            "220",
+            "400 ($720K SaaS)"
+          ],
+          [
+            "Kiosk Packages Sold ($10K)",
+            "0",
+            "15 ($150K)",
+            "40 ($400K)",
+            "80 ($880K)"
+          ],
+          [
+            "Mfr. Listings, Data & 5% Comm.",
+            "$0",
+            "$55,000",
+            "$240,000",
+            "$620,000"
+          ],
+          [
+            "Total Annual Revenue",
+            "$7,100",
+            "$355,000",
+            "$1,010,000",
+            "$2,140,000"
+          ],
+          [
+            "Annual Operating Profit / (Loss)",
+            "-$190,000",
+            "-$120,000",
+            "+$140,000",
+            "+$670,000"
+          ]
+        ],
+        "note": "Requires ~$475K peak capital to cover operating losses through Year 3 before turning profitable in Year 4 (+$140K) and reaching +$670K profit in Year 5. 3-station kiosk hardware BOM totals $7,027.85 ($3,752 Scan + $1,630.85 Storage + $1,645 Return/Wash, incl. $100/unit fabrication)."
+      },
+      "takeaways": [
+        "Led a VOC-driven pivot (30 surveys, 4 interviews, Carolina Dive Center expert consultation) away from high-risk AR/SOS mask hardware to a brand-neutral scan-to-fit software + kiosk ecosystem.",
+        "Modeled full 3-station kiosk BOM ($7,028 unit cost), Pugh selection matrices, competitive positioning across 12 rivals, and a 5-year P&L reaching $2.14M revenue and +$670K profit by Year 5.",
+        "Designed a software-first GTM wedge that plugs into FareHarbor/Peek/Rezdy and works with operators' existing gear fleets before upselling physical kiosks in Year 2–3."
+      ]
+    },
+    {
+      "id": "ncsu-camp",
+      "title": "Inside Alex's Brain: NCSU AI Admissions Simulator & Strategy Studio",
+      "subtitle": "Full-Stack Dual-Mode Gemini Web App for College Readiness Workshops & Personalized Audits",
+      "category": "Technical & AI Builds",
+      "date": "Summer 2026",
+      "organization": "NC State Summer Camp EdTech Build",
+      "role": "Full-Stack AI Product Engineer & Prompt Architect",
+      "liveUrl": "https://ncsu-camp.onrender.com/",
+      "liveUrlLabel": "Open Live App",
+      "repoUrl": "https://github.com/NitinJV18/NCSU-Camp",
+      "visual": {
+        "src": "projects/ncsu-camp.svg",
+        "alt": "Dual-mode NCSU Camp AI admissions dashboard showing four color-coded readiness pillars connected to an eight-round Gemini chat workspace",
+        "caption": "Dual-mode NC State summer camp web app combining an 8-round classroom role-play simulator with an 8-stage personal admissions audit studio"
+      },
+      "heroStats": [
+        {
+          "label": "Interactive Modes",
+          "value": "2 (Sim + Personal)"
+        },
+        {
+          "label": "Guided Curriculum",
+          "value": "8 Rounds + 8 Stages"
+        },
+        {
+          "label": "Live Telemetry",
+          "value": "4 Real-Time Pillars"
+        },
+        {
+          "label": "AI & Resilience",
+          "value": "Gemini + 5x Backoff"
+        }
+      ],
+      "summary": "Designed and deployed an NC State themed full-stack AI web application (Node.js, Express, Gemini 3.5 Flash) built for high school college-readiness summer camps. Features two independent workspaces in a single mobile-first interface: an 8-round collaborative classroom simulator (\"Inside Alex's Brain\") where student teams balance 4 competing priorities across Junior Spring to Senior Spring, and a private 8-stage Personal Strategy Space that audits a student's real profile and generates a customized Application Project Roadmap.",
+      "problem": [
+        "Passive Workshop Fatigue: High schoolers in college-readiness camps tune out slide lectures on admissions strategy and struggle to internalize how real tradeoffs compound across academics, activities, essays, and family finances.",
+        "Prestige & Pay-to-Play Traps: Students face intense peer pressure around $3,000 pay-to-play camps, 18-school Ivy+ application overload, robotic AI-rewritten personal statements, and binding Early Decision debt risks.",
+        "Concurrent Classroom API Reliability: Running an AI-powered workshop for an entire room of students simultaneously on a shared API key triggers HTTP 429 rate-limit spikes that normally break live classroom demos."
+      ],
+      "solutionPillars": [
+        {
+          "name": "1. Mode 1: 8-Round Collaborative Simulator (Inside Alex's Brain)",
+          "desc": "Splits a student team into 4 rotating roles (The Brain, The Heart, The Voice, The Reality Check) across 3 Acts (The Setup, The Grind, The Verdict), culminating in a Co-op Round 8 tradeoff between $90K out-of-state debt and a full-ride in-state Honors offer."
+        },
+        {
+          "name": "2. Mode 2: 8-Stage Personal Admissions Diagnostic Studio",
+          "desc": "Independent workspace guiding individual students through Academic Base, Core Interests, Activity Profile, Impact Metrics, Essay Conception, College List Design, Financial Context, and Timeline Mastery."
+        },
+        {
+          "name": "3. Structured AI Metric-Ledger Parsing",
+          "desc": "Prompt-engineered Gemini 3.5 Flash to return concise 2-sentence blunt admissions critiques ending in bracketed metric deltas ([ACADEMIC_POWER: +/- X], etc.), parsed via RegEx to update the 4 live sidebar meters (clamped 0 to 95 so room for growth always remains)."
+        },
+        {
+          "name": "4. Automated Post-Session Audit & Risk Register",
+          "desc": "Computes final Synergy Averages and Profile Archetypes (Balanced Scholar >=85, Safe Bet >=70, Burnout Profile <70), then synthesizes the full 8-turn transcript into a structured Strategic Performance Audit with PM work packages and a Risk Mitigation Register."
+        },
+        {
+          "name": "5. Classroom-Hardened Express Backend & Mobile UI",
+          "desc": "Engineered a 5-attempt exponential backoff retry wrapper (2s to 32s) for Gemini HTTP 429 quota bursts, paired with a zero-build modular ES6 frontend whose sidebar collapses into a clean 2x2 score bar on phones."
+        }
+      ],
+      "gtmStrategy": {
+        "headline": "Experiential AI Workshops Built for Live High School Classrooms",
+        "channels": [
+          {
+            "channel": "Facilitated Team Simulation (Rounds 1–8)",
+            "detail": "Students take turns as the Active Typist for their assigned role (Brain, Heart, Voice, Reality Check), debating real-world dilemmas like SAT vs. AP finals, ghosted recommenders, and waitlist LOCI recovery before submitting each move."
+          },
+          {
+            "channel": "Self-Paced Student Takeaway (My Strategy Space)",
+            "detail": "After the group game, students switch tabs to input their own GPA, activities, essay concepts, and budget limits, leaving camp with an individualized 3-track Application Project Roadmap."
+          },
+          {
+            "channel": "Zero-Friction Cloud Deployment on Render",
+            "detail": "Shipped with Express static serving and zero client build overhead so camp organizers can share one URL across laptops and phones with zero account logins or installation."
+          }
+        ],
+        "metrics": "Delivers 16 structured admissions scenarios (8 group simulation rounds + 8 personal diagnostic stages), 4 real-time metric meters per workspace, and automatic end-of-session strategic audit reports."
+      },
+      "financials": {
+        "headers": [
+          "System Module",
+          "Architecture & Stack",
+          "Design Constraint Solved",
+          "Product Impact"
+        ],
+        "rows": [
+          [
+            "Dual Workspace Engine",
+            "Vanilla ES6 Modules (gameConfig + personalConfig)",
+            "Isolated state for group game vs. private student audit",
+            "Instant tab switching without losing progress or logs"
+          ],
+          [
+            "Prompt & Ledger Parser",
+            "Gemini 3.5 Flash + Strict RegEx Metric Ledger",
+            "Prevented verbose LLM fluff and ungrounded scores",
+            "2-sentence blunt feedback + real-time 0–95 dashboard updates"
+          ],
+          [
+            "Quota Resilience Layer",
+            "Express /api/chat + 5x Exponential Backoff",
+            "HTTP 429 spikes during concurrent classroom usage",
+            "Smooth multi-team workshop runs on a single API key"
+          ],
+          [
+            "End-of-Session Reports",
+            "Full-Transcript Synthesis + PM Risk Register",
+            "Turning gameplay into concrete real-world action",
+            "Outputs Archetype scorecards + 3 actionable execution tracks"
+          ]
+        ],
+        "note": "Live production deployment hosted on Render (ncsu-camp.onrender.com) with full source code published on GitHub (NitinJV18/NCSU-Camp)."
+      },
+      "takeaways": [
+        "Applied product and project management frameworks (work packages, risk registers, and KPI scorecards) directly inside an interactive EdTech AI experience.",
+        "Designed deterministic structured-output prompts and RegEx ledger parsing so LLM responses reliably drive live UI telemetry without heavy frontend dependencies.",
+        "Built classroom-grade reliability with exponential backoff 429 retry logic and a responsive mobile 2x2 dashboard layout tailored for live camp workshops."
+      ],
+      "projectType": "Live Web App"
+    },
+    {
       "id": "student-ai-math-ml",
       "title": "Student-AI Math Performance Prediction & Educator Triage",
       "subtitle": "End-to-End Machine Learning Capstone, Bias Audits & Streamlit Decision-Support Tool (EM 538)",
       "category": "Technical & AI Builds",
       "date": "Fall 2026",
-      "organization": "NC State EM 538 ML Capstone (Team 8)",
+      "organization": "NC State EM 538 (Team 8)",
       "role": "ML Pipeline Engineering, Statistical Validation & Streamlit App",
       "liveUrl": "https://colab.research.google.com/drive/1si70gi9qhXVEINm1gaZg_XSgm5XLdqoX",
       "liveUrlLabel": "Open Colab Notebook",
@@ -598,453 +862,8 @@
         "Practiced intellectual honesty in applied ML: proved prior GPA (+0.054 permutation RMSE) and practice scores carry most predictive weight while chat logs add only a modest 1.4% gain, recommending an academic-first default.",
         "Prevented subtle data science pitfalls through SHA-256 dataset verification, strict student-grouped cross-validation, non-imputation of missing logs, and Welch t-test selection bias auditing.",
         "Bridged modeling to human-centered deployment by shipping a live Streamlit educator triage prototype calibrated to real 10% teacher capacity with clear ethical guardrails."
-      ]
-    },
-    {
-      "id": "ncsu-camp",
-      "title": "Inside Alex's Brain: NCSU AI Admissions Simulator & Strategy Studio",
-      "subtitle": "Full-Stack Dual-Mode Gemini Web App for College Readiness Workshops & Personalized Audits",
-      "category": "Technical & AI Builds",
-      "date": "Summer 2026",
-      "organization": "NC State Summer Camp EdTech Build",
-      "role": "Full-Stack AI Product Engineer & Prompt Architect",
-      "liveUrl": "https://ncsu-camp.onrender.com/",
-      "liveUrlLabel": "Open Live App",
-      "repoUrl": "https://github.com/NitinJV18/NCSU-Camp",
-      "visual": {
-        "src": "projects/ncsu-camp.svg",
-        "alt": "Dual-mode NCSU Camp AI admissions dashboard showing four color-coded readiness pillars connected to an eight-round Gemini chat workspace",
-        "caption": "Dual-mode NC State summer camp web app combining an 8-round classroom role-play simulator with an 8-stage personal admissions audit studio"
-      },
-      "heroStats": [
-        {
-          "label": "Interactive Modes",
-          "value": "2 (Sim + Personal)"
-        },
-        {
-          "label": "Guided Curriculum",
-          "value": "8 Rounds + 8 Stages"
-        },
-        {
-          "label": "Live Telemetry",
-          "value": "4 Real-Time Pillars"
-        },
-        {
-          "label": "AI & Resilience",
-          "value": "Gemini + 5x Backoff"
-        }
       ],
-      "summary": "Designed and deployed an NC State themed full-stack AI web application (Node.js, Express, Gemini 3.5 Flash) built for high school college-readiness summer camps. Features two independent workspaces in a single mobile-first interface: an 8-round collaborative classroom simulator (\"Inside Alex's Brain\") where student teams balance 4 competing priorities across Junior Spring to Senior Spring, and a private 8-stage Personal Strategy Space that audits a student's real profile and generates a customized Application Project Roadmap.",
-      "problem": [
-        "Passive Workshop Fatigue: High schoolers in college-readiness camps tune out slide lectures on admissions strategy and struggle to internalize how real tradeoffs compound across academics, activities, essays, and family finances.",
-        "Prestige & Pay-to-Play Traps: Students face intense peer pressure around $3,000 pay-to-play camps, 18-school Ivy+ application overload, robotic AI-rewritten personal statements, and binding Early Decision debt risks.",
-        "Concurrent Classroom API Reliability: Running an AI-powered workshop for an entire room of students simultaneously on a shared API key triggers HTTP 429 rate-limit spikes that normally break live classroom demos."
-      ],
-      "solutionPillars": [
-        {
-          "name": "1. Mode 1: 8-Round Collaborative Simulator (Inside Alex's Brain)",
-          "desc": "Splits a student team into 4 rotating roles (The Brain, The Heart, The Voice, The Reality Check) across 3 Acts (The Setup, The Grind, The Verdict), culminating in a Co-op Round 8 tradeoff between $90K out-of-state debt and a full-ride in-state Honors offer."
-        },
-        {
-          "name": "2. Mode 2: 8-Stage Personal Admissions Diagnostic Studio",
-          "desc": "Independent workspace guiding individual students through Academic Base, Core Interests, Activity Profile, Impact Metrics, Essay Conception, College List Design, Financial Context, and Timeline Mastery."
-        },
-        {
-          "name": "3. Structured AI Metric-Ledger Parsing",
-          "desc": "Prompt-engineered Gemini 3.5 Flash to return concise 2-sentence blunt admissions critiques ending in bracketed metric deltas ([ACADEMIC_POWER: +/- X], etc.), parsed via RegEx to update the 4 live sidebar meters (clamped 0 to 95 so room for growth always remains)."
-        },
-        {
-          "name": "4. Automated Post-Session Audit & Risk Register",
-          "desc": "Computes final Synergy Averages and Profile Archetypes (Balanced Scholar >=85, Safe Bet >=70, Burnout Profile <70), then synthesizes the full 8-turn transcript into a structured Strategic Performance Audit with PM work packages and a Risk Mitigation Register."
-        },
-        {
-          "name": "5. Classroom-Hardened Express Backend & Mobile UI",
-          "desc": "Engineered a 5-attempt exponential backoff retry wrapper (2s to 32s) for Gemini HTTP 429 quota bursts, paired with a zero-build modular ES6 frontend whose sidebar collapses into a clean 2x2 score bar on phones."
-        }
-      ],
-      "gtmStrategy": {
-        "headline": "Experiential AI Workshops Built for Live High School Classrooms",
-        "channels": [
-          {
-            "channel": "Facilitated Team Simulation (Rounds 1–8)",
-            "detail": "Students take turns as the Active Typist for their assigned role (Brain, Heart, Voice, Reality Check), debating real-world dilemmas like SAT vs. AP finals, ghosted recommenders, and waitlist LOCI recovery before submitting each move."
-          },
-          {
-            "channel": "Self-Paced Student Takeaway (My Strategy Space)",
-            "detail": "After the group game, students switch tabs to input their own GPA, activities, essay concepts, and budget limits, leaving camp with an individualized 3-track Application Project Roadmap."
-          },
-          {
-            "channel": "Zero-Friction Cloud Deployment on Render",
-            "detail": "Shipped with Express static serving and zero client build overhead so camp organizers can share one URL across laptops and phones with zero account logins or installation."
-          }
-        ],
-        "metrics": "Delivers 16 structured admissions scenarios (8 group simulation rounds + 8 personal diagnostic stages), 4 real-time metric meters per workspace, and automatic end-of-session strategic audit reports."
-      },
-      "financials": {
-        "headers": [
-          "System Module",
-          "Architecture & Stack",
-          "Design Constraint Solved",
-          "Product Impact"
-        ],
-        "rows": [
-          [
-            "Dual Workspace Engine",
-            "Vanilla ES6 Modules (gameConfig + personalConfig)",
-            "Isolated state for group game vs. private student audit",
-            "Instant tab switching without losing progress or logs"
-          ],
-          [
-            "Prompt & Ledger Parser",
-            "Gemini 3.5 Flash + Strict RegEx Metric Ledger",
-            "Prevented verbose LLM fluff and ungrounded scores",
-            "2-sentence blunt feedback + real-time 0–95 dashboard updates"
-          ],
-          [
-            "Quota Resilience Layer",
-            "Express /api/chat + 5x Exponential Backoff",
-            "HTTP 429 spikes during concurrent classroom usage",
-            "Smooth multi-team workshop runs on a single API key"
-          ],
-          [
-            "End-of-Session Reports",
-            "Full-Transcript Synthesis + PM Risk Register",
-            "Turning gameplay into concrete real-world action",
-            "Outputs Archetype scorecards + 3 actionable execution tracks"
-          ]
-        ],
-        "note": "Live production deployment hosted on Render (ncsu-camp.onrender.com) with full source code published on GitHub (NitinJV18/NCSU-Camp)."
-      },
-      "takeaways": [
-        "Applied product and project management frameworks (work packages, risk registers, and KPI scorecards) directly inside an interactive EdTech AI experience.",
-        "Designed deterministic structured-output prompts and RegEx ledger parsing so LLM responses reliably drive live UI telemetry without heavy frontend dependencies.",
-        "Built classroom-grade reliability with exponential backoff 429 retry logic and a responsive mobile 2x2 dashboard layout tailored for live camp workshops."
-      ]
-    },
-    {
-      "id": "medical-nlp",
-      "title": "Clinical NLP: Automated Medical Note De-Identification",
-      "subtitle": "BERT-Based Protected Health Information (PHI) Detection & Compliance MLOps Pipeline",
-      "category": "Technical & AI Builds",
-      "date": "2025",
-      "organization": "Healthcare AI & Privacy Compliance",
-      "role": "AI Product & MLOps Engineer",
-      "visual": {
-        "src": "projects/medical-nlp.jpg",
-        "alt": "Clinical NLP automated privacy shield masking unstructured medical document streams",
-        "caption": "Automated BERT clinical de-identification pipeline masking sensitive patient identifiers at 99% accuracy"
-      },
-      "heroStats": [
-        {
-          "label": "PHI Detection Accuracy",
-          "value": "99.0%"
-        },
-        {
-          "label": "Compliance Audit Reduction",
-          "value": "-60% Manual Effort"
-        },
-        {
-          "label": "Model Architecture",
-          "value": "BERT NLP + MLOps"
-        },
-        {
-          "label": "Regulatory Domain",
-          "value": "Clinical Data Privacy"
-        }
-      ],
-      "summary": "Engineered a BERT-based Natural Language Processing (NLP) model and MLOps pipeline for automated Protected Health Information (PHI) detection, achieving 99% accuracy in clinical note de-identification and reducing manual privacy compliance review effort by 60%.",
-      "problem": [
-        "Unstructured clinical notes contain sensitive patient identifiers that must be redacted before data can support medical research or AI workflows.",
-        "Manual privacy compliance audits are labor-intensive, costly, and delay clinical dataset availability.",
-        "Rule-based keyword redaction frequently misses context-dependent patient identifiers."
-      ],
-      "solutionPillars": [
-        {
-          "name": "Context-Aware BERT Classification",
-          "desc": "Fine-tuned a bidirectional transformer model to identify contextual PHI entities across clinical notes with 99% accuracy."
-        },
-        {
-          "name": "Automated MLOps Pipeline",
-          "desc": "Built an end-to-end ingestion, inference, redaction, and audit-logging pipeline for repeatable clinical processing."
-        },
-        {
-          "name": "60% Audit Workload Reduction",
-          "desc": "Automated high-confidence redactions so compliance reviewers focus exclusively on flagged edge cases."
-        }
-      ],
-      "gtmStrategy": {
-        "headline": "Automated Privacy Governance for Clinical Datasets",
-        "channels": [
-          {
-            "channel": "MLOps Pipeline Standardization",
-            "detail": "Standardized clinical text preprocessing, entity masking, and compliance logging."
-          },
-          {
-            "channel": "Compliance Workflow Efficiency",
-            "detail": "Cut manual audit cycles by 60% while sustaining 99% PHI detection accuracy."
-          }
-        ],
-        "metrics": "Achieved 99% accuracy in clinical note de-identification and reduced manual compliance audit time by 60%."
-      },
-      "financials": {
-        "headers": [
-          "Metric",
-          "Manual / Legacy Baseline",
-          "BERT MLOps Solution",
-          "Business Impact"
-        ],
-        "rows": [
-          [
-            "De-Identification Accuracy",
-            "Vulnerable to human fatigue & regex gaps",
-            "99.0% Automated Accuracy",
-            "Consistent clinical privacy compliance"
-          ],
-          [
-            "Manual Audit Effort",
-            "100% manual review required",
-            "-60% Audit Time Reduction",
-            "Faster clinical research turnaround"
-          ],
-          [
-            "Deployment Architecture",
-            "Ad-hoc scripts",
-            "Repeatable MLOps Pipeline",
-            "Scalable across healthcare datasets"
-          ]
-        ],
-        "note": "Demonstrates applied NLP product engineering inside a regulated healthcare domain."
-      },
-      "takeaways": [
-        "Applied contextual BERT NLP to resolve a high-friction healthcare data privacy bottleneck.",
-        "Reduced manual compliance audit effort by 60% while maintaining 99% detection accuracy."
-      ]
-    },
-    {
-      "id": "eeg-ml",
-      "title": "Neurological Biometrics: EEG Cognitive State Classification",
-      "subtitle": "End-to-End Machine Learning Pipeline for Decoding Cognitive States From Biometric Signals",
-      "category": "Technical & AI Builds",
-      "date": "2024",
-      "organization": "Biomedical Data Science & ML",
-      "role": "Machine Learning Engineer",
-      "liveUrl": "https://www.kaggle.com/code/nitinvedanand/eeg-confusion-prediction-full-eda-ml/edit",
-      "liveUrlLabel": "Open Kaggle Notebook",
-      "visual": {
-        "src": "projects/eeg-ml.jpg",
-        "alt": "Multi-channel neurological EEG waveforms flowing through a neural network prism",
-        "caption": "Multi-channel EEG signal processing and deep neural network classification achieving 98% accuracy"
-      },
-      "heroStats": [
-        {
-          "label": "Classification Accuracy",
-          "value": "98.0%"
-        },
-        {
-          "label": "Tech Stack",
-          "value": "Python / TensorFlow"
-        },
-        {
-          "label": "ML Library",
-          "value": "Scikit-Learn + EDA"
-        },
-        {
-          "label": "Codebase",
-          "value": "Published on Kaggle"
-        }
-      ],
-      "summary": "Built an end-to-end machine learning pipeline in Python, TensorFlow, and Scikit-learn to preprocess raw neurological EEG datasets and classify cognitive confusion states with 98% accuracy.",
-      "problem": [
-        "Raw multi-channel EEG signals are high-dimensional and noisy, making reliable cognitive state detection challenging.",
-        "Achieving dependable generalization required thorough exploratory data analysis (EDA), signal normalization, and structured model benchmarking."
-      ],
-      "solutionPillars": [
-        {
-          "name": "Signal Preprocessing & Full EDA",
-          "desc": "Cleaned, normalized, and analyzed multi-channel biometric time-series telemetry in Python."
-        },
-        {
-          "name": "Scikit-Learn & TensorFlow Benchmarking",
-          "desc": "Trained and systematically compared classical machine learning classifiers against deep neural networks."
-        },
-        {
-          "name": "98% Classification Accuracy",
-          "desc": "Decoded cognitive confusion states from raw neurological signals with verified 98% accuracy."
-        }
-      ],
-      "gtmStrategy": {
-        "headline": "Reproducible Biometric Machine Learning Engineering",
-        "channels": [
-          {
-            "channel": "Feature Extraction & EDA",
-            "detail": "Published full statistical and spectral signal exploration openly on Kaggle."
-          },
-          {
-            "channel": "Model Validation",
-            "detail": "Cross-validated TensorFlow and Scikit-learn pipelines to confirm 98% classification accuracy."
-          }
-        ],
-        "metrics": "Verified 98% classification accuracy in decoding cognitive states from raw EEG biometric telemetry."
-      },
-      "financials": {
-        "headers": [
-          "Stage",
-          "Stack",
-          "Task",
-          "Outcome"
-        ],
-        "rows": [
-          [
-            "1. Exploratory Data Analysis",
-            "Python, Pandas, Matplotlib",
-            "Signal distribution & noise filtering",
-            "Clean model-ready feature set"
-          ],
-          [
-            "2. Classical Machine Learning",
-            "Scikit-Learn",
-            "Feature scaling & baseline classification",
-            "Strong validation benchmarks"
-          ],
-          [
-            "3. Deep Learning",
-            "TensorFlow / Keras",
-            "Neural network training & evaluation",
-            "98.0% Classification Accuracy"
-          ]
-        ],
-        "note": "Complete reproducible notebook and source code published on Kaggle."
-      },
-      "takeaways": [
-        "Engineered an end-to-end Python, TensorFlow, and Scikit-learn pipeline achieving 98% accuracy on noisy biometric signals.",
-        "Translated complex sensor telemetry into structured, actionable cognitive classifications."
-      ]
-    },
-    {
-      "id": "ocean-view-pil",
-      "title": "Ocean View: Scan-to-Fit Snorkel Ecosystem (PIL)",
-      "subtitle": "B2B2C Face-Scan Fitting App, Modular Mobile Kiosks & Rental Fleet Platform",
-      "category": "Product & GTM Strategy",
-      "date": "Fall 2026",
-      "organization": "NC State Product Innovation Lab (Team Snorkel)",
-      "role": "Product Architecture, Technical Specs, Prototyping & Risk/FMEA",
-      "visual": {
-        "coverSrc": "projects/ocean-view-cover.jpg",
-        "src": "projects/ocean-view-blueprint.jpg",
-        "contain": true,
-        "alt": "Ocean View 6-step face-scan kiosk journey, anthropometric measurement diagram, and Ocean View Fit Card",
-        "caption": "Ocean View 6-step kiosk workflow, 30+ point facial anthropometry diagram, and guest Fit Card (NC State PIL)"
-      },
-      "heroStats": [
-        {
-          "label": "First Kiosk Set BOM",
-          "value": "$15,611 (-$3.4K)"
-        },
-        {
-          "label": "3-Kiosk Hardware",
-          "value": "$5,858 (-37%)"
-        },
-        {
-          "label": "Mask Prototype BOM",
-          "value": "$200.61"
-        },
-        {
-          "label": "US Snorkel Market",
-          "value": "7.7M / yr (SFIA)"
-        }
-      ],
-      "summary": "Co-designed Ocean View (\"Scan once, fit perfectly, snorkel smarter\") in NC State's Product Innovation Lab. Used Voice-of-Customer (VOC) evidence to persuade faculty to pivot away from an initial high-end AR and SOS-button snorkel concept to a brand-neutral B2B2C face-scan fitting app and 3-module portable kiosk ecosystem solving the real fit and leaking problem. Owned customer-to-technical specification mapping, iterative prototyping, BOM value engineering (-$3,433 first-set savings), and FMEA risk and biometric privacy governance.",
-      "problem": [
-        "Inconsistent Rental Fit: Vacationers guess mask sizes from shared dockside bins, causing leaks and fogging (3.8/5 pain severity in our 30-person survey) and diminishing excursion quality.",
-        "Peak-Day Operational Bottlenecks: Dive shops and resorts lose valuable staff minutes per guest fitting and swapping gear while managing sanitation and inventory loss on peak cruise days (up to 13,000 guests/day).",
-        "Market Gap for Operators: Existing face-scan tools (Cressi MaskFit AR, Oceans Optics) serve single-brand retail catalogs only. Rental operators lacked a brand-neutral fitting, check-in, and fleet tracking workflow."
-      ],
-      "solutionPillars": [
-        {
-          "name": "1. Privacy-First Face-Scan Fitting App",
-          "desc": "Performs on-device facial measurement via smartphone depth sensing (no face photos stored, with BIPA-aware consent) to match exact mask sizes and generate a scannable pre-check-in code."
-        },
-        {
-          "name": "2. 3-Module Portable Kiosk Architecture",
-          "desc": "Boat-transportable aluminum kiosk system: Kiosk A (Scan & Fit, $3,422), Kiosk B (4-Size Storage & 48-Port Charging, $1,211), and Kiosk C (RFID Return & Automated Wash, $1,225)."
-        },
-        {
-          "name": "3. Modular Smart Mask Upgrade Ecosystem",
-          "desc": "Prototyped at a $200.61 retail BOM (ESP32-S3 MCU, 12MP Sony IMX708 wide POV camera, bone-conduction audio, LoRa/GPS) to unlock paid guest POV photo and marine species-ID upgrades synced on return."
-        },
-        {
-          "name": "4. Weighted Pugh Selection & Cost Engineering",
-          "desc": "Evaluated concepts across Manufacturability (20%), User Satisfaction (30%), Technical Feasibility (25%), and Cost (25%). Advanced ideal fit (3.62), comfort (3.70), and modular storage (4.21) while eliminating low-feasibility AR displays (1.82) and motorized mounts."
-        },
-        {
-          "name": "5. FMEA Risk, Sanitation & Privacy Governance",
-          "desc": "Established fallbacks for scan mismatches, saltwater ingress, remote kiosk uptime, hygiene turnaround, and biometric compliance, limiting OEM data monetization strictly to anonymized aggregate sizing trends."
-        }
-      ],
-      "gtmStrategy": {
-        "headline": "\"Scan Once, Fit Perfectly, Snorkel Smarter\": Phased B2B2C Rollout",
-        "channels": [
-          {
-            "channel": "Year 1: Independent Dive Operator Pilots",
-            "detail": "Deploy the fitting app and 1 kiosk set (48 sized masks) across 2–3 dive operators on discounted 3–6 month pilots to validate check-in time savings, first-time fit rate, and swap reduction."
-          },
-          {
-            "channel": "Year 2: Regional Expansion & Guest Upgrade Revenue",
-            "detail": "Scale through PADI dive shop networks and DEMA Show buyers while activating paid guest camera and dive-log upgrades with operator revenue sharing."
-          },
-          {
-            "channel": "Year 3–4+: Resorts, Cruise Islands & OEM Insights",
-            "detail": "Expand into resort water-sports teams and cruise private islands (building on precedents such as Celebration Key), onboard multi-brand mask partners, and launch anonymized sizing analytics for OEMs."
-          }
-        ],
-        "metrics": "Tracked via first-time fit rate, check-in minutes saved per guest, mask swap and loss reduction, upgrade attach rate, and guest CSAT across 5%–20% cruise and resort snorkel participation."
-      },
-      "financials": {
-        "headers": [
-          "Cost / Model Component",
-          "Prior Estimate",
-          "Value-Engineered Base",
-          "Engineering & Business Impact"
-        ],
-        "rows": [
-          [
-            "Kiosk A: Scan & Fitting",
-            "$6,850+",
-            "$3,422",
-            "Replaced $5K display with $672 27\" PCAP touchscreen + lockable manual mount"
-          ],
-          [
-            "Kiosk B: Storage & 48-Port Charge",
-            "Off-shelf $3,691+",
-            "$1,211",
-            "In-house 48-port 5V charging ($450) + 4-size drawer assembly"
-          ],
-          [
-            "Kiosk C: RFID Return & Wash",
-            "Custom quote",
-            "$1,225",
-            "Marine 5052 aluminum + UHF RFID ($75) + automated wash assembly ($600)"
-          ],
-          [
-            "Mask Fleet (48 Units @ $203.20)",
-            "$9,754",
-            "$9,754",
-            "Silicone ($2) + ultra-clear lens ($1.20) + modular electronics ($200)"
-          ],
-          [
-            "Total First Kiosk Set (3 Kiosks + 48 Masks)",
-            "$19,044",
-            "$15,611",
-            "Saved $3,433 (-18%) total; sensitivity modeled $15.4K–$21.3K"
-          ]
-        ],
-        "note": "Multi-stream B2B2C revenue model combining operator software subscriptions, kiosk purchase or lease options, guest camera upgrade revenue sharing, and anonymized OEM sizing analytics."
-      },
-      "takeaways": [
-        "Translated Voice-of-Customer research (30-person survey and 4 user interviews) into ranked engineering specifications and weighted Pugh selection matrices.",
-        "Value-engineered the 3-kiosk hardware BOM down by $3,433 (-37% on kiosk hardware) across Low, Base, High, and outsourced fabrication sensitivity models.",
-        "Executed a strategic product pivot from standalone hardware to a brand-neutral B2B2C fitting and fleet ecosystem built with BIPA-aware privacy by design."
-      ]
+      "projectType": "ML Capstone"
     },
     {
       "id": "openai-smb",
@@ -1052,7 +871,7 @@
       "subtitle": "Product Architecture, Flat-Rate Pricing & Embedded GTM Strategy for the $47B US SMB Market",
       "category": "Product & GTM Strategy",
       "date": "April 2026",
-      "organization": "OpenAI Strategic Growth Initiative",
+      "organization": "MEM Product & GTM Teardown",
       "role": "Product Strategy, GTM & 3-Year Financial Modeling",
       "artifacts": [
         {
@@ -1176,134 +995,8 @@
         "Resolved the SMB CAC:LTV trap by replacing outbound sales with embedded distribution inside Shopify, Intuit, and HubSpot.",
         "Anchored flat $79/month pricing on verified weekly bandwidth recovery (17–25 hours/week).",
         "Built a 3-year P&L projection reaching $1.21B in cumulative revenue and 56% Year 3 operating margins."
-      ]
-    },
-    {
-      "id": "nvidia-rubin",
-      "title": "NVIDIA Rubin Platform: \"Control Over Scale\"",
-      "subtitle": "Three-Year Sovereign AI Infrastructure, Allocation & Pricing Strategy",
-      "category": "Product & GTM Strategy",
-      "date": "Spring 2026",
-      "organization": "NVIDIA Strategic Case Study",
-      "role": "Platform Strategy, Pricing & Ecosystem Moats",
-      "artifacts": [
-        {
-          "type": "pdf",
-          "title": "NVIDIA Rubin Platform: Control Over Scale",
-          "subtitle": "Full 7-page strategic report on 7-chip rack architecture, sovereign AI allocation, pricing layers, and 36-month phased rollout.",
-          "pages": 7,
-          "src": "reports/nvidia-rubin-report.pdf"
-        }
       ],
-      "visual": {
-        "src": "projects/nvidia-rubin.jpg",
-        "alt": "Liquid-cooled next-generation sovereign AI supercomputer data center racks with optical interconnects",
-        "caption": "7-chip NVL72 / NVL144 AI Factory rack architecture powering a 3-year sovereign allocation moat"
-      },
-      "heroStats": [
-        {
-          "label": "Architecture",
-          "value": "7-Chip AI Factory"
-        },
-        {
-          "label": "Yr 1 Sovereign Target",
-          "value": "$30B → $50B+"
-        },
-        {
-          "label": "Customer ROI",
-          "value": "$5B Rev / $100M Spent"
-        },
-        {
-          "label": "Efficiency Gain",
-          "value": "10x Lower Cost/Token"
-        }
-      ],
-      "summary": "Rubin is not a single GPU generation. It is an integrated 7-chip data center architecture (Vera Rubin GPU, Vera CPU, ConnectX-9 SuperNIC, Spectrum-6 Ethernet, NVLink 6 Switch, BlueField-4 DPU, and Groq 3 LPX in NVL72/NVL144 racks). Formulated a \"Control Over Scale\" strategy prioritizing Sovereign Nations and Frontier AI Labs in Year 1 while excluding cloud hyperscalers from direct hardware ownership to establish a 10-year ecosystem moat.",
-      "problem": [
-        "The Hyperscaler Paradox: AWS (Trainium), Google (TPU v7), and Microsoft (Maia) are NVIDIA's largest buyers while simultaneously developing competing custom silicon.",
-        "Blackwell Demand Protection: Premature public launch announcements risk stalling near-term enterprise orders for current Blackwell systems.",
-        "Compressing Hardware Cycles: Silicon leads reset every 18 months, requiring NVIDIA to transition from a component supplier to long-term national AI infrastructure."
-      ],
-      "solutionPillars": [
-        {
-          "name": "Layer 1: Complete Rack-Only Sales",
-          "desc": "Offer Rubin exclusively as complete $10M–$15M racks (NVL72 / NVL144), bundling InfiniBand, NVLink 6, and ConnectX-9 into every transaction."
-        },
-        {
-          "name": "Layer 2: Negotiated Strategic Pricing",
-          "desc": "Eliminate public list pricing so commercial terms reward multi-year strategic alignment rather than raw order volume."
-        },
-        {
-          "name": "Layer 3: Sovereign AI Diplomacy",
-          "desc": "Allocate priority capacity to allied nations (UK £11B, Japan, UAE, France, India $1.25B, S. Korea 250K+ GPUs) tied to joint AI factory agreements."
-        },
-        {
-          "name": "Layer 4: Mandatory 3-Year Platform Bundle",
-          "desc": "Attach a required 3-year AI Enterprise software subscription, InfiniBand support, and CUDA access tier to every rack."
-        },
-        {
-          "name": "18-Month Switching Cost Progression",
-          "desc": "Advances customers from hardware deployment (Months 1–3) through CUDA optimization (Months 4–9) and InfiniBand standardization (Months 10–15) to durable platform commitment (Months 16–24+)."
-        }
-      ],
-      "gtmStrategy": {
-        "headline": "\"Reveal, Not Launch\": 36-Month Phased Rollout",
-        "channels": [
-          {
-            "channel": "Year 1: Entrench (H2 2026 – H2 2027)",
-            "detail": "Sell directly to 8–10 Sovereign Nations and leading AI labs (OpenAI, Anthropic 1GW commitment, xAI, Mistral), keeping OEM channels focused on Blackwell."
-          },
-          {
-            "channel": "Year 2: Expand (H2 2027 – H2 2028)",
-            "detail": "Provide cloud hyperscalers Rubin access exclusively via DGX Cloud (no direct hardware ownership) while authorizing Dell, HPE, and Lenovo for enterprise racks toward $10B+ AI software ARR."
-          },
-          {
-            "channel": "Year 3: Lock (H2 2028 – H2 2029)",
-            "detail": "Capture Year 1 renewal cycles and operate Sovereign AI Factory joint ventures across 6+ nations as recurring software revenue surpasses hardware revenue."
-          }
-        ],
-        "metrics": "Anchored by three compounding advantages: Software Gravity (18 years of CUDA and 6M developers), sovereign political switching costs, and a $50B–$100B replication barrier."
-      },
-      "financials": {
-        "headers": [
-          "Strategic Phase",
-          "Primary Allocation",
-          "Channel Model",
-          "Key Financial Milestone"
-        ],
-        "rows": [
-          [
-            "Year 1: Entrench",
-            "Sovereigns & Frontier Labs",
-            "100% Direct + 3-Yr Bundle",
-            "Sovereign AI Revenue: $30B → $50B+"
-          ],
-          [
-            "Year 2: Expand",
-            "DGX Cloud + Enterprise OEMs",
-            "Direct + Dell/HPE/Lenovo",
-            "AI Enterprise ARR Surpasses $10B+"
-          ],
-          [
-            "Year 3: Lock",
-            "Global Renewals & Sovereign JVs",
-            "Full Ecosystem Lock-in",
-            "Software Revenue > Hardware Revenue"
-          ],
-          [
-            "Unit Economics",
-            "NVL144 Rack ($10M–$15M)",
-            "10x Lower Cost/Token vs Blackwell",
-            "$5B Token Revenue per $100M Invested"
-          ]
-        ],
-        "note": "Trades near-term Year 1 hyperscaler volume to slow rival custom silicon adoption and cement a 10-year sovereign advantage."
-      },
-      "takeaways": [
-        "Reframed competitive analysis from individual GPU speed to full 7-chip data center systems and 24-month switching costs.",
-        "Distinguished silicon price competition (such as AMD MI350) from ecosystem gravity backed by 6 million CUDA developers.",
-        "Sequenced distribution channels (Direct → DGX Cloud/OEM → Sovereign JVs) to safeguard active Blackwell demand."
-      ]
+      "projectType": "Strategy Case Study"
     },
     {
       "id": "caterpillar-taas",
@@ -1311,7 +1004,7 @@
       "subtitle": "Transforming Autonomous Haulage Systems (Cat 793/797) into High-Margin Recurring Revenue",
       "category": "Systems, PLM & Supply Chain",
       "date": "April 2026",
-      "organization": "Caterpillar Strategic Blueprint",
+      "organization": "MEM Service & Finance Case Study",
       "role": "Service Architecture, IoT/MLOps & Corporate Finance",
       "artifacts": [
         {
@@ -1430,7 +1123,337 @@
         "Identified how cyber-physical autonomy shifts failure modes from mechanical wear to sub-20ms network and software stops.",
         "Realigned incentives across 160+ global dealers so financial upside comes from predictive uptime rather than reactive part failures.",
         "Structured \"Swallowing the Fish\" financing via Cat Financial to bridge the upfront CapEx-to-OpEx transition."
-      ]
+      ],
+      "projectType": "Strategy Case Study"
+    },
+    {
+      "id": "nvidia-rubin",
+      "title": "NVIDIA Rubin Platform: \"Control Over Scale\"",
+      "subtitle": "Three-Year Sovereign AI Infrastructure, Allocation & Pricing Strategy",
+      "category": "Product & GTM Strategy",
+      "date": "Spring 2026",
+      "organization": "MEM Platform Strategy Case Study",
+      "role": "Platform Strategy, Pricing & Ecosystem Moats",
+      "artifacts": [
+        {
+          "type": "pdf",
+          "title": "NVIDIA Rubin Platform: Control Over Scale",
+          "subtitle": "Full 7-page strategic report on 7-chip rack architecture, sovereign AI allocation, pricing layers, and 36-month phased rollout.",
+          "pages": 7,
+          "src": "reports/nvidia-rubin-report.pdf"
+        }
+      ],
+      "visual": {
+        "src": "projects/nvidia-rubin.jpg",
+        "alt": "Liquid-cooled next-generation sovereign AI supercomputer data center racks with optical interconnects",
+        "caption": "7-chip NVL72 / NVL144 AI Factory rack architecture powering a 3-year sovereign allocation moat"
+      },
+      "heroStats": [
+        {
+          "label": "Architecture",
+          "value": "7-Chip AI Factory"
+        },
+        {
+          "label": "Yr 1 Sovereign Target",
+          "value": "$30B → $50B+"
+        },
+        {
+          "label": "Customer ROI",
+          "value": "$5B Rev / $100M Spent"
+        },
+        {
+          "label": "Efficiency Gain",
+          "value": "10x Lower Cost/Token"
+        }
+      ],
+      "summary": "Rubin is not a single GPU generation. It is an integrated 7-chip data center architecture (Vera Rubin GPU, Vera CPU, ConnectX-9 SuperNIC, Spectrum-6 Ethernet, NVLink 6 Switch, BlueField-4 DPU, and Groq 3 LPX in NVL72/NVL144 racks). Formulated a \"Control Over Scale\" strategy prioritizing Sovereign Nations and Frontier AI Labs in Year 1 while excluding cloud hyperscalers from direct hardware ownership to establish a 10-year ecosystem moat.",
+      "problem": [
+        "The Hyperscaler Paradox: AWS (Trainium), Google (TPU v7), and Microsoft (Maia) are NVIDIA's largest buyers while simultaneously developing competing custom silicon.",
+        "Blackwell Demand Protection: Premature public launch announcements risk stalling near-term enterprise orders for current Blackwell systems.",
+        "Compressing Hardware Cycles: Silicon leads reset every 18 months, requiring NVIDIA to transition from a component supplier to long-term national AI infrastructure."
+      ],
+      "solutionPillars": [
+        {
+          "name": "Layer 1: Complete Rack-Only Sales",
+          "desc": "Offer Rubin exclusively as complete $10M–$15M racks (NVL72 / NVL144), bundling InfiniBand, NVLink 6, and ConnectX-9 into every transaction."
+        },
+        {
+          "name": "Layer 2: Negotiated Strategic Pricing",
+          "desc": "Eliminate public list pricing so commercial terms reward multi-year strategic alignment rather than raw order volume."
+        },
+        {
+          "name": "Layer 3: Sovereign AI Diplomacy",
+          "desc": "Allocate priority capacity to allied nations (UK £11B, Japan, UAE, France, India $1.25B, S. Korea 250K+ GPUs) tied to joint AI factory agreements."
+        },
+        {
+          "name": "Layer 4: Mandatory 3-Year Platform Bundle",
+          "desc": "Attach a required 3-year AI Enterprise software subscription, InfiniBand support, and CUDA access tier to every rack."
+        },
+        {
+          "name": "18-Month Switching Cost Progression",
+          "desc": "Advances customers from hardware deployment (Months 1–3) through CUDA optimization (Months 4–9) and InfiniBand standardization (Months 10–15) to durable platform commitment (Months 16–24+)."
+        }
+      ],
+      "gtmStrategy": {
+        "headline": "\"Reveal, Not Launch\": 36-Month Phased Rollout",
+        "channels": [
+          {
+            "channel": "Year 1: Entrench (H2 2026 – H2 2027)",
+            "detail": "Sell directly to 8–10 Sovereign Nations and leading AI labs (OpenAI, Anthropic 1GW commitment, xAI, Mistral), keeping OEM channels focused on Blackwell."
+          },
+          {
+            "channel": "Year 2: Expand (H2 2027 – H2 2028)",
+            "detail": "Provide cloud hyperscalers Rubin access exclusively via DGX Cloud (no direct hardware ownership) while authorizing Dell, HPE, and Lenovo for enterprise racks toward $10B+ AI software ARR."
+          },
+          {
+            "channel": "Year 3: Lock (H2 2028 – H2 2029)",
+            "detail": "Capture Year 1 renewal cycles and operate Sovereign AI Factory joint ventures across 6+ nations as recurring software revenue surpasses hardware revenue."
+          }
+        ],
+        "metrics": "Anchored by three compounding advantages: Software Gravity (18 years of CUDA and 6M developers), sovereign political switching costs, and a $50B–$100B replication barrier."
+      },
+      "financials": {
+        "headers": [
+          "Strategic Phase",
+          "Primary Allocation",
+          "Channel Model",
+          "Key Financial Milestone"
+        ],
+        "rows": [
+          [
+            "Year 1: Entrench",
+            "Sovereigns & Frontier Labs",
+            "100% Direct + 3-Yr Bundle",
+            "Sovereign AI Revenue: $30B → $50B+"
+          ],
+          [
+            "Year 2: Expand",
+            "DGX Cloud + Enterprise OEMs",
+            "Direct + Dell/HPE/Lenovo",
+            "AI Enterprise ARR Surpasses $10B+"
+          ],
+          [
+            "Year 3: Lock",
+            "Global Renewals & Sovereign JVs",
+            "Full Ecosystem Lock-in",
+            "Software Revenue > Hardware Revenue"
+          ],
+          [
+            "Unit Economics",
+            "NVL144 Rack ($10M–$15M)",
+            "10x Lower Cost/Token vs Blackwell",
+            "$5B Token Revenue per $100M Invested"
+          ]
+        ],
+        "note": "Trades near-term Year 1 hyperscaler volume to slow rival custom silicon adoption and cement a 10-year sovereign advantage."
+      },
+      "takeaways": [
+        "Reframed competitive analysis from individual GPU speed to full 7-chip data center systems and 24-month switching costs.",
+        "Distinguished silicon price competition (such as AMD MI350) from ecosystem gravity backed by 6 million CUDA developers.",
+        "Sequenced distribution channels (Direct → DGX Cloud/OEM → Sovereign JVs) to safeguard active Blackwell demand."
+      ],
+      "projectType": "Strategy Case Study"
+    },
+    {
+      "id": "medical-nlp",
+      "title": "Clinical NLP: Automated Medical Note De-Identification",
+      "subtitle": "BERT-Based Protected Health Information (PHI) Detection & Compliance MLOps Pipeline",
+      "category": "Technical & AI Builds",
+      "date": "2025",
+      "organization": "Healthcare AI & MLOps Project",
+      "role": "AI Product & MLOps Engineer",
+      "visual": {
+        "src": "projects/medical-nlp.jpg",
+        "alt": "Clinical NLP automated privacy shield masking unstructured medical document streams",
+        "caption": "Automated BERT clinical de-identification pipeline masking sensitive patient identifiers at 99% accuracy"
+      },
+      "heroStats": [
+        {
+          "label": "PHI Detection Accuracy",
+          "value": "99.0%"
+        },
+        {
+          "label": "Compliance Audit Reduction",
+          "value": "-60% Manual Effort"
+        },
+        {
+          "label": "Model Architecture",
+          "value": "BERT NLP + MLOps"
+        },
+        {
+          "label": "Regulatory Domain",
+          "value": "Clinical Data Privacy"
+        }
+      ],
+      "summary": "Engineered a BERT-based Natural Language Processing (NLP) model and MLOps pipeline for automated Protected Health Information (PHI) detection, achieving 99% accuracy in clinical note de-identification and reducing manual privacy compliance review effort by 60%.",
+      "problem": [
+        "Unstructured clinical notes contain sensitive patient identifiers that must be redacted before data can support medical research or AI workflows.",
+        "Manual privacy compliance audits are labor-intensive, costly, and delay clinical dataset availability.",
+        "Rule-based keyword redaction frequently misses context-dependent patient identifiers."
+      ],
+      "solutionPillars": [
+        {
+          "name": "Context-Aware BERT Classification",
+          "desc": "Fine-tuned a bidirectional transformer model to identify contextual PHI entities across clinical notes with 99% accuracy."
+        },
+        {
+          "name": "Automated MLOps Pipeline",
+          "desc": "Built an end-to-end ingestion, inference, redaction, and audit-logging pipeline for repeatable clinical processing."
+        },
+        {
+          "name": "60% Audit Workload Reduction",
+          "desc": "Automated high-confidence redactions so compliance reviewers focus exclusively on flagged edge cases."
+        }
+      ],
+      "gtmStrategy": {
+        "headline": "Automated Privacy Governance for Clinical Datasets",
+        "channels": [
+          {
+            "channel": "MLOps Pipeline Standardization",
+            "detail": "Standardized clinical text preprocessing, entity masking, and compliance logging."
+          },
+          {
+            "channel": "Compliance Workflow Efficiency",
+            "detail": "Cut manual audit cycles by 60% while sustaining 99% PHI detection accuracy."
+          }
+        ],
+        "metrics": "Achieved 99% accuracy in clinical note de-identification and reduced manual compliance audit time by 60%."
+      },
+      "financials": {
+        "headers": [
+          "Metric",
+          "Manual / Legacy Baseline",
+          "BERT MLOps Solution",
+          "Business Impact"
+        ],
+        "rows": [
+          [
+            "De-Identification Accuracy",
+            "Vulnerable to human fatigue & regex gaps",
+            "99.0% Automated Accuracy",
+            "Consistent clinical privacy compliance"
+          ],
+          [
+            "Manual Audit Effort",
+            "100% manual review required",
+            "-60% Audit Time Reduction",
+            "Faster clinical research turnaround"
+          ],
+          [
+            "Deployment Architecture",
+            "Ad-hoc scripts",
+            "Repeatable MLOps Pipeline",
+            "Scalable across healthcare datasets"
+          ]
+        ],
+        "note": "Demonstrates applied NLP product engineering inside a regulated healthcare domain."
+      },
+      "takeaways": [
+        "Applied contextual BERT NLP to resolve a high-friction healthcare data privacy bottleneck.",
+        "Reduced manual compliance audit effort by 60% while maintaining 99% detection accuracy."
+      ],
+      "projectType": "Applied AI Build"
+    },
+    {
+      "id": "eeg-ml",
+      "title": "Neurological Biometrics: EEG Cognitive State Classification",
+      "subtitle": "End-to-End Machine Learning Pipeline for Decoding Cognitive States From Biometric Signals",
+      "category": "Technical & AI Builds",
+      "date": "2024",
+      "organization": "Biomedical Data Science (Kaggle)",
+      "role": "Machine Learning Engineer",
+      "liveUrl": "https://www.kaggle.com/code/nitinvedanand/eeg-confusion-prediction-full-eda-ml/edit",
+      "liveUrlLabel": "Open Kaggle Notebook",
+      "visual": {
+        "src": "projects/eeg-ml.jpg",
+        "alt": "Multi-channel neurological EEG waveforms flowing through a neural network prism",
+        "caption": "Multi-channel EEG signal processing and deep neural network classification achieving 98% accuracy"
+      },
+      "heroStats": [
+        {
+          "label": "Classification Accuracy",
+          "value": "98.0%"
+        },
+        {
+          "label": "Tech Stack",
+          "value": "Python / TensorFlow"
+        },
+        {
+          "label": "ML Library",
+          "value": "Scikit-Learn + EDA"
+        },
+        {
+          "label": "Codebase",
+          "value": "Published on Kaggle"
+        }
+      ],
+      "summary": "Built an end-to-end machine learning pipeline in Python, TensorFlow, and Scikit-learn to preprocess raw neurological EEG datasets and classify cognitive confusion states with 98% accuracy.",
+      "problem": [
+        "Raw multi-channel EEG signals are high-dimensional and noisy, making reliable cognitive state detection challenging.",
+        "Achieving dependable generalization required thorough exploratory data analysis (EDA), signal normalization, and structured model benchmarking."
+      ],
+      "solutionPillars": [
+        {
+          "name": "Signal Preprocessing & Full EDA",
+          "desc": "Cleaned, normalized, and analyzed multi-channel biometric time-series telemetry in Python."
+        },
+        {
+          "name": "Scikit-Learn & TensorFlow Benchmarking",
+          "desc": "Trained and systematically compared classical machine learning classifiers against deep neural networks."
+        },
+        {
+          "name": "98% Classification Accuracy",
+          "desc": "Decoded cognitive confusion states from raw neurological signals with verified 98% accuracy."
+        }
+      ],
+      "gtmStrategy": {
+        "headline": "Reproducible Biometric Machine Learning Engineering",
+        "channels": [
+          {
+            "channel": "Feature Extraction & EDA",
+            "detail": "Published full statistical and spectral signal exploration openly on Kaggle."
+          },
+          {
+            "channel": "Model Validation",
+            "detail": "Cross-validated TensorFlow and Scikit-learn pipelines to confirm 98% classification accuracy."
+          }
+        ],
+        "metrics": "Verified 98% classification accuracy in decoding cognitive states from raw EEG biometric telemetry."
+      },
+      "financials": {
+        "headers": [
+          "Stage",
+          "Stack",
+          "Task",
+          "Outcome"
+        ],
+        "rows": [
+          [
+            "1. Exploratory Data Analysis",
+            "Python, Pandas, Matplotlib",
+            "Signal distribution & noise filtering",
+            "Clean model-ready feature set"
+          ],
+          [
+            "2. Classical Machine Learning",
+            "Scikit-Learn",
+            "Feature scaling & baseline classification",
+            "Strong validation benchmarks"
+          ],
+          [
+            "3. Deep Learning",
+            "TensorFlow / Keras",
+            "Neural network training & evaluation",
+            "98.0% Classification Accuracy"
+          ]
+        ],
+        "note": "Complete reproducible notebook and source code published on Kaggle."
+      },
+      "takeaways": [
+        "Engineered an end-to-end Python, TensorFlow, and Scikit-learn pipeline achieving 98% accuracy on noisy biometric signals.",
+        "Translated complex sensor telemetry into structured, actionable cognitive classifications."
+      ],
+      "projectType": "Applied ML Build"
     },
     {
       "id": "tesla-cybertruck",
@@ -1438,7 +1461,7 @@
       "subtitle": "Evaluation of Engineering Tradeoffs, Manufacturing Risk & Market Fit (EM 507)",
       "category": "Systems, PLM & Supply Chain",
       "date": "Spring 2026",
-      "organization": "Product Lifecycle Management (EM 507)",
+      "organization": "NC State EM 507 (PLM)",
       "role": "PLM Analysis, Engineering Tradeoffs & Roadmapping",
       "artifacts": [
         {
@@ -1557,7 +1580,8 @@
         "Demonstrated how stacking unbuffered structural and manufacturing innovations simultaneously generates compounding lifecycle risk.",
         "Formulated a Dual-Roadmap turnaround strategy balancing flagship brand equity with sub-$50K commercial fleet demand.",
         "Built a PLM governance checklist integrating serviceability and insurance cost modeling into initial product requirements."
-      ]
+      ],
+      "projectType": "PLM Case Study"
     },
     {
       "id": "nexaflow-cascade",
@@ -1565,7 +1589,7 @@
       "subtitle": "Executive Proposal for Multi-Agent AI Supply Chain Orchestration",
       "category": "Product & GTM Strategy",
       "date": "2026",
-      "organization": "NexaFlow Logistics Board Proposal",
+      "organization": "AI Supply Chain Case Study",
       "role": "AI Product Architecture & Business Case Lead",
       "visual": {
         "src": "projects/nexaflow-cascade.jpg",
@@ -1666,7 +1690,8 @@
       "takeaways": [
         "Consolidated four recurring operational margin leaks into a unified 4-Brain multi-agent product architecture.",
         "Delivered an executive board proposal grounded in daily recovery economics and an 8-day (192-hour) payback window."
-      ]
+      ],
+      "projectType": "Board Pitch Proposal"
     },
     {
       "id": "jwst-csa",
@@ -1674,7 +1699,7 @@
       "subtitle": "Mission-Critical Supply Chain Risk, Precision Engineering & Program Governance",
       "category": "Systems, PLM & Supply Chain",
       "date": "2026",
-      "organization": "Aerospace Systems & Supply Chain Case Study",
+      "organization": "Aerospace Risk & Governance Case",
       "role": "Program Risk Governance & Systems Architecture",
       "artifacts": [
         {
@@ -1792,7 +1817,8 @@
       "takeaways": [
         "Distinguished mission-essential infrastructure (FGS) from mission-enhancing features (NIRISS) to allocate risk governance proportionally.",
         "Codified the \"Structured Liaison Model\" as a repeatable governance pattern for cross-organizational engineering programs."
-      ]
+      ],
+      "projectType": "Systems Case Study"
     }
   ],
   "CERTIFICATIONS": [
