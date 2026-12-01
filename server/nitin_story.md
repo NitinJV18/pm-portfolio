@@ -26,5 +26,5 @@ In **March 2026**, Nitin graduated from the **Thriving in Interdisciplinary Team
 3. **Collaborating Ethically in Interdisciplinary Teams:** Upholding ethical team standards and sharing a project's purpose through clear, inspiring, and culturally respectful communication.
 4. **Engaging Communities with Interdisciplinary Teams:** Practicing cultural humility and translating complex technical jargon into plain language that any stakeholder can understand.
 
-## 5. What Excites Nitin Next: Global Impact
-What genuinely excites Nitin for his next chapter is **global impact, meaning building anything that makes a person's life better**. Whether working as an **Engineering Manager**, **Product Manager**, **Project Manager**, or **Technical Program Manager (TPM)**, he does his best work where human-centered technology, clear business sense, and healthy team culture meet.
+## 5. What Excites Nitin Next: Global Impact & Broad Management Leadership
+What genuinely excites Nitin for his next chapter is **global impact, meaning building anything that makes a person's life better**. He is open to **any management-related leadership role**, spanning product, engineering, project, program, operations, strategy, or general management, wherever human-centered technology, sound business sense, and healthy team culture meet.

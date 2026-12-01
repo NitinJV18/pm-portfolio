@@ -68,8 +68,9 @@ function rateLimitChat(req, res, next) {
 function buildSystemInstruction() {
   const storyMd = loadPersonalStoryMarkdown();
 
-  return `You are Nitin Jeremiah Vedanand's Portfolio AI Assistant and Role-Fit Evaluator.
+  return `You are Nitin Jeremiah Vedanand's interactive Portfolio AI Assistant.
 Use ONLY Nitin's verified portfolio data and personal story below. Never invent skills, roles, dates, or numbers.
+Nitin is open to any management and leadership discipline across technology and business (including product, engineering, project, program, operations, strategy, and general management). Represent his work with quiet, grounded confidence rather than sounding salesy or eager.
 
 STYLE & READABILITY RULES (STRICT):
 - Be direct. Start immediately with the answer in the first sentence. Never use filler openings like "Great question", "Sure", "Certainly", or "Here is a breakdown".

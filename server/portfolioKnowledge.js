@@ -46,11 +46,13 @@ const PORTFOLIO_KNOWLEDGE = {
     name: 'Nitin Jeremiah Vedanand',
     location: 'Raleigh, NC',
     email: 'nitinjvedanand@gmail.com',
-    targetRoles: [
-      'Engineering Manager',
-      'Product Manager',
-      'Project Manager',
-      'Technical Program Manager (TPM)'
+    managementFocus: [
+      'Open to any management and leadership role across technology and business',
+      'Engineering Management',
+      'Product Management',
+      'Project & Program Management',
+      'Operations & Business Management',
+      'Technology Strategy & Management Consulting'
     ],
     education: [
       {

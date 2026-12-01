@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: 'Nitin Jeremiah Vedanand',
   shortName: 'Nitin Vedanand',
-  role: 'Engineering Management • Product, Project & Program Leadership',
+  role: 'Engineering Management • Product, Operations & Leadership',
   credentialsBadge: 'CSPO® • MEM Student @ NC State (3.9 GPA)',
   tagline: 'I unite engineering rigor, business strategy, and people-first leadership.',
   bio: 'Former Software Engineer at Amdocs and current Master of Engineering Management (MEM) student at NC State (3.9 GPA), certified as a Scrum Product Owner (CSPO®). Grounded in values rooted in my Christian faith, I partner with engineering, design, and business teams to build practical products that make lives better.',

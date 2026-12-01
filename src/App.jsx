@@ -74,27 +74,27 @@ const WELCOME_PROMPT_CARDS = [
     prompt: "Walk me through Nitin's turning point at Amdocs, his Malaysia leadership story, and core values."
   },
   {
-    tag: 'JD Role Fit',
-    title: 'AI Product Manager Fit',
-    prompt: 'Evaluate Nitin for an AI Product Manager role with matching metrics, case studies, and ramp areas.'
-  },
-  {
-    tag: 'JD Role Fit',
-    title: 'Technical Program Manager Fit',
-    prompt: 'Evaluate Nitin for a Technical Program Manager (TPM) role with verified experience and governance proof.'
-  },
-  {
     tag: 'Case Studies',
     title: 'Ocean View PIL & OpenAI SMB',
     prompt: 'Summarize the key decisions, architecture, and numbers behind Ocean View PIL and OpenAI ChatGPT Business.'
+  },
+  {
+    tag: 'Execution & Ops',
+    title: 'Cross-Functional Leadership',
+    prompt: 'How does Nitin lead teams, improve Agile delivery, and manage operations across enterprise software and 52+ university clubs?'
+  },
+  {
+    tag: 'Management Scope',
+    title: 'Fit Across Management Roles',
+    prompt: 'How does Nitin\'s background translate across Product, Program, Operations, Strategy, and Engineering Management roles?'
   }
 ];
 
 const SUGGESTED_PROMPTS = [
   "Nitin's Amdocs turning point & values",
-  'Evaluate for AI Product Manager',
-  'Evaluate for Technical Program Manager',
-  'Top metrics across case studies'
+  'How Nitin leads cross-functional teams',
+  'Top metrics across 9 case studies',
+  'Fit across management & leadership roles'
 ];
 
 const LinkedInLogo = ({ size = 16, ...props }) => (
@@ -564,7 +564,7 @@ export default function App() {
                   </a>
                 </div>
                 <span className="text-accent font-mono" style={{ fontSize: '0.76rem', fontWeight: 600 }}>
-                  Open to Engineering, Product, Project &amp; TPM Roles
+                  Management, Product, Operations &amp; Leadership
                 </span>
               </div>
             </section>
@@ -882,10 +882,10 @@ export default function App() {
                   <div style={{ minWidth: 0 }}>
                     <div className="chat-title-row">
                       <h1 className="chat-header-title">
-                        Portfolio AI &amp; JD Fitter
+                        Nitin&apos;s Portfolio AI
                       </h1>
                       <span className="tag font-mono" style={{ fontSize: '0.68rem', padding: '0.16rem 0.5rem' }}>
-                        Q&amp;A + Role Fit
+                        Interactive Bio &amp; Role Fit
                       </span>
                     </div>
                     <p className="text-muted chat-header-sub">
@@ -941,10 +941,10 @@ export default function App() {
                       <Sparkles size={24} />
                     </div>
                     <h2 className="chat-welcome-title">
-                      Ask anything about Nitin, or paste a full Job Description.
+                      Ask anything about Nitin, his work, or management alignment.
                     </h2>
                     <p className="chat-welcome-sub">
-                      Get direct, verified answers with exact metrics, or paste a Job Description below for an instant structured Role-Fit Breakdown.
+                      Get direct, verified answers across his experience, {CASE_STUDIES.length} case studies, and leadership philosophy. You can also paste any management role description for a tailored fit perspective.
                     </p>
 
                     <div className="chat-welcome-grid">
@@ -1063,7 +1063,7 @@ export default function App() {
                 <form onSubmit={handleSendMessage} className="chat-composer-box">
                   <textarea
                     rows={3}
-                    placeholder="Ask a direct question about Nitin, or paste a full Job Description here to evaluate role fit..."
+                    placeholder="Ask anything about Nitin's work and story, or paste a role description to explore alignment..."
                     value={chatQuery}
                     onChange={(e) => setChatQuery(e.target.value)}
                     onKeyDown={handleChatKeyDown}
@@ -1072,7 +1072,7 @@ export default function App() {
                   />
                   <div className="chat-composer-bar">
                     <span className="chat-composer-hint">
-                      Enter to send · Shift + Enter for new line · Supports full Job Descriptions
+                      Enter to send · Shift + Enter for new line · Also supports pasting any management role description
                     </span>
                     <button
                       type="submit"
