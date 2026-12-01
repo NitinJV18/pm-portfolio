@@ -112,13 +112,14 @@ export default function App() {
     document.title = `${prefix} | ${PROFILE.name}`;
   }, [activePage, activeCaseStudy]);
 
-  // Sync browser Back/Forward navigation with hash routes
+  // Sync browser Back/Forward navigation and internal hash links
   useEffect(() => {
     const handleHashChange = () => {
       const next = parseHashRoute();
       setActivePage(next.page);
       setActiveCaseStudy(next.study);
       if (next.study) setModalTab('summary');
+      window.scrollTo({ top: 0 });
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);

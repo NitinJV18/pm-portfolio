@@ -118,14 +118,51 @@ function renderStatsHtml(snap) {
 </html>`;
 }
 
-async function fetchWithTimeout(url, options, timeoutMs = GEMINI_TIMEOUT_MS) {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timeoutId);
+function sleepWithSignal(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      const err = new Error('Aborted');
+      err.name = 'AbortError';
+      return reject(err);
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      const err = new Error('Aborted');
+      err.name = 'AbortError';
+      reject(err);
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+async function fetchGeminiWithRetry(url, options, { signal, timeoutMs = GEMINI_TIMEOUT_MS, retryDelayMs = 1500 } = {}) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const controller = new AbortController();
+    const onExternalAbort = () => controller.abort();
+    if (signal) {
+      if (signal.aborted) controller.abort();
+      else signal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const res = await fetch(url, { ...options, signal: controller.signal });
+      if ((res.status === 429 || res.status === 503) && attempt === 0) {
+        await res.text().catch(() => '');
+        await sleepWithSignal(retryDelayMs, signal);
+        continue;
+      }
+      return res;
+    } finally {
+      clearTimeout(timeoutId);
+      signal?.removeEventListener('abort', onExternalAbort);
+    }
   }
+  throw new Error('Upstream Gemini request failed after retry');
 }
 
 app.get('/', (req, res) => {
@@ -171,7 +208,7 @@ app.post('/api/chat', rateLimitChat, async (req, res) => {
     }
     analytics.recordChat();
 
-    const apiResponse = await fetchWithTimeout(
+    const apiResponse = await fetchGeminiWithRetry(
       `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
       {
         method: 'POST',
@@ -229,7 +266,7 @@ app.post('/api/chat/stream', rateLimitChat, async (req, res) => {
   });
 
   try {
-    const upstream = await fetch(
+    const upstream = await fetchGeminiWithRetry(
       `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`,
       {
         method: 'POST',
@@ -237,9 +274,9 @@ app.post('/api/chat/stream', rateLimitChat, async (req, res) => {
           'Content-Type': 'application/json',
           'x-goog-api-key': apiKey
         },
-        body: JSON.stringify(prepared.payload),
-        signal: controller.signal
-      }
+        body: JSON.stringify(prepared.payload)
+      },
+      { signal: controller.signal }
     );
 
     if (!upstream.ok || !upstream.body) {

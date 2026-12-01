@@ -15,6 +15,7 @@ import {
   SKILL_GROUPS
 } from '../data/portfolioData';
 import LinkedInLogo from './LinkedInLogo';
+import { trackEvent } from '../utils/analytics';
 
 export default function ExperiencePage() {
   return (
@@ -32,6 +33,7 @@ export default function ExperiencePage() {
             href={PROFILE.resumePdfPath}
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent('pdf', 'resume')}
             className="btn btn-secondary"
           >
             <FileText size={15} />
@@ -42,6 +44,7 @@ export default function ExperiencePage() {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent('outbound', 'linkedin')}
             className="btn btn-primary"
           >
             <LinkedInLogo size={15} />

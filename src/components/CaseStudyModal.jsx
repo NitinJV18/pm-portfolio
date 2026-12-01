@@ -156,10 +156,10 @@ export default function CaseStudyModal({
                 {study.organization} • {study.date}
               </span>
             </div>
-            <h2 id="case-study-modal-title" style={{ fontSize: '1.35rem', fontWeight: 700 }}>
+            <h2 id="case-study-modal-title" className="modal-title">
               {study.title}
             </h2>
-            <p className="text-muted" style={{ fontSize: '0.88rem' }}>{study.subtitle}</p>
+            <p className="text-muted modal-subtitle">{study.subtitle}</p>
           </div>
           <div className="modal-header-controls">
             {onSelectStudy && currentIdx >= 0 && (
@@ -311,6 +311,7 @@ export default function CaseStudyModal({
                         href={study.liveUrl}
                         target="_blank"
                         rel="noreferrer"
+                        onClick={() => trackEvent('outbound', `${study.id}:live`)}
                         className="btn btn-primary"
                       >
                         {study.liveUrlLabel || 'Open Link'} <ExternalLink size={14} />
@@ -335,6 +336,7 @@ export default function CaseStudyModal({
                         href={study.repoUrl}
                         target="_blank"
                         rel="noreferrer"
+                        onClick={() => trackEvent('outbound', `${study.id}:repo`)}
                         className="btn btn-outline"
                       >
                         View Repo <ExternalLink size={14} />
@@ -494,6 +496,7 @@ export default function CaseStudyModal({
                 href={study.liveUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('outbound', `${study.id}:live`)}
                 className={study.artifacts?.length ? 'btn btn-outline' : 'btn btn-primary'}
               >
                 {study.liveUrlLabel || 'Open Live Project Link'} <ExternalLink size={14} />
@@ -504,6 +507,7 @@ export default function CaseStudyModal({
                 href={study.repoUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('outbound', `${study.id}:repo`)}
                 className="btn btn-outline"
               >
                 <Code2 size={14} /> GitHub Repo <ExternalLink size={14} />

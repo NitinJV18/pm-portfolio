@@ -429,8 +429,8 @@
     gap: 0.65rem;
   }
 
-  .modal-header h2 {
-    font-size: 1.12rem !important;
+  .modal-title {
+    font-size: 1.12rem;
     line-height: 1.3;
   }
 

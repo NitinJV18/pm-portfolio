@@ -29,7 +29,9 @@ export default function CommandPalette({
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedNotice, setCopiedNotice] = useState(false);
+  const dialogRef = useRef(null);
   const inputRef = useRef(null);
+  const listRef = useRef(null);
 
   const items = useMemo(() => {
     const navActions = [
@@ -174,13 +176,57 @@ export default function CommandPalette({
   useEffect(() => {
     if (!isOpen) return undefined;
     const prevOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement;
     document.body.style.overflow = 'hidden';
     const focusTimer = setTimeout(() => inputRef.current?.focus(), 20);
+
+    // Capture-phase listener prevents Escape/Tab from leaking to an underlying CaseStudyModal
+    const handleCaptureKey = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleCaptureKey, true);
     return () => {
       clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleCaptureKey, true);
       document.body.style.overflow = prevOverflow;
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!isOpen || !listRef.current) return;
+    const activeEl = listRef.current.querySelector('[aria-selected="true"]');
+    activeEl?.scrollIntoView({ block: 'nearest' });
+  }, [safeIndex, isOpen]);
 
   if (!isOpen) return null;
 
@@ -195,10 +241,7 @@ export default function CommandPalette({
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      onClose();
-    } else if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActiveIndex((i) => (filtered.length ? (i + 1) % filtered.length : 0));
     } else if (e.key === 'ArrowUp') {
@@ -213,6 +256,7 @@ export default function CommandPalette({
   return (
     <div className="cmdk-backdrop" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="cmdk-dialog"
         role="dialog"
         aria-modal="true"
@@ -252,7 +296,7 @@ export default function CommandPalette({
           <kbd className="cmdk-kbd">Esc</kbd>
         </div>
 
-        <div className="cmdk-list" role="listbox" aria-label="Command results">
+        <div ref={listRef} className="cmdk-list" role="listbox" aria-label="Command results">
           {filtered.length === 0 ? (
             <div className="cmdk-empty">
               No matching pages, projects, or artifacts for &ldquo;{query}&rdquo;.
