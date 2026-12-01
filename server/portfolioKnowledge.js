@@ -83,6 +83,12 @@ const PORTFOLIO_KNOWLEDGE = {
       'International Global Forum in Malaysia (3-day event, Aug 2024): learned cross-cultural organizational culture-setting and building teams from scratch',
       'Zealous Community (Sep 2024 – Jul 2025): Worship Team member and Coordinator for Community Events (60+ participants)',
       'Centre Lead, PR & Design at ANOKHA-NGO managing 15+ volunteers (Dec 2019 – Aug 2023)'
+    ],
+    workingStyleAndInterests: [
+      'Collaborative team player who focuses on working smarter rather than harder (playing to each teammate\'s strengths and using data to cut wasted effort)',
+      'Active basketball player and former high school basketball team member',
+      'Enjoys reading philosophy',
+      'Personal goal of traveling to 1 new country every year'
     ]
   },
 
@@ -103,9 +109,9 @@ const PORTFOLIO_KNOWLEDGE = {
       company: 'Amdocs',
       period: 'Aug 2023 – Jul 2025',
       tracks: ['product', 'project', 'program', 'engineering'],
-      metrics: ['+25% sprint velocity', '90%+ Sprint Success KPI', '3 product pillars delivered in 6 months'],
+      metrics: ['+25% sprint velocity', '90%+ Sprint Success KPI', 'Skill-based story assignment'],
       summary:
-        'Led roadmap, user story, and OKR stakeholder alignment in Azure DevOps and JIRA using Agile/Scrum, boosting sprint velocity by 25% and maintaining 90%+ Sprint Success KPI.'
+        'Led roadmap, user story, and OKR alignment in Azure DevOps and JIRA using Agile/Scrum. Boosted sprint velocity by 25% by assigning stories to engineers based on individual skills rather than ad-hoc self-picking, while maintaining 90%+ Sprint Success KPI.'
     },
     {
       id: 'ecbee',

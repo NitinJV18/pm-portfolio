@@ -125,8 +125,8 @@ export const JOURNEY_TIMELINE = [
     title: 'Software Engineering Associate: Expanding Beyond Engineering',
     org: 'Amdocs • Pune, India',
     story:
-      'Led cross-functional roadmap, backlog, and OKR alignment in Azure DevOps and JIRA, lifting sprint velocity by 25%, maintaining a 90%+ Sprint Success KPI, and delivering 3 flagship product pillars in 6 months. After two years in enterprise engineering, I chose to broaden my impact across business strategy, product leadership, and team operations.',
-    highlights: ['+25% Sprint Velocity', '90%+ Sprint KPI', '3 Pillars in 6 Mos']
+      'Aligned cross-functional roadmaps, OKRs, and Agile workflows in Azure DevOps and JIRA. Boosted sprint velocity by 25% by matching user stories to engineers based on their individual skills rather than ad-hoc self-picking, while sustaining a 90%+ Sprint Success KPI. After two years in enterprise engineering, I chose to broaden my impact across business strategy, product leadership, and team operations.',
+    highlights: ['+25% Sprint Velocity', '90%+ Sprint KPI', 'Skill-Based Allocation']
   },
   {
     id: 'malaysia-forum',
@@ -296,10 +296,10 @@ export const EXPERIENCE = [
     period: 'Aug 2023 – Jul 2025',
     type: 'Agile Product Delivery & Roadmapping',
     highlights: [
-      'Aligned engineering and business stakeholders around product roadmaps, user stories, and OKRs in Azure DevOps, increasing sprint velocity by 25% and delivering 3 flagship product pillars within 6 months.',
+      'Aligned engineering and business stakeholders around product roadmaps, user stories, and OKRs in Azure DevOps, increasing sprint velocity by 25% by assigning user stories to engineers based on their technical strengths rather than ad-hoc self-selection.',
       'Drove KPI-focused Agile and Scrum execution in JIRA to improve delivery predictability and sustain a 90%+ Sprint Success KPI across multiple release cycles.'
     ],
-    metrics: ['+25% Sprint Velocity', '90%+ Sprint Success KPI', '3 Product Pillars in 6 Mos']
+    metrics: ['+25% Sprint Velocity', '90%+ Sprint Success KPI', 'Skill-Based Sprint Planning']
   },
   {
     id: 'ecbee',
@@ -535,7 +535,7 @@ export const CASE_STUDIES = [
       { label: 'US Snorkel Market', value: '7.7M / yr (SFIA)' }
     ],
     summary:
-      'Co-designed Ocean View ("Scan once, fit perfectly, snorkel smarter") in NC State\'s Product Innovation Lab, pivoting from a standalone smart mask to a brand-neutral B2B2C face-scan app and 3-module portable kiosk ecosystem for dive shops, resorts, and cruise excursions. Owned customer-to-technical specification mapping, iterative prototyping, BOM value engineering (-$3,433 first-set savings), and FMEA risk and biometric privacy governance.',
+      'Co-designed Ocean View ("Scan once, fit perfectly, snorkel smarter") in NC State\'s Product Innovation Lab. Used Voice-of-Customer (VOC) evidence to persuade faculty to pivot away from an initial high-end AR and SOS-button snorkel concept to a brand-neutral B2B2C face-scan fitting app and 3-module portable kiosk ecosystem solving the real fit and leaking problem. Owned customer-to-technical specification mapping, iterative prototyping, BOM value engineering (-$3,433 first-set savings), and FMEA risk and biometric privacy governance.',
     problem: [
       'Inconsistent Rental Fit: Vacationers guess mask sizes from shared dockside bins, causing leaks and fogging (3.8/5 pain severity in our 30-person survey) and diminishing excursion quality.',
       'Peak-Day Operational Bottlenecks: Dive shops and resorts lose valuable staff minutes per guest fitting and swapping gear while managing sanitation and inventory loss on peak cruise days (up to 13,000 guests/day).',
