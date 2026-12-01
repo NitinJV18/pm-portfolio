@@ -460,6 +460,147 @@
   ],
   "CASE_STUDIES": [
     {
+      "id": "student-ai-math-ml",
+      "title": "Student-AI Math Performance Prediction & Educator Triage",
+      "subtitle": "End-to-End Machine Learning Capstone, Bias Audits & Streamlit Decision-Support Tool (EM 538)",
+      "category": "Technical & AI Builds",
+      "date": "Fall 2026",
+      "organization": "NC State EM 538 ML Capstone (Team 8)",
+      "role": "ML Pipeline Engineering, Statistical Validation & Streamlit App",
+      "liveUrl": "https://colab.research.google.com/drive/1si70gi9qhXVEINm1gaZg_XSgm5XLdqoX",
+      "liveUrlLabel": "Open Colab Notebook",
+      "artifacts": [
+        {
+          "type": "pdf",
+          "title": "Predicting Independent Mathematics Performance from Student-AI Interactions",
+          "subtitle": "Full 19-slide ML capstone deck covering SHA-256 data linkage, 5-fold student-grouped CV, statistical significance, error analysis, and the Streamlit educator prototype.",
+          "pages": 19,
+          "src": "reports/student-ai-math-ml-deck.pdf"
+        }
+      ],
+      "visual": {
+        "src": "projects/student-ai-math-ml.svg",
+        "alt": "Student-AI chat signals flowing through a 5-fold cross-validation model into regression predictions and a 3-tier educator triage panel",
+        "caption": "End-to-end EM 538 pipeline linking 64,486 AI chat logs to student-grouped 5-fold CV models and a 10% capacity Streamlit educator triage tool"
+      },
+      "heroStats": [
+        {
+          "label": "Assisted vs. Solo Gap",
+          "value": "0.591 → 0.348"
+        },
+        {
+          "label": "Best Model (Ridge+Chat)",
+          "value": "0.2203 RMSE (-14.6%)"
+        },
+        {
+          "label": "10% Triage Precision",
+          "value": "59% (2.3x Base Rate)"
+        },
+        {
+          "label": "Linked Dataset Scale",
+          "value": "64.5K Logs / 583 Students"
+        }
+      ],
+      "summary": "Built an end-to-end, SHA-256 verified machine learning pipeline and interactive Streamlit educator tool on Bastani et al. (2025) PNAS high-school mathematics data (3,255 assessment records and 64,486 chat messages). Evaluated whether 6 engineered multilingual student-AI chat features improve prediction of independent math scores beyond prior GPA and assisted practice using strict student-grouped 5-fold cross-validation. Ridge + Chat achieved the lowest error (0.2203 RMSE, R² 0.268, 14.6% better than baseline), while revealing a modest 1.4% incremental chat gain and systematic selection bias in unmatched logs. Translated the frozen models into a 10% capacity educator check-in tool delivering 59% triage precision with explicit responsible-AI guardrails.",
+      "problem": [
+        "Assisted Practice vs. Independent Mastery Gap: Across 2,045 eligible AI-assisted sessions (583 students), mean assisted practice scores (0.591) far exceeded independent exam scores (0.348), leaving a 0.243 gap where practice completion alone masks struggling students.",
+        "Data Linkage, Timing & Leakage Risks: Joining 3,255 assessments with 64,486 raw chat messages required strict one-to-one treatment and grade audits (83.23% match rate), handling 2,231 missing timestamps without zero-imputation, and holding out entire students per fold to prevent data leakage.",
+        "Responsible Triage Under Capacity Limits: Bottom-quartile low performers represent 25.3% of sessions, yet default 0.50 classifiers miss most of them (29% recall). Educators need a transparent, capacity-calibrated check-in list rather than automated labels claiming AI dependence."
+      ],
+      "solutionPillars": [
+        {
+          "name": "1. SHA-256 Verified Data & Linkage Pipeline",
+          "desc": "Pinned both public Bastani et al. (2025) CSVs by SHA-256 hash, validated 100% treatment and grade agreement across 1,735 overlaps, and partitioned 1,370 matched development sessions (406 students) cleanly from 407 reserved records."
+        },
+        {
+          "name": "2. Six Multilingual Chat Interaction Features",
+          "desc": "Engineered interpretable session aggregates from 28,666 student messages (message count, total words, mean length, unique problems discussed, and English/Turkish direct-answer keyword count and ratio) while excluding incomplete duration timestamps."
+        },
+        {
+          "name": "3. Student-Grouped 5-Fold Cross-Validation",
+          "desc": "Benchmarked 4 regressors (Mean baseline, Ridge, Random Forest, Gradient Boosting) and 2 classifiers (Logistic Regression, Random Forest) on identical student-grouped folds with training-fold-only StandardScaler and fold-specific 25th-percentile cutoffs."
+        },
+        {
+          "name": "4. Statistical Audits, Overfitting & Error Analysis",
+          "desc": "Quantified paired fold significance, overfitting gaps (+0.002 for Ridge vs. +0.030 for Random Forest), permutation importance (prior GPA +0.054 RMSE), residual compression on top scorers (>=0.70), and Welch t-test selection bias in unmatched logs (p < 0.001)."
+        },
+        {
+          "name": "5. Streamlit Student Math Check-In Helper",
+          "desc": "Froze final Ridge + Chat and Logistic + Chat pipelines via joblib and deployed an interactive Streamlit educator prototype over Cloudflare Tunnel outputting predicted solo score, low-score risk, 3-tier priority, and plain-English guidance."
+        }
+      ],
+      "gtmStrategy": {
+        "headline": "Educator-Reviewed Triage, Never Automated Student Labeling",
+        "channels": [
+          {
+            "channel": "10% Educator Review Capacity Calibration",
+            "detail": "Calibrated Logistic Regression + Chat to flag the top 10% highest-risk sessions (probability >= 0.56, 137 of 1,370 sessions), achieving 59% precision (2.3x the 25% base rate) while explicitly documenting 56 False Positives and 266 unflagged False Negatives."
+          },
+          {
+            "channel": "Reproducible Model Serving & Plain-English UX",
+            "detail": "Exported frozen scikit-learn pipelines and JSON threshold metadata into a live Streamlit web app with tooltipped sliders, 3-tier check-in tiers (High >= 56%, Medium >= 25%, Low), and built-in disclaimers that estimates do not prove cheating or AI over-reliance."
+          },
+          {
+            "channel": "Transparent Scientific & Ethical Governance",
+            "detail": "Honestly concluded the >=15% incremental chat target was only partly met (1.4% RMSE lift, unadjusted p = 0.042), recommending an academic-first default and outlining future work on message chronology verification, Turkish keyword audits, and untouched external test validation."
+          }
+        ],
+        "metrics": "Best matched model (Ridge + Chat) achieved 0.2203 RMSE and R² 0.268 (-14.6% vs. mean baseline, +0.002 train-val gap); 10% capacity triage achieved 59% precision across 1,370 out-of-fold sessions."
+      },
+      "financials": {
+        "headers": [
+          "Model (5-Fold Grouped CV)",
+          "Val RMSE / ROC-AUC",
+          "MAE / Precision",
+          "R² / Recall & Diagnostic Audit"
+        ],
+        "rows": [
+          [
+            "Mean Baseline (Regression)",
+            "0.2580 RMSE",
+            "0.2152 MAE",
+            "R² -0.001 (Benchmark floor to beat)"
+          ],
+          [
+            "Ridge (Academic Only)",
+            "0.2234 RMSE",
+            "0.1816 MAE",
+            "R² 0.247 (Strong, interpretable linear baseline)"
+          ],
+          [
+            "Ridge + 6 Chat Features (Best)",
+            "0.2203 RMSE (-14.6%)",
+            "0.1778 MAE",
+            "R² 0.268 (+0.002 overfit gap; +1.4% vs Academic)"
+          ],
+          [
+            "Random Forest + Chat",
+            "0.2227 RMSE",
+            "0.1788 MAE",
+            "R² 0.251 (+0.030 train-val overfit gap)"
+          ],
+          [
+            "Gradient Boosting + Chat",
+            "0.2219 RMSE",
+            "0.1781 MAE",
+            "R² 0.257 (+0.028 train-val overfit gap)"
+          ],
+          [
+            "Logistic Reg + Chat (10% List)",
+            "0.763 ROC-AUC",
+            "59% Precision (Top 10%)",
+            "23% Recall (81/347 caught; 56 FP / 266 FN)"
+          ]
+        ],
+        "note": "Final reproducible run (Python 3.13, scikit-learn 1.6.1) on 1,370 matched student-sessions across 406 students. Unmatched sessions (17%, n=343) showed systematically higher prior GPA (0.922 vs 0.816, p < 0.001) and solo scores (0.548 vs 0.307, p < 0.001), confirming selection bias."
+      },
+      "takeaways": [
+        "Practiced intellectual honesty in applied ML: proved prior GPA (+0.054 permutation RMSE) and practice scores carry most predictive weight while chat logs add only a modest 1.4% gain, recommending an academic-first default.",
+        "Prevented subtle data science pitfalls through SHA-256 dataset verification, strict student-grouped cross-validation, non-imputation of missing logs, and Welch t-test selection bias auditing.",
+        "Bridged modeling to human-centered deployment by shipping a live Streamlit educator triage prototype calibrated to real 10% teacher capacity with clear ethical guardrails."
+      ]
+    },
+    {
       "id": "medical-nlp",
       "title": "Clinical NLP: Automated Medical Note De-Identification",
       "subtitle": "BERT-Based Protected Health Information (PHI) Detection & Compliance MLOps Pipeline",
@@ -567,6 +708,7 @@
       "organization": "Biomedical Data Science & ML",
       "role": "Machine Learning Engineer",
       "liveUrl": "https://www.kaggle.com/code/nitinvedanand/eeg-confusion-prediction-full-eda-ml/edit",
+      "liveUrlLabel": "Open Kaggle Notebook",
       "visual": {
         "src": "projects/eeg-ml.jpg",
         "alt": "Multi-channel neurological EEG waveforms flowing through a neural network prism",

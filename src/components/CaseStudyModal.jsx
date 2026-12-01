@@ -442,9 +442,9 @@ export default function CaseStudyModal({
                 href={study.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-primary"
+                className={study.artifacts?.length ? 'btn btn-outline' : 'btn btn-primary'}
               >
-                Open Live Project Link <ExternalLink size={14} />
+                {study.liveUrlLabel || 'Open Live Project Link'} <ExternalLink size={14} />
               </a>
             )}
             <button type="button" onClick={onClose} className="btn btn-secondary">

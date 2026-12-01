@@ -38,7 +38,7 @@ const WELCOME_PROMPT_CARDS = [
 const SUGGESTED_PROMPTS = [
   "Nitin's Amdocs turning point & values",
   'How Nitin leads cross-functional teams',
-  'Top metrics across 9 case studies',
+  `Top metrics across ${CASE_STUDIES.length} case studies`,
   'Fit across management & leadership roles'
 ];
 

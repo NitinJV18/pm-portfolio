@@ -74,6 +74,10 @@ function NodeBox({ x, y, w, h, eyebrow, title, sub, variant = 'default' }) {
 }
 
 const DIAGRAM_META = {
+  'student-ai-math-ml': {
+    eyebrow: 'End-to-End ML & Educator Triage Pipeline',
+    caption: 'SHA-256 verified Bastani et al. (2025) linkage through student-grouped 5-fold CV and 10% capacity Streamlit educator triage'
+  },
   'medical-nlp': {
     eyebrow: 'MLOps Privacy Pipeline',
     caption: 'Automated BERT de-identification workflow achieving 99% PHI recall with 60% less manual review'
@@ -118,6 +122,31 @@ export default function CaseStudyDiagram({ studyId, onExpand, expanded = false }
 
   const renderSvg = () => {
     switch (studyId) {
+      case 'student-ai-math-ml':
+        return (
+          <svg viewBox="0 0 880 230" className="diag-svg" role="img" aria-label={meta.caption}>
+            <ArrowDefs idPrefix="edml" />
+            <NodeBox x={18} y={24} w={184} h={108} eyebrow="01 · SHA-256 LINKAGE" title="3,255 Scores + 64.5K Logs" sub="1,702 Matched (83.2%)" />
+            <line x1={202} y1={78} x2={236} y2={78} className="diag-line" markerEnd="url(#edml-arrow)" />
+
+            <NodeBox x={242} y={24} w={184} h={108} eyebrow="02 · FEATURE ENGINE" title="4 Academic + 6 Chat" sub="EN/TR Heuristics • Audit" variant="accent" />
+            <line x1={426} y1={78} x2={460} y2={78} className="diag-line" markerEnd="url(#edml-arrow)" />
+
+            <NodeBox x={466} y={24} w={188} h={108} eyebrow="03 · GROUPED 5-FOLD CV" title="Ridge + Logistic" sub="0.2203 RMSE • 0.763 AUC" variant="accent" />
+            <line x1={654} y1={78} x2={688} y2={78} className="diag-line-amber" markerEnd="url(#edml-arrow-amber)" />
+
+            <NodeBox x={694} y={24} w={168} h={108} eyebrow="04 · STREAMLIT APP" title="Top 10% Triage" sub="59% Precision • Human Loop" variant="amber" />
+
+            <rect x={18} y={156} width={844} height={50} rx={10} className="diag-strip" />
+            <text x={440} y={178} textAnchor="middle" className="diag-strip-text">
+              Zero-Leakage Student Folds (406 Students) • Welch Selection-Bias Audit (p &lt; 0.001) • Joblib Frozen Pipelines
+            </text>
+            <text x={440} y={196} textAnchor="middle" className="diag-sub">
+              Educator-Reviewed Screening Only: Academic-First Default • Explicit Non-Causal &amp; Non-Labeling Guardrails
+            </text>
+          </svg>
+        );
+
       case 'medical-nlp':
         return (
           <svg viewBox="0 0 880 215" className="diag-svg" role="img" aria-label={meta.caption}>

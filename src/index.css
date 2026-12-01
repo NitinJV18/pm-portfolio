@@ -1381,6 +1381,7 @@ input:focus-visible {
 .stagger-grid > *:nth-child(7) { animation-delay: 320ms; }
 .stagger-grid > *:nth-child(8) { animation-delay: 360ms; }
 .stagger-grid > *:nth-child(9) { animation-delay: 400ms; }
+.stagger-grid > *:nth-child(10) { animation-delay: 440ms; }
 
 @keyframes fadeIn {
   from {

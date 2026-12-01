@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Abstract data visualization of student-AI chat signals flowing into a regression model and educator check-in triage system">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c1a" />
+      <stop offset="50%" stop-color="#0b1528" />
+      <stop offset="100%" stop-color="#071324" />
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#0891b2" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#0b1528" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="78%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#0ea5e9" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0b1528" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="84%" cy="76%" r="28%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0b1528" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="streamTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.25" />
+    </linearGradient>
+    <linearGradient id="streamAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.2" />
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88" />
+    </linearGradient>
+    <linearGradient id="prismFaceA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.16" />
+    </linearGradient>
+    <linearGradient id="prismFaceB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0e7490" stop-opacity="0.12" />
+    </linearGradient>
+    <linearGradient id="regLine" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="48%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.14" />
+    </pattern>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#020617" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Deep Slate Backdrop & Ambient Glows -->
+  <rect width="1280" height="720" fill="url(#bg)" />
+  <rect width="1280" height="720" fill="url(#dotGrid)" />
+  <ellipse cx="620" cy="350" rx="520" ry="300" fill="url(#glowTeal)" />
+  <ellipse cx="990" cy="220" rx="410" ry="260" fill="url(#glowCyan)" />
+  <ellipse cx="1050" cy="560" rx="340" ry="210" fill="url(#glowAmber)" />
+
+  <!-- Subtle Mathematical Wave Geometry in Background -->
+  <g fill="none" stroke-opacity="0.16">
+    <path d="M -40 520 C 160 360, 320 620, 540 430 C 760 240, 960 440, 1320 260" stroke="#22d3ee" stroke-width="1.5" />
+    <path d="M -40 570 C 200 410, 360 660, 580 470 C 800 280, 1000 470, 1320 310" stroke="#14b8a6" stroke-width="1" stroke-dasharray="6 8" />
+    <path d="M -40 210 C 220 290, 400 120, 640 230 C 880 340, 1060 150, 1320 190" stroke="#38bdf8" stroke-width="1" />
+  </g>
+
+  <!-- Left Side: Floating Student-AI Chat Interaction & Academic Input Cards -->
+  <g filter="url(#cardShadow)">
+    <!-- Academic History Card -->
+    <rect x="86" y="138" width="276" height="118" rx="18" fill="url(#glassCard)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.4" />
+    <rect x="110" y="164" width="76" height="8" rx="4" fill="#38bdf8" fill-opacity="0.8" />
+    <rect x="110" y="188" width="224" height="10" rx="5" fill="#1e293b" />
+    <rect x="110" y="188" width="186" height="10" rx="5" fill="#2dd4bf" fill-opacity="0.9" />
+    <rect x="110" y="212" width="224" height="10" rx="5" fill="#1e293b" />
+    <rect x="110" y="212" width="132" height="10" rx="5" fill="#38bdf8" fill-opacity="0.82" />
+    <circle cx="332" cy="168" r="7" fill="#2dd4bf" filter="url(#softGlow)" />
+
+    <!-- Chat Bubble Node 1 (Guided Prompt) -->
+    <rect x="114" y="294" width="260" height="86" rx="18" fill="url(#glassCard)" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.4" />
+    <circle cx="146" cy="337" r="14" fill="#14b8a6" fill-opacity="0.22" stroke="#2dd4bf" stroke-width="1.5" />
+    <circle cx="146" cy="337" r="5" fill="#5eead4" />
+    <rect x="176" y="320" width="166" height="9" rx="4.5" fill="#cbd5e1" fill-opacity="0.72" />
+    <rect x="176" y="340" width="122" height="8" rx="4" fill="#64748b" fill-opacity="0.7" />
+    <rect x="176" y="356" width="84" height="6" rx="3" fill="#2dd4bf" fill-opacity="0.55" />
+
+    <!-- Chat Bubble Node 2 (Direct-Answer Heuristic Signal) -->
+    <rect x="86" y="416" width="276" height="86" rx="18" fill="url(#glassCard)" stroke="#f59e0b" stroke-opacity="0.42" stroke-width="1.4" />
+    <circle cx="118" cy="459" r="14" fill="#f59e0b" fill-opacity="0.2" stroke="#fbbf24" stroke-width="1.5" />
+    <circle cx="118" cy="459" r="5" fill="#fcd34d" />
+    <rect x="148" y="442" width="180" height="9" rx="4.5" fill="#e2e8f0" fill-opacity="0.72" />
+    <rect x="148" y="462" width="138" height="8" rx="4" fill="#94a3b8" fill-opacity="0.6" />
+    <rect x="148" y="478" width="96" height="6" rx="3" fill="#f59e0b" fill-opacity="0.78" />
+
+    <!-- Compact Feature Vector Pill Strip -->
+    <rect x="114" y="534" width="248" height="48" rx="14" fill="url(#glassCard)" stroke="#64748b" stroke-opacity="0.32" stroke-width="1.2" />
+    <circle cx="144" cy="558" r="6" fill="#2dd4bf" />
+    <circle cx="174" cy="558" r="6" fill="#38bdf8" />
+    <circle cx="204" cy="558" r="6" fill="#2dd4bf" />
+    <circle cx="234" cy="558" r="6" fill="#5eead4" />
+    <circle cx="264" cy="558" r="6" fill="#f59e0b" />
+    <circle cx="294" cy="558" r="6" fill="#fb923c" />
+    <circle cx="324" cy="558" r="6" fill="#38bdf8" />
+  </g>
+
+  <!-- Flowing Signal Curves From Left Inputs Into Central ML Prism -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 362 197 C 446 197, 466 322, 542 344" stroke="url(#streamTeal)" stroke-width="3" />
+    <path d="M 374 337 C 446 337, 476 356, 542 358" stroke="url(#streamTeal)" stroke-width="3.2" />
+    <path d="M 362 459 C 448 459, 468 378, 542 372" stroke="url(#streamAmber)" stroke-width="2.8" />
+    <path d="M 362 558 C 460 558, 480 400, 548 386" stroke="url(#streamTeal)" stroke-width="2" stroke-dasharray="5 7" />
+  </g>
+
+  <!-- Central 5-Fold Cross-Validation ML Prism -->
+  <g transform="translate(618, 360)">
+    <!-- Outer Orbital Rings -->
+    <circle r="118" fill="none" stroke="#2dd4bf" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="8 8" />
+    <circle r="92" fill="none" stroke="#38bdf8" stroke-opacity="0.26" stroke-width="1.4" />
+    <!-- 5 Fold Nodes Around Orbit -->
+    <circle cx="0" cy="-92" r="6" fill="#5eead4" filter="url(#softGlow)" />
+    <circle cx="87.5" cy="-28.4" r="6" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="54.1" cy="74.4" r="6" fill="#2dd4bf" filter="url(#softGlow)" />
+    <circle cx="-54.1" cy="74.4" r="6" fill="#fbbf24" filter="url(#softGlow)" />
+    <circle cx="-87.5" cy="-28.4" r="6" fill="#2dd4bf" filter="url(#softGlow)" />
+
+    <!-- Geometric Prism Core -->
+    <polygon points="0,-68 62,-20 38,56 -38,56 -62,-20" fill="url(#prismFaceA)" stroke="#5eead4" stroke-opacity="0.72" stroke-width="1.8" />
+    <polygon points="0,-68 62,-20 0,6" fill="url(#prismFaceB)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2" />
+    <polygon points="0,6 62,-20 38,56" fill="#0f766e" fill-opacity="0.34" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.2" />
+    <polygon points="0,6 -62,-20 -38,56" fill="#0891b2" fill-opacity="0.28" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.2" />
+    <circle cx="0" cy="6" r="14" fill="#14b8a6" fill-opacity="0.35" stroke="#5eead4" stroke-width="2" filter="url(#softGlow)" />
+    <circle cx="0" cy="6" r="5" fill="#f8fafc" />
+  </g>
+
+  <!-- Output Signal Curves From Central Prism To Right Visual Panels -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 702 332 C 756 306, 772 254, 816 254" stroke="url(#streamTeal)" stroke-width="3.2" />
+    <path d="M 702 388 C 756 414, 772 520, 816 520" stroke="url(#streamAmber)" stroke-width="3" />
+  </g>
+
+  <!-- Right Side Top: Translucent Scatter Plot & Ridge Regression Panel -->
+  <g filter="url(#cardShadow)">
+    <rect x="816" y="108" width="380" height="316" rx="22" fill="url(#glassCard)" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1.5" />
+
+    <!-- Subtle Plot Axes & Gridlines -->
+    <g stroke="#64748b" stroke-opacity="0.22" stroke-width="1">
+      <line x1="858" y1="154" x2="1162" y2="154" />
+      <line x1="858" y1="210" x2="1162" y2="210" />
+      <line x1="858" y1="266" x2="1162" y2="266" />
+      <line x1="858" y1="322" x2="1162" y2="322" />
+      <line x1="858" y1="378" x2="1162" y2="378" stroke-opacity="0.48" />
+      <line x1="858" y1="146" x2="858" y2="378" stroke-opacity="0.48" />
+    </g>
+
+    <!-- Confidence Band Around Regression Line -->
+    <polygon points="866,358 1152,202 1152,158 866,316" fill="#14b8a6" fill-opacity="0.13" />
+
+    <!-- Scatter Points (Student-Session Observations) -->
+    <g>
+      <circle cx="884" cy="356" r="5" fill="#f59e0b" fill-opacity="0.88" />
+      <circle cx="898" cy="342" r="4.5" fill="#f59e0b" fill-opacity="0.82" />
+      <circle cx="912" cy="364" r="5.5" fill="#fb923c" fill-opacity="0.88" />
+      <circle cx="928" cy="318" r="4.5" fill="#fbbf24" fill-opacity="0.78" />
+      <circle cx="944" cy="336" r="5" fill="#2dd4bf" fill-opacity="0.82" />
+      <circle cx="960" cy="296" r="5.5" fill="#2dd4bf" fill-opacity="0.9" />
+      <circle cx="978" cy="310" r="4.5" fill="#22d3ee" fill-opacity="0.78" />
+      <circle cx="994" cy="274" r="6" fill="#2dd4bf" fill-opacity="0.92" />
+      <circle cx="1012" cy="288" r="4.5" fill="#38bdf8" fill-opacity="0.8" />
+      <circle cx="1028" cy="248" r="5" fill="#5eead4" fill-opacity="0.9" />
+      <circle cx="1046" cy="262" r="4.5" fill="#2dd4bf" fill-opacity="0.8" />
+      <circle cx="1064" cy="222" r="5.5" fill="#38bdf8" fill-opacity="0.9" />
+      <circle cx="1084" cy="242" r="4.5" fill="#2dd4bf" fill-opacity="0.84" />
+      <circle cx="1102" cy="196" r="6" fill="#5eead4" fill-opacity="0.95" />
+      <circle cx="1122" cy="214" r="4.5" fill="#38bdf8" fill-opacity="0.84" />
+      <circle cx="1140" cy="176" r="5.5" fill="#38bdf8" fill-opacity="0.94" />
+      <!-- High-performing outliers showing residual gap -->
+      <circle cx="1072" cy="166" r="5" fill="#f8fafc" fill-opacity="0.85" />
+      <circle cx="1118" cy="154" r="5" fill="#f8fafc" fill-opacity="0.85" />
+    </g>
+
+    <!-- Main Ridge Regression Trendline -->
+    <line x1="866" y1="338" x2="1152" y2="180" stroke="url(#regLine)" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)" />
+  </g>
+
+  <!-- Right Side Bottom: 3-Tier Educator Check-In Triage Panel -->
+  <g filter="url(#cardShadow)">
+    <rect x="816" y="454" width="380" height="156" rx="22" fill="url(#glassCard)" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.5" />
+
+    <!-- High Priority Bar (Top 10% Risk) -->
+    <circle cx="852" cy="496" r="7" fill="#f59e0b" filter="url(#softGlow)" />
+    <rect x="876" y="489" width="286" height="14" rx="7" fill="#1e293b" />
+    <rect x="876" y="489" width="168" height="14" rx="7" fill="#f59e0b" fill-opacity="0.92" />
+
+    <!-- Medium Priority Bar -->
+    <circle cx="852" cy="534" r="7" fill="#38bdf8" />
+    <rect x="876" y="527" width="286" height="14" rx="7" fill="#1e293b" />
+    <rect x="876" y="527" width="118" height="14" rx="7" fill="#38bdf8" fill-opacity="0.86" />
+
+    <!-- Low Priority Bar -->
+    <circle cx="852" cy="572" r="7" fill="#2dd4bf" />
+    <rect x="876" y="565" width="286" height="14" rx="7" fill="#1e293b" />
+    <rect x="876" y="565" width="234" height="14" rx="7" fill="#2dd4bf" fill-opacity="0.9" />
+  </g>
+</svg>
