@@ -5,7 +5,8 @@ import {
   ArrowUpRight,
   Copy,
   Check,
-  Send
+  Send,
+  Square
 } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import ChatMarkdown from './ChatMarkdown';
@@ -46,6 +47,7 @@ export default function AiChatPage({
   chatQuery,
   onChatQueryChange,
   onSendMessage,
+  onStopGenerating,
   onResetChat,
   isThinking,
   serverStatus,
@@ -128,7 +130,6 @@ export default function AiChatPage({
               <button
                 type="button"
                 onClick={onResetChat}
-                disabled={isThinking}
                 className="btn btn-outline"
                 style={{ padding: '0.4rem 0.8rem', fontSize: '0.78rem' }}
                 title="Start a fresh conversation"
@@ -282,14 +283,25 @@ export default function AiChatPage({
               <span className="chat-composer-hint">
                 Enter to send · Shift + Enter for new line · Also supports pasting any management role description
               </span>
-              <button
-                type="submit"
-                disabled={isThinking || !chatQuery.trim()}
-                className="btn btn-primary chat-send-btn"
-              >
-                <Send size={15} />
-                <span>{isThinking ? 'Sending...' : 'Send'}</span>
-              </button>
+              {isThinking ? (
+                <button
+                  type="button"
+                  onClick={onStopGenerating}
+                  className="btn btn-secondary chat-send-btn"
+                >
+                  <Square size={14} />
+                  <span>Stop</span>
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={!chatQuery.trim()}
+                  className="btn btn-primary chat-send-btn"
+                >
+                  <Send size={15} />
+                  <span>Send</span>
+                </button>
+              )}
             </div>
           </form>
         </div>

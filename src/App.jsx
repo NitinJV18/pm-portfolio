@@ -9,6 +9,7 @@ import {
 import { PROFILE, CASE_STUDIES, CERTIFICATIONS } from './data/portfolioData';
 import Header from './components/Header';
 import OverviewPage from './components/OverviewPage';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const ExperiencePage = lazy(() => import('./components/ExperiencePage'));
 const ProjectsPage = lazy(() => import('./components/ProjectsPage'));
@@ -60,7 +61,26 @@ export default function App() {
   const chatHistoryRef = useRef(chatHistory);
   const isThinkingRef = useRef(isThinking);
   const pendingPromptRef = useRef(null);
+  const activeAbortRef = useRef(null);
   const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      activeAbortRef.current?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    const pageTitles = {
+      overview: 'Engineering Management & Leadership Portfolio',
+      experience: 'Experience & Bio',
+      projects: 'Projects & Case Studies',
+      certifications: 'Verified Credentials',
+      'ai-assistant': 'Portfolio AI'
+    };
+    const prefix = activeCaseStudy ? activeCaseStudy.title : pageTitles[activePage] || 'Portfolio';
+    document.title = `${prefix} | ${PROFILE.name}`;
+  }, [activePage, activeCaseStudy]);
 
   useEffect(() => {
     chatHistoryRef.current = chatHistory;
@@ -150,11 +170,21 @@ export default function App() {
     wakeBackend();
   }, [wakeBackend]);
 
+  const stopGenerating = useCallback(() => {
+    if (activeAbortRef.current) {
+      activeAbortRef.current.abort();
+      activeAbortRef.current = null;
+    }
+    setIsThinking(false);
+  }, []);
+
   const sendChatMessage = useCallback(async (rawMessage) => {
     const userMsg = rawMessage.trim();
     if (!userMsg || isThinkingRef.current) return;
 
     const recentHistory = chatHistoryRef.current.slice(-8);
+    const controller = new AbortController();
+    activeAbortRef.current = controller;
 
     setChatQuery('');
     setChatHistory((prev) => [...prev, { sender: 'user', text: userMsg }]);
@@ -165,7 +195,8 @@ export default function App() {
       const streamRes = await fetch(`${AI_BACKEND_BASE}/api/chat/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMsg, history: recentHistory })
+        body: JSON.stringify({ message: userMsg, history: recentHistory }),
+        signal: controller.signal
       });
 
       const contentType = streamRes.headers.get('content-type') || '';
@@ -210,7 +241,7 @@ export default function App() {
           }
         }
 
-        if (!appendedBubble) {
+        if (!appendedBubble && !controller.signal.aborted) {
           setChatHistory((prev) => [
             ...prev,
             { sender: 'ai', text: 'Sorry, no response was received. Please try again.' }
@@ -223,7 +254,8 @@ export default function App() {
       const response = await fetch(`${AI_BACKEND_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMsg, history: recentHistory })
+        body: JSON.stringify({ message: userMsg, history: recentHistory }),
+        signal: controller.signal
       });
 
       const data = await response.json();
@@ -238,7 +270,8 @@ export default function App() {
           text: data.reply || data.error || 'Sorry, no response received.'
         }
       ]);
-    } catch {
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
       setChatHistory((prev) => [
         ...prev,
         {
@@ -247,6 +280,9 @@ export default function App() {
         }
       ]);
     } finally {
+      if (activeAbortRef.current === controller) {
+        activeAbortRef.current = null;
+      }
       setIsThinking(false);
     }
   }, []);
@@ -304,7 +340,7 @@ export default function App() {
   );
 
   const handleResetChat = () => {
-    if (isThinking) return;
+    stopGenerating();
     setChatHistory([]);
     setChatQuery('');
   };
@@ -339,55 +375,58 @@ export default function App() {
         scrollProgress={scrollProgress}
       />
 
-      <main className={activePage === 'ai-assistant' ? 'main-content main-content-fullscreen' : 'container main-content'}>
-        {activePage === 'overview' && (
-          <OverviewPage
-            navigateTo={navigateTo}
-            serverStatus={serverStatus}
-            onAskAboutStory={handleAskAiWithScenario}
-          />
-        )}
-
-        <Suspense fallback={<div className="container main-content text-muted">Loading section...</div>}>
-          {activePage === 'experience' && <ExperiencePage />}
-
-          {activePage === 'projects' && (
-            <ProjectsPage
-              selectedCategory={selectedCategory}
-              onSelectCategory={setSelectedCategory}
-              onOpenCaseStudy={openCaseStudy}
-            />
-          )}
-
-          {activePage === 'ai-assistant' && (
-            <AiChatPage
-              chatHistory={chatHistory}
-              chatQuery={chatQuery}
-              onChatQueryChange={setChatQuery}
-              onSendMessage={sendChatMessage}
-              onResetChat={handleResetChat}
-              isThinking={isThinking}
+      <ErrorBoundary>
+        <main className={activePage === 'ai-assistant' ? 'main-content main-content-fullscreen' : 'container main-content'}>
+          {activePage === 'overview' && (
+            <OverviewPage
+              navigateTo={navigateTo}
               serverStatus={serverStatus}
-              onWakeBackend={wakeBackend}
-              chatEndRef={chatEndRef}
+              onAskAboutStory={handleAskAiWithScenario}
             />
           )}
 
-          {activePage === 'certifications' && <CredentialsPage />}
-        </Suspense>
-      </main>
+          <Suspense fallback={<div className="container main-content text-muted">Loading section...</div>}>
+            {activePage === 'experience' && <ExperiencePage />}
 
-      {activeCaseStudy && (
-        <Suspense fallback={null}>
-          <CaseStudyModal
-            study={activeCaseStudy}
-            modalTab={modalTab}
-            onTabChange={setModalTab}
-            onClose={closeCaseStudy}
-            onAskAi={handleAskAiWithScenario}
-          />
-        </Suspense>
-      )}
+            {activePage === 'projects' && (
+              <ProjectsPage
+                selectedCategory={selectedCategory}
+                onSelectCategory={setSelectedCategory}
+                onOpenCaseStudy={openCaseStudy}
+              />
+            )}
+
+            {activePage === 'ai-assistant' && (
+              <AiChatPage
+                chatHistory={chatHistory}
+                chatQuery={chatQuery}
+                onChatQueryChange={setChatQuery}
+                onSendMessage={sendChatMessage}
+                onStopGenerating={stopGenerating}
+                onResetChat={handleResetChat}
+                isThinking={isThinking}
+                serverStatus={serverStatus}
+                onWakeBackend={wakeBackend}
+                chatEndRef={chatEndRef}
+              />
+            )}
+
+            {activePage === 'certifications' && <CredentialsPage />}
+          </Suspense>
+        </main>
+
+        {activeCaseStudy && (
+          <Suspense fallback={null}>
+            <CaseStudyModal
+              study={activeCaseStudy}
+              modalTab={modalTab}
+              onTabChange={setModalTab}
+              onClose={closeCaseStudy}
+              onAskAi={handleAskAiWithScenario}
+            />
+          </Suspense>
+        )}
+      </ErrorBoundary>
 
       {/* Floating Quick-Access AI Assistant Launcher (Tablet & Desktop) */}
       {activePage !== 'ai-assistant' && !activeCaseStudy && (

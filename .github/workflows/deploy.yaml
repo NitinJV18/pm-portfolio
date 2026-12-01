@@ -2,7 +2,11 @@ name: Deploy React Portfolio to GitHub Pages
 
 on:
   push:
-    branches: [ main ] # or master, depending on your default branch
+    branches: [ main ]
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -16,17 +20,23 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Lint & server syntax check
+        run: |
+          npm run lint
+          node --check server/portfolioKnowledge.js
+          node --check server/server.js
 
       - name: Build project
         run: npm run build
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist

@@ -5,6 +5,14 @@ const { PORTFOLIO_KNOWLEDGE, loadPersonalStoryMarkdown } = require('./portfolioK
 
 const app = express();
 app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  next();
+});
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.7-flash';
 const GEMINI_TIMEOUT_MS = 35000;
@@ -304,4 +312,16 @@ app.post('/api/chat/stream', rateLimitChat, async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+function gracefulShutdown(signal) {
+  console.log(`Received ${signal}, closing HTTP server cleanly...`);
+  clearInterval(pruneTimer);
+  server.close(() => {
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(1), 10000).unref();
+}
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));

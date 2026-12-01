@@ -3057,3 +3057,32 @@ input:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Clean Print Stylesheet (for printing Experience / Bio or saving to PDF) */
+@media print {
+  .site-header,
+  .mobile-bottom-nav,
+  .ai-fab,
+  .scroll-progress,
+  .btn {
+    display: none !important;
+  }
+
+  .app-shell,
+  body,
+  .card,
+  .subcard {
+    background: #ffffff !important;
+    color: #0b1220 !important;
+    box-shadow: none !important;
+  }
+
+  .app-shell::before,
+  .app-shell::after {
+    display: none !important;
+  }
+
+  .main-content {
+    padding: 0 !important;
+  }
+}
