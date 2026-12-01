@@ -1,5 +1,5 @@
 import React from 'react';
-import { Moon, Sun, Sparkles } from 'lucide-react';
+import { Moon, Sun, Sparkles, Search } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const FAVICON_SRC = `${import.meta.env.BASE_URL}favicon.svg`;
@@ -9,6 +9,7 @@ export default function Header({
   activePage,
   navigateTo,
   onPrefetchPage,
+  onOpenCommandPalette,
   theme,
   onToggleTheme,
   serverStatus,
@@ -65,6 +66,19 @@ export default function Header({
         </nav>
 
         <div className="header-actions">
+          {onOpenCommandPalette && (
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              className="header-cmdk-btn"
+              title="Quick Jump (Ctrl+K)"
+              aria-label="Open quick jump command palette"
+            >
+              <Search size={14} />
+              <kbd className="header-cmdk-kbd">Ctrl K</kbd>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => navigateTo('ai-assistant')}

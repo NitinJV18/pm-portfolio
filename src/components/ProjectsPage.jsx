@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronRight, FileText, ExternalLink, Search, X, Globe } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 
 const CATEGORIES = [
   'All',
@@ -148,7 +149,10 @@ export default function ProjectsPage({
                       href={study.artifacts[0].src}
                       target="_blank"
                       rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        trackEvent('pdf', study.id);
+                      }}
                       onKeyDown={(e) => e.stopPropagation()}
                       className="project-card-artifact-pill"
                       aria-label={`Open full PDF report for ${study.title}`}
@@ -163,7 +167,10 @@ export default function ProjectsPage({
                       href={study.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        trackEvent('outbound', study.id);
+                      }}
                       onKeyDown={(e) => e.stopPropagation()}
                       className="project-card-artifact-pill"
                       aria-label={`${study.liveUrlLabel || 'Open live project'} for ${study.title}`}

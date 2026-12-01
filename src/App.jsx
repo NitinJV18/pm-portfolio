@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { PROFILE, CASE_STUDIES, CERTIFICATIONS } from './data/portfolioData';
 import { usePortfolioChat } from './hooks/usePortfolioChat';
+import { initAnalytics, trackEvent } from './utils/analytics';
 import Header from './components/Header';
 import OverviewPage from './components/OverviewPage';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -17,12 +18,14 @@ const loadProjectsPage = () => import('./components/ProjectsPage');
 const loadCredentialsPage = () => import('./components/CredentialsPage');
 const loadAiChatPage = () => import('./components/AiChatPage');
 const loadCaseStudyModal = () => import('./components/CaseStudyModal');
+const loadCommandPalette = () => import('./components/CommandPalette');
 
 const ExperiencePage = lazy(loadExperiencePage);
 const ProjectsPage = lazy(loadProjectsPage);
 const CredentialsPage = lazy(loadCredentialsPage);
 const AiChatPage = lazy(loadAiChatPage);
 const CaseStudyModal = lazy(loadCaseStudyModal);
+const CommandPalette = lazy(loadCommandPalette);
 
 const PAGE_PREFETCHERS = {
   experience: loadExperiencePage,
@@ -67,8 +70,35 @@ export default function App() {
   const [activeCaseStudy, setActiveCaseStudy] = useState(() => parseHashRoute().study);
   const [modalTab, setModalTab] = useState('summary');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 
   const chat = usePortfolioChat(activePage === 'ai-assistant');
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    trackEvent('page', activePage);
+  }, [activePage]);
+
+  useEffect(() => {
+    if (activeCaseStudy?.id) {
+      trackEvent('project', activeCaseStudy.id);
+    }
+  }, [activeCaseStudy]);
+
+  useEffect(() => {
+    const handleGlobalShortcut = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        loadCommandPalette();
+        setIsPaletteOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalShortcut);
+    return () => window.removeEventListener('keydown', handleGlobalShortcut);
+  }, []);
 
   useEffect(() => {
     const pageTitles = {
@@ -195,6 +225,10 @@ export default function App() {
         activePage={activePage}
         navigateTo={navigateTo}
         onPrefetchPage={prefetchPage}
+        onOpenCommandPalette={() => {
+          loadCommandPalette();
+          setIsPaletteOpen(true);
+        }}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         serverStatus={chat.serverStatus}
@@ -254,6 +288,19 @@ export default function App() {
               onSelectStudy={openCaseStudy}
               onClose={closeCaseStudy}
               onAskAi={handleAskAiWithScenario}
+            />
+          </Suspense>
+        )}
+
+        {isPaletteOpen && (
+          <Suspense fallback={null}>
+            <CommandPalette
+              isOpen={isPaletteOpen}
+              onClose={() => setIsPaletteOpen(false)}
+              navigateTo={navigateTo}
+              onOpenCaseStudy={openCaseStudy}
+              theme={theme}
+              onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
             />
           </Suspense>
         )}

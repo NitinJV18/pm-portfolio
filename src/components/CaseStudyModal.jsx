@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { PROFILE, CASE_STUDIES } from '../data/portfolioData';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { trackEvent } from '../utils/analytics';
 
 const CaseStudyDiagram = lazy(() => import('./CaseStudyDiagram'));
 
@@ -283,6 +284,7 @@ export default function CaseStudyModal({
                         href={artifact.src}
                         target="_blank"
                         rel="noreferrer"
+                        onClick={() => trackEvent('pdf', study.id)}
                         className="btn btn-primary"
                       >
                         Open PDF <ExternalLink size={14} />
@@ -481,6 +483,7 @@ export default function CaseStudyModal({
                 href={study.artifacts[0].src}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('pdf', study.id)}
                 className="btn btn-primary"
               >
                 <FileText size={14} /> Open Report PDF <ExternalLink size={14} />

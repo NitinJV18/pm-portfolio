@@ -122,8 +122,78 @@ function validateAndPrepareChatBody(body, systemInstruction = CACHED_SYSTEM_INST
   };
 }
 
+const ALLOWED_EVENT_TYPES = new Set(['page', 'project', 'pdf', 'outbound']);
+const MAX_COUNTER_KEYS = 80;
+
+function createAnalyticsStore() {
+  const startedAt = new Date().toISOString();
+  const totals = { pageViews: 0, projectOpens: 0, pdfClicks: 0, outboundClicks: 0, aiChats: 0 };
+  const buckets = {
+    page: new Map(),
+    project: new Map(),
+    pdf: new Map(),
+    outbound: new Map(),
+    referrer: new Map()
+  };
+
+  function increment(map, key) {
+    if (!key) return;
+    if (map.has(key)) {
+      map.set(key, map.get(key) + 1);
+    } else if (map.size < MAX_COUNTER_KEYS) {
+      map.set(key, 1);
+    }
+  }
+
+  function recordEvent({ type, target, referrer } = {}) {
+    const cleanType = typeof type === 'string' ? type.trim() : '';
+    const cleanTarget = typeof target === 'string' ? target.trim().slice(0, 120) : '';
+    if (!ALLOWED_EVENT_TYPES.has(cleanType) || !cleanTarget) {
+      return false;
+    }
+
+    increment(buckets[cleanType], cleanTarget);
+    if (cleanType === 'page') totals.pageViews += 1;
+    if (cleanType === 'project') totals.projectOpens += 1;
+    if (cleanType === 'pdf') totals.pdfClicks += 1;
+    if (cleanType === 'outbound') totals.outboundClicks += 1;
+
+    if (typeof referrer === 'string' && referrer.trim()) {
+      const cleanRef = referrer.trim().toLowerCase().slice(0, 80);
+      if (cleanType === 'page') increment(buckets.referrer, cleanRef);
+    }
+    return true;
+  }
+
+  function recordChat() {
+    totals.aiChats += 1;
+  }
+
+  function toSortedEntries(map) {
+    return Array.from(map.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([name, count]) => ({ name, count }));
+  }
+
+  function snapshot() {
+    return {
+      startedAt,
+      uptimeMinutes: Math.round(process.uptime() / 60),
+      totals: { ...totals },
+      pages: toSortedEntries(buckets.page),
+      projects: toSortedEntries(buckets.project),
+      pdfs: toSortedEntries(buckets.pdf),
+      outbound: toSortedEntries(buckets.outbound),
+      referrers: toSortedEntries(buckets.referrer)
+    };
+  }
+
+  return { recordEvent, recordChat, snapshot };
+}
+
 module.exports = {
   createRateLimiter,
+  createAnalyticsStore,
   buildSystemInstruction,
   validateAndPrepareChatBody,
   CACHED_SYSTEM_INSTRUCTION

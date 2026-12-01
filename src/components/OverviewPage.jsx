@@ -24,6 +24,7 @@ import {
 import JourneyTimeline from './JourneyTimeline';
 import LinkedInLogo from './LinkedInLogo';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { trackEvent } from '../utils/analytics';
 
 export default function OverviewPage({
   navigateTo,
@@ -72,6 +73,7 @@ export default function OverviewPage({
                 href={PROFILE.resumePdfPath}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('pdf', 'resume')}
                 className="btn btn-outline"
               >
                 <FileText size={16} />
@@ -82,6 +84,7 @@ export default function OverviewPage({
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('outbound', 'linkedin')}
                 className="btn btn-outline"
               >
                 <LinkedInLogo size={16} />

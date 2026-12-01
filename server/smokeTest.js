@@ -3,7 +3,12 @@ const path = require('path');
 const assert = require('assert');
 const data = require('./portfolioData.json');
 const { PORTFOLIO_KNOWLEDGE, loadPersonalStoryMarkdown } = require('./portfolioKnowledge');
-const { validateAndPrepareChatBody, createRateLimiter, buildSystemInstruction } = require('./chatCore');
+const {
+  validateAndPrepareChatBody,
+  createRateLimiter,
+  createAnalyticsStore,
+  buildSystemInstruction
+} = require('./chatCore');
 
 const rootDir = path.join(__dirname, '..');
 const publicDir = path.join(rootDir, 'public');
@@ -128,7 +133,21 @@ try {
   limiter.stop();
 }
 
-// 6. Guard standing copy rules (no em-dashes or "candidate")
+// 6. Analytics store unit tests
+const stats = createAnalyticsStore();
+assert.strictEqual(stats.recordEvent({ type: 'invalid', target: 'x' }), false, 'Reject unknown event type');
+assert.strictEqual(stats.recordEvent({ type: 'page', target: 'overview', referrer: 'linkedin.com' }), true);
+assert.strictEqual(stats.recordEvent({ type: 'project', target: 'ncsu-camp' }), true);
+assert.strictEqual(stats.recordEvent({ type: 'pdf', target: 'openai-smb' }), true);
+stats.recordChat();
+const snap = stats.snapshot();
+assert.strictEqual(snap.totals.pageViews, 1);
+assert.strictEqual(snap.totals.projectOpens, 1);
+assert.strictEqual(snap.totals.pdfClicks, 1);
+assert.strictEqual(snap.totals.aiChats, 1);
+assert.strictEqual(snap.referrers[0]?.name, 'linkedin.com');
+
+// 7. Guard standing copy rules (no em-dashes or "candidate")
 const rawJsonText = fs.readFileSync(path.join(__dirname, 'portfolioData.json'), 'utf8');
 assert.ok(!rawJsonText.includes('—'), 'Found disallowed em-dash in server/portfolioData.json');
 assert.ok(!storyMd.includes('—'), 'Found disallowed em-dash in server/nitin_story.md');

@@ -101,7 +101,8 @@
 
   .brand-role,
   .nav-bar,
-  .ai-fab {
+  .ai-fab,
+  .header-cmdk-btn {
     display: none;
   }
 
