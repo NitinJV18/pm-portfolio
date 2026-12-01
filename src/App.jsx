@@ -42,20 +42,25 @@ const VALID_PAGES = new Set(['overview', 'experience', 'projects', 'certificatio
 
 function parseHashRoute() {
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!raw) return { page: 'overview', study: null };
+  if (!raw) return { page: 'overview', study: null, canonicalHash: null };
 
   const [segment, subId] = raw.split('/');
   if (segment === 'projects' && subId) {
-    const resolvedId = subId === 'ocean-view-pil' ? 'fitseal-pil' : subId;
+    const isLegacyFitSeal = subId === 'ocean-view-pil';
+    const resolvedId = isLegacyFitSeal ? 'fitseal-pil' : subId;
     const matched = CASE_STUDIES.find((c) => c.id === resolvedId) || null;
-    return { page: 'projects', study: matched };
+    return {
+      page: 'projects',
+      study: matched,
+      canonicalHash: isLegacyFitSeal && matched ? `#projects/${matched.id}` : null
+    };
   }
 
   if (VALID_PAGES.has(segment)) {
-    return { page: segment, study: null };
+    return { page: segment, study: null, canonicalHash: null };
   }
 
-  return { page: 'overview', study: null };
+  return { page: 'overview', study: null, canonicalHash: null };
 }
 
 export default function App() {
@@ -115,8 +120,16 @@ export default function App() {
 
   // Sync browser Back/Forward navigation and internal hash links
   useEffect(() => {
+    const initial = parseHashRoute();
+    if (initial.canonicalHash) {
+      window.history.replaceState(null, '', initial.canonicalHash);
+    }
+
     const handleHashChange = () => {
       const next = parseHashRoute();
+      if (next.canonicalHash) {
+        window.history.replaceState(null, '', next.canonicalHash);
+      }
       setActivePage(next.page);
       setActiveCaseStudy(next.study);
       if (next.study) setModalTab('summary');

@@ -274,6 +274,9 @@ export default function AiChatPage({
           <form onSubmit={handleSubmit} className="chat-composer-box">
             <textarea
               ref={textareaRef}
+              id="portfolio-ai-prompt"
+              name="portfolio-ai-prompt"
+              aria-label="Ask a question about Nitin's work or paste a job description"
               rows={2}
               placeholder="Ask anything about Nitin's work and story, or paste a role description to explore alignment..."
               value={chatQuery}

@@ -268,6 +268,8 @@ export default function CommandPalette({
           <Search size={16} className="text-muted" aria-hidden="true" />
           <input
             ref={inputRef}
+            id="command-palette-search"
+            name="command-palette-search"
             type="text"
             value={query}
             onChange={(e) => {

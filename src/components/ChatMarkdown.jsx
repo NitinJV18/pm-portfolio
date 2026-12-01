@@ -1,9 +1,12 @@
 import React from 'react';
 
 const INLINE_TOKEN_RE =
-  /(\*\*[^*]+?\*\*|__[^_]+?__|`[^`]+?`|\[[^\]]+?\]\((?:https?:\/\/|mailto:|#projects\/)[^)\s]+?\)|\*[^\s*](?:[^*\n]*[^\s*])?\*)/g;
+  /(\*\*[^*]+?\*\*|__[^_]+?__|`[^`]+?`|\[[^\]]+?\]\((?:(?:https?:\/\/|mailto:)[^)\s]+?|#(?:projects\/[^)\s]+?|overview|experience|projects|certifications|ai-assistant))\)|\*[^\s*](?:[^*\n]*[^\s*])?\*)/g;
 
-function renderInline(text, keyPrefix) {
+function renderInline(text, keyPrefix, depth = 0) {
+  if (!text) return null;
+  if (depth > 3) return text;
+
   const parts = text.split(INLINE_TOKEN_RE);
 
   return parts.map((part, idx) => {
@@ -11,17 +14,17 @@ function renderInline(text, keyPrefix) {
     const key = `${keyPrefix}-${idx}`;
 
     if (
-      (part.startsWith('**') && part.endsWith('**')) ||
-      (part.startsWith('__') && part.endsWith('__'))
+      (part.startsWith('**') && part.endsWith('**') && part.length > 4) ||
+      (part.startsWith('__') && part.endsWith('__') && part.length > 4)
     ) {
       return (
         <strong key={key} className="chat-md-strong">
-          {part.slice(2, -2)}
+          {renderInline(part.slice(2, -2), `${key}-b`, depth + 1)}
         </strong>
       );
     }
 
-    if (part.startsWith('`') && part.endsWith('`')) {
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
       return (
         <code key={key} className="chat-md-code">
           {part.slice(1, -1)}
@@ -33,7 +36,7 @@ function renderInline(text, keyPrefix) {
       const splitIdx = part.indexOf('](');
       const label = part.slice(1, splitIdx);
       const href = part.slice(splitIdx + 2, -1);
-      const isInternal = href.startsWith('#projects/');
+      const isInternal = href.startsWith('#');
       return (
         <a
           key={key}
@@ -42,13 +45,13 @@ function renderInline(text, keyPrefix) {
           rel={isInternal ? undefined : 'noreferrer'}
           className={`chat-md-link ${isInternal ? 'chat-md-internal-link' : ''}`}
         >
-          {label}
+          {renderInline(label, `${key}-l`, depth + 1)}
         </a>
       );
     }
 
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
-      return <em key={key}>{part.slice(1, -1)}</em>;
+      return <em key={key}>{renderInline(part.slice(1, -1), `${key}-i`, depth + 1)}</em>;
     }
 
     return <React.Fragment key={key}>{part}</React.Fragment>;

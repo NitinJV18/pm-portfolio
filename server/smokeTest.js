@@ -54,6 +54,9 @@ for (const study of data.CASE_STUDIES) {
     diagramSource.includes(`'${study.id}'`),
     `Missing diagram definition in CaseStudyDiagram.jsx for study "${study.id}"`
   );
+  if (study.liveUrl) {
+    assert.ok(!/\/edit\/?$/i.test(study.liveUrl), `Public liveUrl should not end with /edit on ${study.id}`);
+  }
   if (study.visual?.src) {
     assert.ok(fs.existsSync(path.join(publicDir, study.visual.src)), `Missing image: ${study.visual.src}`);
   }

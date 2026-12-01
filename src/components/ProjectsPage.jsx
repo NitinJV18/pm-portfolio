@@ -85,6 +85,8 @@ export default function ProjectsPage({
           <div className="projects-search-wrap">
             <Search size={14} className="projects-search-icon" aria-hidden="true" />
             <input
+              id="projects-search"
+              name="projects-search"
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
