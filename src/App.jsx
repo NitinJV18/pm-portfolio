@@ -1268,16 +1268,16 @@ export default function App() {
 
             <div className="modal-tabs">
               {[
-                { id: 'summary', label: '1. Executive Summary & Problem' },
-                { id: 'architecture', label: '2. Product Architecture & Solution' },
-                { id: 'gtm', label: '3. Execution, GTM & Governance' },
-                { id: 'financials', label: '4. Metrics, P&L & Tradeoff Matrix' }
+                { id: 'summary', label: '1. Overview & Problem' },
+                { id: 'architecture', label: '2. Solution & Architecture' },
+                { id: 'gtm', label: '3. GTM & Governance' },
+                { id: 'financials', label: '4. Metrics & Financials' }
               ].map((t) => (
                 <button
                   type="button"
                   key={t.id}
                   onClick={() => setModalTab(t.id)}
-                  className={`nav-tab ${modalTab === t.id ? 'active' : ''}`}
+                  className={`nav-tab modal-tab-btn ${modalTab === t.id ? 'active' : ''}`}
                 >
                   {t.label}
                 </button>
