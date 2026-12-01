@@ -443,7 +443,7 @@ export default function App() {
       </header>
 
       {/* Main Router View */}
-      <main className="container main-content">
+      <main className={activePage === 'ai-assistant' ? 'main-content main-content-fullscreen' : 'container main-content'}>
         {/* ==================== PAGE 1: OVERVIEW ==================== */}
         {activePage === 'overview' && (
           <div key="overview" className="stack-lg page-transition">
@@ -945,33 +945,25 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== PAGE 4: ASK MY PORTFOLIO AI (Q&A + JD FITTER) ==================== */}
+        {/* ==================== PAGE 4: ASK MY PORTFOLIO AI (FULL-SCREEN Q&A + JD FITTER) ==================== */}
         {activePage === 'ai-assistant' && (
-          <div key="ai-assistant" className="ai-page-stack page-transition">
-            <div className="page-header ai-page-header">
-              <div>
-                <span className="eyebrow">Portfolio Q&amp;A &amp; Job Description Fitter</span>
-                <h1 className="page-title">Ask My Portfolio AI</h1>
-                <p className="text-muted" style={{ fontSize: '0.92rem', marginTop: '0.3rem' }}>
-                  Ask any question about Nitin's background, leadership values, and {CASE_STUDIES.length} case studies, or paste a complete Job Description for a structured role-fit assessment.
-                </p>
-              </div>
-            </div>
-
-            <div className="card chat-container page-transition">
-              <div className="chat-header">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
-                  <div className="chat-avatar chat-avatar-ai" style={{ width: '36px', height: '36px', marginTop: 0 }}>
-                    <Sparkles size={16} />
+          <div key="ai-assistant" className="chat-container page-transition">
+            <div className="chat-header">
+              <div className="chat-header-inner">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0 }}>
+                  <div className="chat-avatar chat-avatar-ai" style={{ width: '40px', height: '40px', marginTop: 0 }}>
+                    <Sparkles size={18} />
                   </div>
-                  <div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700, lineHeight: 1.2 }}>Nitin's Portfolio AI &amp; JD Fitter</h3>
-                    <div className="text-muted" style={{ fontSize: '0.76rem' }}>
-                      Grounded in verified experience, case studies &amp; personal story
-                    </div>
+                  <div style={{ minWidth: 0 }}>
+                    <h1 style={{ fontSize: '1.12rem', fontWeight: 700, lineHeight: 1.25 }}>
+                      Nitin&apos;s Portfolio AI &amp; Job Description Fitter
+                    </h1>
+                    <p className="text-muted" style={{ fontSize: '0.82rem', marginTop: '0.15rem' }}>
+                      Ask about Nitin&apos;s background &amp; {CASE_STUDIES.length} case studies, or paste a full Job Description for a structured role-fit evaluation.
+                    </p>
                   </div>
                 </div>
-                <div className="btn-row" style={{ gap: '0.5rem' }}>
+                <div className="btn-row" style={{ gap: '0.5rem', flexShrink: 0 }}>
                   {serverStatus === 'ready' && (
                     <span className="badge font-mono">
                       <span className="ai-live-dot" aria-hidden="true" />
@@ -1000,7 +992,7 @@ export default function App() {
                       onClick={handleResetChat}
                       disabled={isThinking}
                       className="btn btn-outline"
-                      style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem' }}
+                      style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem' }}
                       title="Reset conversation"
                     >
                       <RotateCcw size={13} />
@@ -1009,15 +1001,17 @@ export default function App() {
                   )}
                 </div>
               </div>
+            </div>
 
-              <div className="chat-messages">
+            <div className="chat-messages">
+              <div className="chat-messages-inner">
                 {chatHistory.map((msg, idx) => (
                   <div
                     key={idx}
                     className={`chat-row ${msg.sender === 'user' ? 'chat-row-user' : 'chat-row-ai'}`}
                   >
                     <div className={`chat-avatar ${msg.sender === 'user' ? 'chat-avatar-user' : 'chat-avatar-ai'}`}>
-                      {msg.sender === 'user' ? 'YOU' : <Sparkles size={14} />}
+                      {msg.sender === 'user' ? 'YOU' : <Sparkles size={15} />}
                     </div>
                     <div
                       className={`chat-bubble ${msg.sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'}`}
@@ -1037,7 +1031,7 @@ export default function App() {
                 {isThinking && (
                   <div className="chat-row chat-row-ai">
                     <div className="chat-avatar chat-avatar-ai">
-                      <Sparkles size={14} />
+                      <Sparkles size={15} />
                     </div>
                     <div className="chat-bubble chat-bubble-ai">
                       <span className="chat-sender">Portfolio Assistant</span>
@@ -1059,41 +1053,45 @@ export default function App() {
 
                 <div ref={chatEndRef} />
               </div>
+            </div>
 
-              <div className="chat-suggestions">
-                {SUGGESTED_PROMPTS.map((prompt, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
+            <div className="chat-composer-wrap">
+              <div className="chat-composer-inner">
+                <div className="chat-suggestions">
+                  {SUGGESTED_PROMPTS.map((prompt, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      disabled={isThinking}
+                      onClick={() => sendChatMessage(prompt)}
+                      className="chat-chip"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
+
+                <form onSubmit={handleSendMessage} className="chat-input-bar">
+                  <textarea
+                    rows={3}
+                    placeholder="Ask a question about Nitin, or paste a full Job Description to evaluate role fit... (Enter to send, Shift+Enter for new line)"
+                    value={chatQuery}
+                    onChange={(e) => setChatQuery(e.target.value)}
+                    onKeyDown={handleChatKeyDown}
                     disabled={isThinking}
-                    onClick={() => sendChatMessage(prompt)}
-                    className="chat-chip"
+                    className="input-field chat-textarea"
+                    style={{ flex: 1 }}
+                  />
+                  <button
+                    type="submit"
+                    disabled={isThinking || !chatQuery.trim()}
+                    className="btn btn-primary chat-send-btn"
                   >
-                    {prompt}
+                    <Send size={16} />
+                    {isThinking ? 'Sending...' : 'Send'}
                   </button>
-                ))}
+                </form>
               </div>
-
-              <form onSubmit={handleSendMessage} className="chat-input-bar">
-                <textarea
-                  rows={2}
-                  placeholder="Ask a question about Nitin, or paste a full Job Description to check role fit... (Enter to send, Shift+Enter for new line)"
-                  value={chatQuery}
-                  onChange={(e) => setChatQuery(e.target.value)}
-                  onKeyDown={handleChatKeyDown}
-                  disabled={isThinking}
-                  className="input-field chat-textarea"
-                  style={{ flex: 1 }}
-                />
-                <button
-                  type="submit"
-                  disabled={isThinking || !chatQuery.trim()}
-                  className="btn btn-primary"
-                >
-                  <Send size={15} />
-                  {isThinking ? 'Sending...' : 'Send'}
-                </button>
-              </form>
             </div>
           </div>
         )}
@@ -1487,21 +1485,23 @@ export default function App() {
         })}
       </nav>
 
-      {/* Footer */}
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <div className="footer-copy">
-            © {CURRENT_YEAR} <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong> • {PROFILE.role}
+      {/* Footer (hidden on full-screen AI workspace) */}
+      {activePage !== 'ai-assistant' && (
+        <footer className="site-footer">
+          <div className="container footer-inner">
+            <div className="footer-copy">
+              © {CURRENT_YEAR} <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong> • {PROFILE.role}
+            </div>
+            <div className="footer-links">
+              <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">{PROFILE.emailPrimary}</a>
+              <span className="footer-sep" aria-hidden="true">•</span>
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="meta-link">linkedin.com/in/nitinjv</a>
+              <span className="footer-sep" aria-hidden="true">•</span>
+              <span>CSPO® Certified (ID: {CERTIFICATIONS.find((c) => c.id === 'cspo')?.certId})</span>
+            </div>
           </div>
-          <div className="footer-links">
-            <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">{PROFILE.emailPrimary}</a>
-            <span className="footer-sep" aria-hidden="true">•</span>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="meta-link">linkedin.com/in/nitinjv</a>
-            <span className="footer-sep" aria-hidden="true">•</span>
-            <span>CSPO® Certified (ID: {CERTIFICATIONS.find((c) => c.id === 'cspo')?.certId})</span>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }
