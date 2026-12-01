@@ -26,11 +26,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint & server syntax check
+      - name: Lint, syntax & data smoke tests
         run: |
           npm run lint
           node --check server/portfolioKnowledge.js
           node --check server/server.js
+          npm test
 
       - name: Build project
         run: npm run build

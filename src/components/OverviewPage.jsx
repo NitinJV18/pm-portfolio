@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ChevronRight,
   Sparkles,
@@ -10,7 +10,9 @@ import {
   Heart,
   GraduationCap,
   Briefcase,
-  Award
+  Award,
+  Copy,
+  Check
 } from 'lucide-react';
 import {
   PROFILE,
@@ -21,12 +23,22 @@ import {
 } from '../data/portfolioData';
 import JourneyTimeline from './JourneyTimeline';
 import LinkedInLogo from './LinkedInLogo';
+import { copyTextSafe } from '../utils/clipboard';
 
 export default function OverviewPage({
   navigateTo,
   serverStatus,
   onAskAboutStory
 }) {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    const ok = await copyTextSafe(PROFILE.emailPrimary);
+    if (ok) {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    }
+  };
   return (
     <div key="overview" className="stack-lg page-transition">
       {/* Clean Two-Column Personal Bio Hero */}
@@ -119,9 +131,30 @@ export default function OverviewPage({
             <span className="meta-link">
               <MapPin size={14} /> {PROFILE.location}
             </span>
-            <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">
-              <Mail size={14} /> {PROFILE.emailPrimary}
-            </a>
+            <span className="meta-email-group">
+              <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">
+                <Mail size={14} /> {PROFILE.emailPrimary}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="meta-copy-btn"
+                title="Copy email address"
+                aria-label="Copy email address"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check size={12} />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy size={12} />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </span>
             <a href={`tel:${PROFILE.phone}`} className="meta-link">
               <Phone size={14} /> {PROFILE.phone}
             </a>

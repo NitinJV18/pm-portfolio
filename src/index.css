@@ -1237,6 +1237,33 @@ input:focus-visible {
   color: var(--primary-text);
 }
 
+.meta-email-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.meta-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.meta-copy-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
 /* Page Section Header */
 .page-header {
   display: flex;
