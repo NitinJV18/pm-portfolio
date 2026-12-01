@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import {
   Sparkles,
   RotateCcw,
@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import ChatMarkdown from './ChatMarkdown';
-import { copyTextSafe } from '../utils/clipboard';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 
 const WELCOME_PROMPT_CARDS = [
   {
@@ -54,7 +54,7 @@ export default function AiChatPage({
   onWakeBackend,
   chatEndRef
 }) {
-  const [copiedMsgIdx, setCopiedMsgIdx] = useState(null);
+  const { copiedKey: copiedMsgIdx, copy } = useCopyFeedback();
   const textareaRef = useRef(null);
 
   useEffect(() => {
@@ -64,13 +64,7 @@ export default function AiChatPage({
     el.style.height = `${Math.min(220, Math.max(76, el.scrollHeight))}px`;
   }, [chatQuery]);
 
-  const handleCopyReply = async (text, idx) => {
-    const ok = await copyTextSafe(text);
-    if (ok) {
-      setCopiedMsgIdx(idx);
-      setTimeout(() => setCopiedMsgIdx(null), 2000);
-    }
-  };
+  const handleCopyReply = (text, idx) => copy(text, idx);
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {

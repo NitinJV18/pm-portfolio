@@ -156,6 +156,8 @@
   color: var(--text-secondary);
   line-height: 1.5;
   margin-top: 0.22rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Keyboard Skip-to-Content Link */

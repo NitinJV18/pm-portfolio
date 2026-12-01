@@ -140,6 +140,7 @@ export default function ProjectsPage({
                     src={study.visual.coverSrc || study.visual.src}
                     alt={study.visual.alt}
                     loading="lazy"
+                    decoding="async"
                   />
                   <span className="badge project-card-badge">{study.category}</span>
                   {study.artifacts?.[0]?.src ? (

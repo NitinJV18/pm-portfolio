@@ -8,6 +8,7 @@ export default function Header({
   navItems,
   activePage,
   navigateTo,
+  onPrefetchPage,
   theme,
   onToggleTheme,
   serverStatus,
@@ -51,6 +52,8 @@ export default function Header({
                   type="button"
                   key={item.id}
                   onClick={() => navigateTo(item.id)}
+                  onMouseEnter={() => onPrefetchPage?.(item.id)}
+                  onFocus={() => onPrefetchPage?.(item.id)}
                   aria-current={activePage === item.id ? 'page' : undefined}
                   className={`nav-tab header-nav-tab ${activePage === item.id ? 'active' : ''}`}
                 >
@@ -65,6 +68,8 @@ export default function Header({
           <button
             type="button"
             onClick={() => navigateTo('ai-assistant')}
+            onMouseEnter={() => onPrefetchPage?.('ai-assistant')}
+            onFocus={() => onPrefetchPage?.('ai-assistant')}
             aria-current={activePage === 'ai-assistant' ? 'page' : undefined}
             className={`header-ai-cta ${activePage === 'ai-assistant' ? 'active' : ''}`}
           >

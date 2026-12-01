@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
 import LinkedInLogo from './LinkedInLogo';
-import { copyTextSafe } from '../utils/clipboard';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 
 function formatCredentialId(value) {
   if (!value) return '';
@@ -20,16 +20,10 @@ function formatCredentialId(value) {
 }
 
 export default function CredentialsPage() {
-  const [copiedId, setCopiedId] = useState(null);
+  const { copiedKey: copiedId, copy } = useCopyFeedback();
   const [expandedCertId, setExpandedCertId] = useState(null);
 
-  const handleCopyId = async (value) => {
-    const ok = await copyTextSafe(value);
-    if (ok) {
-      setCopiedId(value);
-      setTimeout(() => setCopiedId(null), 2000);
-    }
-  };
+  const handleCopyId = (value) => copy(value, value);
 
   return (
     <div key="certifications" className="stack-lg page-transition">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ChevronRight,
   Sparkles,
@@ -23,22 +23,17 @@ import {
 } from '../data/portfolioData';
 import JourneyTimeline from './JourneyTimeline';
 import LinkedInLogo from './LinkedInLogo';
-import { copyTextSafe } from '../utils/clipboard';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 
 export default function OverviewPage({
   navigateTo,
   serverStatus,
   onAskAboutStory
 }) {
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const { copiedKey, copy } = useCopyFeedback();
+  const copiedEmail = copiedKey === 'email';
 
-  const handleCopyEmail = async () => {
-    const ok = await copyTextSafe(PROFILE.emailPrimary);
-    if (ok) {
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    }
-  };
+  const handleCopyEmail = () => copy(PROFILE.emailPrimary, 'email');
   return (
     <div key="overview" className="stack-lg page-transition">
       {/* Clean Two-Column Personal Bio Hero */}

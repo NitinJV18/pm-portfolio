@@ -15,7 +15,7 @@ import {
   Code2
 } from 'lucide-react';
 import { PROFILE, CASE_STUDIES } from '../data/portfolioData';
-import { copyTextSafe } from '../utils/clipboard';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 
 const CaseStudyDiagram = lazy(() => import('./CaseStudyDiagram'));
 
@@ -37,7 +37,8 @@ export default function CaseStudyModal({
   onClose,
   onAskAi
 }) {
-  const [copiedLink, setCopiedLink] = useState(false);
+  const { copiedKey, copy, clearCopied } = useCopyFeedback();
+  const copiedLink = copiedKey === study.id;
   const [zoomedContent, setZoomedContent] = useState(null);
   const modalWindowRef = useRef(null);
   const lightboxRef = useRef(null);
@@ -55,7 +56,7 @@ export default function CaseStudyModal({
   const navigateStudy = (targetStudy) => {
     if (!onSelectStudy || !targetStudy) return;
     setZoomedContent(null);
-    setCopiedLink(false);
+    clearCopied();
     onSelectStudy(targetStudy, 'summary');
   };
 
@@ -116,12 +117,12 @@ export default function CaseStudyModal({
         if (e.key === 'ArrowLeft' && prevStudy) {
           e.preventDefault();
           setZoomedContent(null);
-          setCopiedLink(false);
+          clearCopied();
           onSelectStudy(prevStudy, 'summary');
         } else if (e.key === 'ArrowRight' && nextStudy) {
           e.preventDefault();
           setZoomedContent(null);
-          setCopiedLink(false);
+          clearCopied();
           onSelectStudy(nextStudy, 'summary');
         }
       }
@@ -129,15 +130,11 @@ export default function CaseStudyModal({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeZoom, onClose, onSelectStudy, prevStudy, nextStudy]);
+  }, [activeZoom, onClose, onSelectStudy, prevStudy, nextStudy, clearCopied]);
 
-  const handleCopyShareLink = async () => {
+  const handleCopyShareLink = () => {
     const url = `${window.location.origin}${window.location.pathname}#projects/${study.id}`;
-    const ok = await copyTextSafe(url);
-    if (ok) {
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2000);
-    }
+    copy(url, study.id);
   };
 
   return (
@@ -240,7 +237,7 @@ export default function CaseStudyModal({
                     }
                     aria-label={`Expand visual full screen: ${study.visual.alt}`}
                   >
-                    <img src={study.visual.src} alt={study.visual.alt} loading="lazy" />
+                    <img src={study.visual.src} alt={study.visual.alt} loading="lazy" decoding="async" />
                     <span className="modal-visual-zoom-pill" aria-hidden="true">
                       <Maximize2 size={13} />
                       <span>Click to expand</span>
@@ -459,7 +456,7 @@ export default function CaseStudyModal({
         </div>
 
         <div className="modal-footer">
-          <div className="text-muted" style={{ fontSize: '0.82rem' }}>
+          <div className="modal-footer-author text-muted" style={{ fontSize: '0.82rem' }}>
             Authored by <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong>
           </div>
           <div className="btn-row">
