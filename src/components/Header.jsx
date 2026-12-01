@@ -1,0 +1,91 @@
+import React from 'react';
+import { Moon, Sun, Sparkles } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+
+const FAVICON_SRC = `${import.meta.env.BASE_URL}favicon.svg`;
+
+export default function Header({
+  navItems,
+  activePage,
+  navigateTo,
+  theme,
+  onToggleTheme,
+  serverStatus,
+  scrollProgress
+}) {
+  return (
+    <header className="site-header">
+      <div
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
+      <div className="container header-inner">
+        <div
+          className="brand"
+          role="button"
+          tabIndex={0}
+          aria-label="Go to Overview"
+          onClick={() => navigateTo('overview')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              navigateTo('overview');
+            }
+          }}
+        >
+          <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
+          <div className="brand-text">
+            <div className="brand-name">{PROFILE.shortName}</div>
+            <div className="brand-role">MEM Student @ NC State • CSPO®</div>
+          </div>
+        </div>
+
+        <nav className="nav-bar header-nav" aria-label="Primary navigation">
+          {navItems
+            .filter((item) => !item.isAi)
+            .map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  type="button"
+                  key={item.id}
+                  onClick={() => navigateTo(item.id)}
+                  className={`nav-tab header-nav-tab ${activePage === item.id ? 'active' : ''}`}
+                >
+                  <Icon size={15} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+        </nav>
+
+        <div className="header-actions">
+          <button
+            type="button"
+            onClick={() => navigateTo('ai-assistant')}
+            className={`header-ai-cta ${activePage === 'ai-assistant' ? 'active' : ''}`}
+          >
+            <Sparkles size={15} />
+            <span className="header-ai-label-full">Ask My AI</span>
+            <span className="header-ai-label-short">Ask AI</span>
+            <span
+              className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="theme-btn header-theme-btn"
+            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+            aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+          >
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

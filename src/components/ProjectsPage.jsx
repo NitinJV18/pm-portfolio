@@ -1,0 +1,125 @@
+import React, { useMemo } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { CASE_STUDIES } from '../data/portfolioData';
+
+const CATEGORIES = [
+  'All',
+  'Technical & AI Builds',
+  'Product & GTM Strategy',
+  'Systems, PLM & Supply Chain'
+];
+
+export default function ProjectsPage({
+  selectedCategory,
+  onSelectCategory,
+  onOpenCaseStudy
+}) {
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === 'All') return CASE_STUDIES;
+    return CASE_STUDIES.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory]);
+
+  return (
+    <div key="projects" className="stack-lg page-transition">
+      <div className="page-header">
+        <div>
+          <span className="eyebrow">Complete Portfolio Directory</span>
+          <h1 className="page-title">
+            Product Builds, AI Pipelines &amp; Strategic Case Studies ({filteredProjects.length})
+          </h1>
+          <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
+            Select any project card to review the executive summary, solution architecture, go-to-market plan, and financial model.
+          </p>
+        </div>
+
+        <div className="btn-row filter-bar" style={{ gap: '0.4rem' }}>
+          {CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              key={cat}
+              onClick={() => onSelectCategory(cat)}
+              className={`nav-tab ${selectedCategory === cat ? 'active' : ''}`}
+              style={{ border: '1px solid var(--border-color)' }}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div key={selectedCategory} className="grid-2 stagger-grid">
+        {filteredProjects.map((study) => (
+          <article
+            key={study.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`Open case study: ${study.title}`}
+            onClick={() => onOpenCaseStudy(study)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onOpenCaseStudy(study);
+              }
+            }}
+            className="card card-interactive project-card"
+          >
+            {study.visual && (
+              <div className="project-card-cover">
+                <img
+                  src={study.visual.coverSrc || study.visual.src}
+                  alt={study.visual.alt}
+                  loading="lazy"
+                />
+                <span className="badge project-card-badge">{study.category}</span>
+              </div>
+            )}
+
+            <div className="project-card-body">
+              <div className="stack-md">
+                <div className="flex-between">
+                  <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                    {study.organization}
+                  </span>
+                  <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                    {study.date}
+                  </span>
+                </div>
+
+                <div>
+                  <h2 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.32 }}>{study.title}</h2>
+                  <p className="text-muted" style={{ fontSize: '0.86rem', marginTop: '0.28rem', lineHeight: 1.5 }}>
+                    {study.subtitle}
+                  </p>
+                </div>
+
+                <p className="text-secondary line-clamp-3" style={{ fontSize: '0.91rem', lineHeight: 1.62 }}>
+                  {study.summary}
+                </p>
+
+                <div className="stats-grid">
+                  {study.heroStats.map((st, i) => (
+                    <div key={i} className="subcard" style={{ padding: '0.7rem 0.8rem' }}>
+                      <div className="text-muted" style={{ fontSize: '0.72rem' }}>{st.label}</div>
+                      <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: '0.2rem' }}>
+                        {st.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="divider-top flex-between" style={{ fontSize: '0.84rem', gap: '0.75rem', marginTop: '1.25rem' }}>
+                <span className="text-muted" style={{ minWidth: 0 }}>
+                  Role: <strong style={{ color: 'var(--text-main)' }}>{study.role}</strong>
+                </span>
+                <span className="text-accent" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
+                  Open Case Study <ChevronRight size={15} className="icon-shift" />
+                </span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}

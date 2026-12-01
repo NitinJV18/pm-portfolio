@@ -1,0 +1,284 @@
+import React, { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import {
+  X,
+  AlertTriangle,
+  CheckCircle2,
+  Sparkles,
+  Check,
+  Link2,
+  ExternalLink
+} from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+import { copyTextSafe } from '../utils/clipboard';
+
+const CaseStudyDiagram = lazy(() => import('./CaseStudyDiagram'));
+
+const MODAL_TABS = [
+  { id: 'summary', label: '1. Overview & Problem' },
+  { id: 'architecture', label: '2. Solution & Architecture' },
+  { id: 'gtm', label: '3. GTM & Governance' },
+  { id: 'financials', label: '4. Metrics & Financials' }
+];
+
+export default function CaseStudyModal({
+  study,
+  modalTab,
+  onTabChange,
+  onClose,
+  onAskAi
+}) {
+  const [copiedLink, setCopiedLink] = useState(false);
+  const closeBtnRef = useRef(null);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
+    };
+  }, [onClose]);
+
+  const handleCopyShareLink = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#projects/${study.id}`;
+    const ok = await copyTextSafe(url);
+    if (ok) {
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    }
+  };
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div
+        className="modal-window"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-study-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="modal-header">
+          <div className="stack-sm">
+            <div className="btn-row">
+              <span className="badge">{study.category}</span>
+              <span className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
+                {study.organization} • {study.date}
+              </span>
+            </div>
+            <h2 id="case-study-modal-title" style={{ fontSize: '1.35rem', fontWeight: 700 }}>
+              {study.title}
+            </h2>
+            <p className="text-muted" style={{ fontSize: '0.88rem' }}>{study.subtitle}</p>
+          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={onClose}
+            className="theme-btn"
+            aria-label="Close case study modal"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="modal-tabs" role="tablist" aria-label="Case study sections">
+          {MODAL_TABS.map((t) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={modalTab === t.id}
+              key={t.id}
+              onClick={() => onTabChange(t.id)}
+              className={`nav-tab modal-tab-btn ${modalTab === t.id ? 'active' : ''}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="modal-body stack-md">
+          <div className="grid-4">
+            {study.heroStats.map((st, i) => (
+              <div key={i} className="subcard">
+                <div className="text-muted" style={{ fontSize: '0.7rem' }}>{st.label}</div>
+                <div className="font-mono" style={{ fontSize: '0.9rem', fontWeight: 700, marginTop: '0.2rem' }}>
+                  {st.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {modalTab === 'summary' && (
+            <div key="summary" className="stack-md modal-tab-panel">
+              {study.visual && (
+                <figure className={`modal-visual ${study.visual.contain ? 'modal-visual-contain' : ''}`}>
+                  <img src={study.visual.src} alt={study.visual.alt} loading="lazy" />
+                  {study.visual.caption && (
+                    <figcaption>{study.visual.caption}</figcaption>
+                  )}
+                </figure>
+              )}
+
+              <div className="subcard stack-sm">
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>Executive Summary</h3>
+                <p className="text-secondary" style={{ fontSize: '0.94rem', lineHeight: 1.68 }}>
+                  {study.summary}
+                </p>
+              </div>
+
+              <div className="stack-sm">
+                <h3 className="section-title" style={{ fontSize: '1.05rem' }}>
+                  <AlertTriangle size={17} className="text-accent" /> Problem Statement &amp; Structural Constraints
+                </h3>
+                {study.problem.map((prob, idx) => (
+                  <div key={idx} className="subcard" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>
+                    <strong className="font-mono text-accent">0{idx + 1}. </strong>
+                    <span className="text-secondary">{prob}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="stack-sm">
+                <h3 className="section-title" style={{ fontSize: '1.05rem' }}>
+                  <CheckCircle2 size={17} className="text-accent" /> Key Product &amp; Program Takeaways
+                </h3>
+                <div className={study.takeaways.length === 2 ? 'grid-2' : 'grid-3'}>
+                  {study.takeaways.map((tk, idx) => (
+                    <div key={idx} className="subcard" style={{ fontSize: '0.88rem', lineHeight: 1.6 }}>
+                      {tk}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {modalTab === 'architecture' && (
+            <div key="architecture" className="stack-md modal-tab-panel">
+              <Suspense fallback={<div className="subcard text-muted">Loading architecture diagram...</div>}>
+                <CaseStudyDiagram studyId={study.id} />
+              </Suspense>
+              <div className="grid-2">
+                {study.solutionPillars.map((pillar, idx) => (
+                  <div key={idx} className="subcard stack-sm">
+                    <span className="eyebrow">Pillar 0{idx + 1}</span>
+                    <h4 style={{ fontSize: '1.02rem', fontWeight: 700 }}>{pillar.name}</h4>
+                    <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>
+                      {pillar.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {modalTab === 'gtm' && (
+            <div key="gtm" className="stack-md modal-tab-panel">
+              <div className="subcard stack-sm">
+                <span className="eyebrow">Core Execution Thesis</span>
+                <h3 style={{ fontSize: '1.12rem', fontWeight: 700 }}>{study.gtmStrategy.headline}</h3>
+                <p className="text-secondary" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>
+                  {study.gtmStrategy.metrics}
+                </p>
+              </div>
+
+              <div className="stack-sm">
+                {study.gtmStrategy.channels.map((ch, idx) => (
+                  <div key={idx} className="subcard stack-sm">
+                    <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{ch.channel}</div>
+                    <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>
+                      {ch.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {modalTab === 'financials' && (
+            <div key="financials" className="stack-md modal-tab-panel">
+              <div className="table-wrapper">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      {study.financials.headers.map((h, i) => (
+                        <th key={i}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {study.financials.rows.map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={cIdx === 0 ? '' : 'font-mono'}
+                            style={cIdx === 0 ? { fontWeight: 700, color: 'var(--text-main)' } : {}}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="subcard" style={{ fontSize: '0.88rem', lineHeight: 1.6 }}>
+                <strong className="text-accent">Executive Model Note: </strong>
+                <span className="text-secondary">{study.financials.note}</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="modal-footer">
+          <div className="text-muted" style={{ fontSize: '0.82rem' }}>
+            Authored by <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong>
+          </div>
+          <div className="btn-row">
+            <button
+              type="button"
+              onClick={() =>
+                onAskAi(
+                  `Walk me through Nitin's specific role, key decisions, and headline metrics in the "${study.title}" case study.`
+                )
+              }
+              className="btn btn-ai"
+            >
+              <Sparkles size={14} />
+              Ask AI About This Project
+            </button>
+            <button type="button" onClick={handleCopyShareLink} className="btn btn-outline">
+              {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
+              {copiedLink ? 'Link Copied' : 'Copy Share Link'}
+            </button>
+            {study.liveUrl && (
+              <a
+                href={study.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                Open Live Project Link <ExternalLink size={14} />
+              </a>
+            )}
+            <button type="button" onClick={onClose} className="btn btn-secondary">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
