@@ -15,18 +15,11 @@ export default function ProjectsPage({
   onOpenCaseStudy
 }) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [onlyWithPdf, setOnlyWithPdf] = useState(false);
-
-  const pdfCount = useMemo(
-    () => CASE_STUDIES.filter((p) => p.artifacts?.length > 0).length,
-    []
-  );
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return CASE_STUDIES.filter((p) => {
       if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
-      if (onlyWithPdf && !(p.artifacts?.length > 0)) return false;
       if (!q) return true;
       const haystack = [
         p.title,
@@ -43,13 +36,12 @@ export default function ProjectsPage({
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [selectedCategory, onlyWithPdf, searchQuery]);
+  }, [selectedCategory, searchQuery]);
 
-  const hasActiveFilters = selectedCategory !== 'All' || onlyWithPdf || Boolean(searchQuery.trim());
+  const hasActiveFilters = selectedCategory !== 'All' || Boolean(searchQuery.trim());
 
   const resetFilters = () => {
     onSelectCategory('All');
-    setOnlyWithPdf(false);
     setSearchQuery('');
   };
 
@@ -101,16 +93,6 @@ export default function ProjectsPage({
                 {cat}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => setOnlyWithPdf((prev) => !prev)}
-              aria-pressed={onlyWithPdf}
-              className={`nav-tab ${onlyWithPdf ? 'active' : ''}`}
-              style={{ border: '1px solid var(--border-color)' }}
-            >
-              <FileText size={13} />
-              <span>PDF Reports ({pdfCount})</span>
-            </button>
           </div>
         </div>
       </div>
@@ -128,7 +110,7 @@ export default function ProjectsPage({
           )}
         </div>
       ) : (
-        <div key={`${selectedCategory}-${onlyWithPdf}`} className="grid-2 stagger-grid">
+        <div key={selectedCategory} className="grid-2 stagger-grid">
           {filteredProjects.map((study) => (
             <article
               key={study.id}
