@@ -287,7 +287,7 @@ export default function JourneyTimeline({
             viewBox="0 0 1000 292"
             className="gitgraph-svg"
             role="img"
-            aria-label="Horizontal git-branch timeline of Nitin Vedanand's education, work experience, and leadership from 2019 to 2027"
+            aria-label="Horizontal git-branch timeline of Nitin Jeremiah Vedanand's education, work experience, and leadership from 2019 to 2027"
           >
             {/* Subtle Year Gridlines & Labels */}
             {AXIS_YEARS.map((yr) => {

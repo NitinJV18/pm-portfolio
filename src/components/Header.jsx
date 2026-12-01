@@ -36,7 +36,7 @@ export default function Header({
         >
           <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
           <div className="brand-text">
-            <div className="brand-name">{PROFILE.shortName}</div>
+            <div className="brand-name">{PROFILE.name}</div>
             <div className="brand-role">MEM Student @ NC State • CSPO®</div>
           </div>
         </div>

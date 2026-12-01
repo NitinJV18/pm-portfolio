@@ -40,7 +40,7 @@ export default function OverviewPage({
             </div>
 
             <h1 className="hero-title hero-title-compact">
-              Hi, I’m {PROFILE.shortName}.{' '}
+              Hi, I’m {PROFILE.name}.{' '}
               <span className="hero-highlight">{PROFILE.tagline}</span>
             </h1>
 
