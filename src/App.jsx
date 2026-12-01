@@ -18,7 +18,9 @@ const AiChatPage = lazy(() => import('./components/AiChatPage'));
 const CaseStudyModal = lazy(() => import('./components/CaseStudyModal'));
 
 const CURRENT_YEAR = new Date().getFullYear();
-const AI_BACKEND_BASE = 'https://pm-portfolio-backend-1qdk.onrender.com';
+const AI_BACKEND_BASE = (
+  import.meta.env.VITE_AI_BACKEND_URL || 'https://pm-portfolio-backend-1qdk.onrender.com'
+).replace(/\/+$/, '');
 const CHAT_STORAGE_KEY = 'nv-portfolio-chat-v1';
 const VALID_PAGES = new Set(['overview', 'experience', 'projects', 'certifications', 'ai-assistant']);
 

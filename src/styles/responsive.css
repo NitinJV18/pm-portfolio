@@ -1,0 +1,514 @@
+/* ==================== RESPONSIVE BREAKPOINTS (TABLET, PHONE & TOUCH) ==================== */
+
+/* Hide horizontal scrollbars gracefully on swipeable bars */
+.nav-bar,
+.modal-tabs,
+.filter-bar,
+.chat-suggestions {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nav-bar::-webkit-scrollbar,
+.modal-tabs::-webkit-scrollbar,
+.filter-bar::-webkit-scrollbar,
+.chat-suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tablets & Small Laptops (768px – 1079px): crisp 2-row sticky header */
+@media (max-width: 1079px) and (min-width: 768px) {
+  .header-inner {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem 1rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+  .brand {
+    order: 1;
+  }
+  .header-actions {
+    order: 2;
+  }
+  .nav-bar {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .header-nav-tab {
+    flex: 1;
+    justify-content: center;
+  }
+  .chat-container {
+    height: calc(100dvh - 6.85rem);
+  }
+}
+
+/* Mobile Phones (< 768px): sleek single-row header + native bottom tab bar */
+@media (max-width: 767px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .main-content:not(.main-content-fullscreen) {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .stack-lg {
+    gap: 1.75rem;
+  }
+
+  .header-inner {
+    min-height: 3.6rem;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .brand {
+    gap: 0.55rem;
+  }
+
+  .brand-logo {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.55rem;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+  }
+
+  .brand-role,
+  .nav-bar,
+  .ai-fab {
+    display: none;
+  }
+
+  .header-ai-label-full {
+    display: none;
+  }
+
+  .header-ai-label-short {
+    display: inline;
+  }
+
+  .header-ai-cta {
+    padding: 0.46rem 0.78rem;
+    font-size: 0.78rem;
+    gap: 0.35rem;
+  }
+
+  .header-theme-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Fixed Mobile Bottom Navigation (Solid & Crisp) */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 46;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.15rem;
+    padding: 0.45rem 0.35rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    background-color: var(--bg-header);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    min-height: 48px;
+    padding: 0.35rem 0.2rem;
+    border: none;
+    border-radius: 0.65rem;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mobile-nav-item.active {
+    color: var(--primary-text);
+    background-color: var(--primary-soft);
+  }
+
+  .mobile-nav-item-ai {
+    color: var(--primary-text);
+    background-color: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+  }
+
+  .mobile-nav-item-ai.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .mobile-nav-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-ai-dot {
+    position: absolute;
+    top: -2px;
+    right: -5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: #10b981;
+    border: 1.5px solid var(--bg-surface);
+  }
+
+  .mobile-nav-item-ai.active .mobile-ai-dot {
+    background-color: #6ee7b7;
+    border-color: var(--primary);
+  }
+
+  .mobile-nav-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  /* Cards, Typography & Hero Actions */
+  .card {
+    padding: 1.15rem;
+    border-radius: 1rem;
+  }
+
+  .hero-compact {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .hero-bio-panel {
+    padding: 0.95rem 1rem;
+  }
+
+  .project-card-cover {
+    height: 160px;
+  }
+
+  .modal-visual img {
+    max-height: 185px;
+  }
+
+  .subcard {
+    padding: 0.85rem;
+  }
+
+  .section-title {
+    font-size: 1.15rem;
+  }
+
+  .page-title {
+    font-size: clamp(1.45rem, 6vw, 1.95rem);
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.68rem 0.85rem;
+    min-height: 44px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .meta-strip {
+    gap: 0.65rem 1rem;
+    font-size: 0.78rem;
+  }
+
+  /* Swipeable Category Filter Bar */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 0.15rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar .nav-tab {
+    flex-shrink: 0;
+    min-height: 38px;
+  }
+
+  /* Mobile Full-Screen Chat Optimization (prevents iOS auto-zoom & fits viewport cleanly) */
+  .chat-container {
+    height: calc(100dvh - 3.65rem - 4.1rem - env(safe-area-inset-bottom, 0px));
+    min-height: 0;
+  }
+
+  .chat-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .chat-messages {
+    padding: 1rem;
+  }
+
+  .chat-messages-inner {
+    gap: 1rem;
+  }
+
+  .chat-avatar {
+    width: 1.8rem;
+    height: 1.8rem;
+    font-size: 0.66rem;
+  }
+
+  .chat-bubble {
+    max-width: 92%;
+    padding: 0.9rem 1.05rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .chat-composer-inner {
+    padding: 0.65rem 1rem 0.85rem;
+    gap: 0.55rem;
+  }
+
+  .chat-suggestions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chat-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .chat-welcome {
+    padding: 0.75rem 0 0.5rem;
+  }
+
+  .chat-welcome-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .chat-header-sub,
+  .chat-composer-hint {
+    display: none;
+  }
+
+  .chat-composer-textarea {
+    font-size: 16px;
+    min-height: 54px;
+    max-height: 140px;
+    resize: none;
+    padding: 0.75rem 0.9rem 0.35rem;
+  }
+
+  .chat-composer-bar {
+    justify-content: flex-end;
+    padding: 0.35rem 0.65rem 0.6rem;
+  }
+
+  /* Bottom-Sheet Style Case Study Modal on Phones */
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-window {
+    max-height: 92dvh;
+    border-radius: 1.25rem 1.25rem 0 0;
+    border-bottom: none;
+    animation: sheetSlideUp 0.3s var(--ease-spring) both;
+  }
+
+  .projects-controls {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.55rem;
+    gap: 0.55rem;
+  }
+
+  .projects-filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .projects-search-wrap,
+  .projects-search-wrap:focus-within {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .modal-header {
+    padding: 1rem 1.1rem;
+  }
+
+  .modal-counter {
+    display: none;
+  }
+
+  .lightbox-backdrop {
+    padding: 0.6rem;
+  }
+
+  .modal-tabs {
+    display: flex;
+    overflow-x: auto;
+    padding: 0.55rem 1rem;
+    gap: 0.4rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-tabs .nav-tab {
+    flex-shrink: 0;
+    font-size: 0.76rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .modal-body {
+    padding: 1rem 1.1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-footer {
+    padding: 0.85rem 1.1rem calc(0.95rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .table-wrapper {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table {
+    min-width: 540px;
+    font-size: 0.78rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.65rem 0.75rem;
+  }
+
+  /* Mobile Footer (leaves room above bottom nav) */
+  .site-footer {
+    padding: 1.5rem 1rem calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    margin-top: 1.5rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .footer-sep {
+    display: none;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+}
+
+/* Very Small Phones (< 420px) */
+@media (max-width: 419px) {
+  .hero-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-avatar {
+    display: none;
+  }
+
+  .chat-bubble {
+    max-width: 96%;
+  }
+
+  .mobile-nav-label {
+    font-size: 0.6rem;
+  }
+}
+
+/* Prevent sticky hover lift on touchscreens */
+@media (hover: none) {
+  .card-interactive:hover,
+  .header-ai-cta:hover,
+  .btn-ai:hover,
+  .ai-fab:hover,
+  .brand:hover .brand-logo {
+    transform: none;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean Print Stylesheet (for printing Experience / Bio or saving to PDF) */
+@media print {
+  .site-header,
+  .mobile-bottom-nav,
+  .ai-fab,
+  .scroll-progress,
+  .btn {
+    display: none !important;
+  }
+
+  .app-shell,
+  body,
+  .card,
+  .subcard {
+    background: #ffffff !important;
+    color: #0b1220 !important;
+    box-shadow: none !important;
+  }
+
+  .app-shell::before,
+  .app-shell::after {
+    display: none !important;
+  }
+
+  .main-content {
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,348 @@
+/* ==================== HORIZONTAL TIME-PERIOD GANTT TIMELINE ==================== */
+.gantt-shell {
+  padding: 1.65rem 1.85rem;
+}
+
+.gantt-active-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.gantt-active-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.gantt-active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.gantt-active-chip:hover,
+.gantt-active-chip.is-selected {
+  border-color: var(--primary);
+  color: var(--text-main);
+  background-color: var(--primary-soft);
+}
+
+.htimeline-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.htimeline-swatch.track-experience {
+  background-color: #14b8a6;
+}
+
+.htimeline-swatch.track-education {
+  background-color: #38bdf8;
+}
+
+.htimeline-swatch.track-leadership {
+  background-color: #f59e0b;
+}
+
+/* Horizontal Git-Branch SVG Timeline */
+.gitgraph-scroll {
+  overflow-x: auto;
+  border-radius: 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  padding: 0.85rem 0.75rem 0.6rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gitgraph-svg {
+  display: block;
+  width: 100%;
+  min-width: 780px;
+  height: auto;
+  overflow: visible;
+}
+
+.gitgraph-gridline {
+  stroke: var(--border-color);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.gitgraph-year {
+  fill: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gitgraph-lane-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.gitgraph-lane-tag.track-education {
+  fill: #38bdf8;
+}
+
+.gitgraph-lane-tag.track-experience {
+  fill: #14b8a6;
+}
+
+.gitgraph-lane-tag.track-leadership {
+  fill: #f59e0b;
+}
+
+.gitgraph-trunk {
+  stroke: var(--border-color);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.gitgraph-trunk-future {
+  stroke: var(--border-color);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 5;
+  opacity: 0.4;
+}
+
+.gitgraph-today-line {
+  stroke: #10b981;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+}
+
+.gitgraph-today-text {
+  fill: #022c22;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.gitgraph-branch {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.22s ease, filter 0.2s ease;
+}
+
+.gitgraph-branch:hover {
+  filter: brightness(1.12);
+}
+
+.gitgraph-branch.is-dimmed {
+  opacity: 0.22;
+}
+
+.gitgraph-branch.is-dimmed:hover {
+  opacity: 0.55;
+}
+
+.gitgraph-label {
+  fill: var(--text-secondary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  user-select: none;
+  transition: fill 0.18s ease;
+}
+
+.gitgraph-label.is-selected {
+  fill: var(--text-main);
+  font-weight: 700;
+}
+
+.gitgraph-head-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: headPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes headPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.08;
+  }
+}
+
+.gantt-status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.app-shell:not(.dark-theme) .gantt-status-live {
+  color: #047857;
+}
+
+.htimeline-spotlight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.45rem 1.65rem;
+  border-left: 3.5px solid #14b8a6;
+}
+
+.htimeline-spotlight.track-education {
+  border-left-color: #38bdf8;
+}
+
+.htimeline-spotlight.track-leadership {
+  border-left-color: #f59e0b;
+}
+
+.htimeline-track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background-color: rgba(20, 184, 166, 0.14);
+  color: #5eead4;
+  border: 1px solid rgba(45, 212, 191, 0.3);
+}
+
+.app-shell:not(.dark-theme) .htimeline-track-pill {
+  color: #0f766e;
+}
+
+.htimeline-track-pill.track-education {
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.app-shell:not(.dark-theme) .htimeline-track-pill.track-education {
+  color: #0369a1;
+}
+
+.htimeline-track-pill.track-leadership {
+  background-color: var(--amber-soft);
+  color: var(--amber-text);
+  border-color: var(--amber-border);
+}
+
+.timeline-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main);
+}
+
+.timeline-story {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  max-width: 76ch;
+}
+
+.timeline-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+@media (max-width: 767px) {
+  .gantt-shell {
+    padding: 1.15rem;
+  }
+  .htimeline-spotlight {
+    padding: 1.15rem;
+  }
+  .timeline-title {
+    font-size: 1.04rem;
+  }
+  .timeline-story {
+    font-size: 0.9rem;
+  }
+}
+
+.chat-send-btn {
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  font-size: 0.92rem;
+}
+
+.chat-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.chat-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.chat-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  animation: chatBounce 1.2s infinite ease-in-out;
+}
+
+.chat-typing-dots span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.chat-typing-dots span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes chatBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}

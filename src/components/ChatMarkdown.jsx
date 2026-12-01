@@ -1,7 +1,7 @@
 import React from 'react';
 
 const INLINE_TOKEN_RE =
-  /(\*\*[^*]+?\*\*|__[^_]+?__|`[^`]+?`|\[[^\]]+?\]\((?:https?:\/\/|mailto:)[^)\s]+?\)|\*[^\s*](?:[^*\n]*[^\s*])?\*)/g;
+  /(\*\*[^*]+?\*\*|__[^_]+?__|`[^`]+?`|\[[^\]]+?\]\((?:https?:\/\/|mailto:|#projects\/)[^)\s]+?\)|\*[^\s*](?:[^*\n]*[^\s*])?\*)/g;
 
 function renderInline(text, keyPrefix) {
   const parts = text.split(INLINE_TOKEN_RE);
@@ -33,13 +33,14 @@ function renderInline(text, keyPrefix) {
       const splitIdx = part.indexOf('](');
       const label = part.slice(1, splitIdx);
       const href = part.slice(splitIdx + 2, -1);
+      const isInternal = href.startsWith('#projects/');
       return (
         <a
           key={key}
           href={href}
-          target="_blank"
-          rel="noreferrer"
-          className="chat-md-link"
+          target={isInternal ? undefined : '_blank'}
+          rel={isInternal ? undefined : 'noreferrer'}
+          className={`chat-md-link ${isInternal ? 'chat-md-internal-link' : ''}`}
         >
           {label}
         </a>
@@ -52,6 +53,18 @@ function renderInline(text, keyPrefix) {
 
     return <React.Fragment key={key}>{part}</React.Fragment>;
   });
+}
+
+function parseTableRow(line) {
+  return line
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+}
+
+function isTableSeparator(line) {
+  return /^\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/.test(line);
 }
 
 function normalizeMarkdown(rawText) {
@@ -129,6 +142,42 @@ export default function ChatMarkdown({ content }) {
       continue;
     }
 
+    // Markdown pipe table (header row + separator row + body rows)
+    if (
+      trimmed.includes('|') &&
+      i + 1 < lines.length &&
+      isTableSeparator(lines[i + 1].trim())
+    ) {
+      const headers = parseTableRow(trimmed);
+      i += 2;
+      const rows = [];
+      while (i < lines.length) {
+        const rowLine = lines[i].trim();
+        if (!rowLine || !rowLine.includes('|')) break;
+        rows.push(parseTableRow(rowLine));
+        i += 1;
+      }
+      blocks.push({ type: 'table', headers, rows });
+      continue;
+    }
+
+    // Blockquote (> ...)
+    if (/^>\s?/.test(trimmed)) {
+      const quoteLines = [];
+      while (i < lines.length) {
+        const qLine = lines[i].trim();
+        const match = qLine.match(/^>\s?(.*)$/);
+        if (match) {
+          quoteLines.push(match[1]);
+          i += 1;
+        } else {
+          break;
+        }
+      }
+      blocks.push({ type: 'quote', text: quoteLines.join(' ') });
+      continue;
+    }
+
     // Paragraph (collect consecutive plain lines)
     const paraLines = [];
     while (i < lines.length) {
@@ -137,7 +186,9 @@ export default function ChatMarkdown({ content }) {
         !line ||
         /^(#{1,3})\s+/.test(line) ||
         /^(?:[-*•])\s+/.test(line) ||
-        /^\d+\.\s+/.test(line)
+        /^\d+\.\s+/.test(line) ||
+        /^>\s?/.test(line) ||
+        (line.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1].trim()))
       ) {
         break;
       }
@@ -155,6 +206,39 @@ export default function ChatMarkdown({ content }) {
             <div key={bIdx} className={`chat-md-heading chat-md-h${block.level}`}>
               {renderInline(block.text, `h-${bIdx}`)}
             </div>
+          );
+        }
+
+        if (block.type === 'table') {
+          return (
+            <div key={bIdx} className="chat-md-table-wrap">
+              <table className="chat-md-table">
+                <thead>
+                  <tr>
+                    {block.headers.map((h, hIdx) => (
+                      <th key={hIdx}>{renderInline(h, `th-${bIdx}-${hIdx}`)}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row, rIdx) => (
+                    <tr key={rIdx}>
+                      {row.map((cell, cIdx) => (
+                        <td key={cIdx}>{renderInline(cell, `td-${bIdx}-${rIdx}-${cIdx}`)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
+        if (block.type === 'quote') {
+          return (
+            <blockquote key={bIdx} className="chat-md-quote">
+              {renderInline(block.text, `q-${bIdx}`)}
+            </blockquote>
           );
         }
 

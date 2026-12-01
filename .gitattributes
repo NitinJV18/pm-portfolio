@@ -1,0 +1,9 @@
+# Normalize line endings across Windows, macOS, Linux, and GitHub Actions
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.ico binary
