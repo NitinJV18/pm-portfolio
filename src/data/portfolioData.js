@@ -971,7 +971,7 @@ export const CERTIFICATIONS = [
   {
     id: 'shelton-interdisciplinary',
     name: 'Thriving in Interdisciplinary Teams Workshop Series',
-    provider: 'Shelton Leadership Center, NC State University',
+    provider: 'Shelton Leadership Center, NC State',
     certId: 'NC State Shelton Leadership Center Graduate',
     issued: 'March 2026',
     validUntil: 'No Expiration',
@@ -979,7 +979,7 @@ export const CERTIFICATIONS = [
     programUrl: 'https://sheltonleadership.ncsu.edu/thriving-in-interdisciplinary-teams-workshop-series/',
     postUrl: 'https://lnkd.in/p/egMFc8hh',
     summary:
-      'Completed a hands-on 4-module values-based leadership series strengthening the interpersonal and communication capabilities that enable cross-functional teams to excel.',
+      'Completed a 4-module values-based leadership series focused on psychological safety, ethical collaboration, and translating technical ideas across disciplines.',
     modules: [
       {
         title: 'Defining My Contributions',
@@ -1000,9 +1000,9 @@ export const CERTIFICATIONS = [
     ],
     skills: [
       'Values-Based Leadership',
-      'Psychological Safety & Culture',
-      'Ethical Cross-Functional Collaboration',
-      'Technical Jargon Translation & Cultural Humility'
+      'Psychological Safety',
+      'Ethical Collaboration',
+      'Stakeholder Translation'
     ]
   },
   {
@@ -1013,7 +1013,14 @@ export const CERTIFICATIONS = [
     issued: 'February 2, 2026',
     validUntil: 'January 2, 2028',
     status: 'Active & Verified',
-    skills: ['Product Backlog Ownership', 'Agile Release Planning', 'Stakeholder Alignment', 'Sprint Velocity & Value Maximization']
+    summary:
+      'Certified in Agile product ownership, prioritizing high-value backlogs, aligning stakeholders around measurable outcomes, and maximizing sprint delivery.',
+    skills: [
+      'Product Backlog Ownership',
+      'Agile Release Planning',
+      'Stakeholder Alignment',
+      'Value Maximization'
+    ]
   },
   {
     id: 'aha-pm',
@@ -1023,12 +1030,19 @@ export const CERTIFICATIONS = [
     issued: '2025',
     validUntil: 'No Expiration',
     status: 'Verified Credential',
-    skills: ['Strategic Roadmapping', 'OKR & Initiative Alignment', 'Idea Prioritization Scoring', 'Cross-Functional Release Governance']
+    summary:
+      'Trained in structured product strategy, connecting company OKRs to scored feature initiatives and managing cross-functional release roadmaps.',
+    skills: [
+      'Strategic Roadmapping',
+      'OKR Alignment',
+      'Prioritization Scoring',
+      'Release Governance'
+    ]
   },
   {
     id: 'em-dual-cert',
-    name: 'Tech Career Skills: Moving from Developer to Engineering Manager',
-    provider: 'HRCI® & SHRM® Dual Accredited',
+    name: 'Moving from Developer to Engineering Manager',
+    provider: 'HRCI® & SHRM® Accredited',
     certIds: [
       { label: 'HRCI®', value: '0932fa6f213f7dd2da936f6613430960c3d8cb3ad1a94d52a80853b33018b429' },
       { label: 'SHRM®', value: '75fa3eb7f992f41007feade198bb25c31fa8e2fb90836cdcc640fe7f3149a319' }
@@ -1036,12 +1050,12 @@ export const CERTIFICATIONS = [
     issued: 'December 11, 2025',
     validUntil: 'No Expiration',
     status: 'Verified Credential',
+    summary:
+      'Dual-accredited leadership credential covering the engineer-to-manager transition, team coaching, performance KPIs, and constructive conflict resolution.',
     skills: [
       'Engineering Leadership',
-      'Technical-to-Manager Transition',
       'Team Coaching & Feedback',
-      'People Operations & Org Design',
-      'Performance & KPI Management',
+      'Performance & KPIs',
       'Conflict Resolution'
     ]
   }

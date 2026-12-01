@@ -6,6 +6,7 @@ import {
   Layers,
   ExternalLink,
   ChevronRight,
+  ChevronDown,
   CheckCircle2,
   AlertTriangle,
   ShieldCheck,
@@ -120,6 +121,7 @@ export default function App() {
   const [activeCaseStudy, setActiveCaseStudy] = useState(() => parseHashRoute().study);
   const [modalTab, setModalTab] = useState('summary');
   const [copiedId, setCopiedId] = useState(null);
+  const [expandedCertId, setExpandedCertId] = useState(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -306,6 +308,14 @@ export default function App() {
     navigator.clipboard.writeText(id);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const formatCredentialId = (value) => {
+    if (!value) return '';
+    if (value.length > 34 && /^[a-f0-9]+$/i.test(value)) {
+      return `${value.slice(0, 12)}...${value.slice(-10)}`;
+    }
+    return value;
   };
 
   const sendChatMessage = async (rawMessage) => {
@@ -1094,89 +1104,133 @@ export default function App() {
             <div className="page-header">
               <div>
                 <span className="eyebrow">Verified Professional Credentials</span>
-                <h1 className="page-title">Certifications & Product Leadership Credentials</h1>
-                <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-                  NC State Shelton Leadership Center, Scrum Alliance CSPO®, Aha! Product Management Professional, and HRCI® / SHRM® dual-accredited Engineering Management credentials.
+                <h1 className="page-title">Certifications &amp; Leadership Credentials</h1>
+                <p className="text-muted" style={{ fontSize: '0.9rem', marginTop: '0.25rem' }}>
+                  Verified credentials spanning product ownership, roadmap strategy, engineering leadership, and interdisciplinary team culture.
                 </p>
               </div>
             </div>
 
-            <div className="grid-2 stagger-grid">
+            <div className="grid-2 cert-grid stagger-grid">
               {CERTIFICATIONS.map((cert) => {
-                const verificationIds = cert.certIds || [{ label: null, value: cert.certId }];
+                const verificationIds = cert.certIds || [{ label: 'Credential ID', value: cert.certId }];
+                const hasModules = Array.isArray(cert.modules) && cert.modules.length > 0;
+                const isExpanded = expandedCertId === cert.id;
                 return (
-                  <div key={cert.id} className="card stack-md" style={{ justifyContent: 'space-between', display: 'flex', flexDirection: 'column' }}>
-                    <div className="stack-md">
-                      <div className="flex-between">
+                  <article key={cert.id} className="card cert-card">
+                    <div className="cert-card-top">
+                      <div className="cert-card-header">
                         <span className="badge">{cert.provider}</span>
-                        <span className="text-accent" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                          <ShieldCheck size={15} /> {cert.status}
+                        <span className="cert-status">
+                          <ShieldCheck size={14} /> {cert.status}
                         </span>
                       </div>
 
-                      <div className="stack-sm" style={{ gap: '0.35rem' }}>
-                        <h2 style={{ fontSize: '1.18rem', fontWeight: 700, lineHeight: 1.32 }}>{cert.name}</h2>
-                        {cert.summary && (
-                          <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.6 }}>
-                            {cert.summary}
-                          </p>
-                        )}
+                      <div className="cert-title-block">
+                        <h2 className="cert-title">{cert.name}</h2>
+                        <p className="cert-summary">{cert.summary}</p>
                       </div>
 
-                      <div className="grid-2" style={{ gap: '0.75rem' }}>
-                        <div className="subcard">
-                          <div className="text-muted" style={{ fontSize: '0.72rem' }}>Completed / Issued</div>
-                          <div className="font-mono" style={{ fontSize: '0.84rem', fontWeight: 700, marginTop: '0.15rem' }}>{cert.issued}</div>
+                      <div className="cert-meta-bar">
+                        <div className="cert-meta-item">
+                          <span className="cert-meta-label">Issued</span>
+                          <span className="cert-meta-val font-mono">{cert.issued}</span>
                         </div>
-                        <div className="subcard">
-                          <div className="text-muted" style={{ fontSize: '0.72rem' }}>Valid Until</div>
-                          <div className="font-mono" style={{ fontSize: '0.84rem', fontWeight: 700, marginTop: '0.15rem' }}>{cert.validUntil}</div>
+                        <div className="cert-meta-divider" aria-hidden="true" />
+                        <div className="cert-meta-item">
+                          <span className="cert-meta-label">Validity</span>
+                          <span className="cert-meta-val font-mono">{cert.validUntil}</span>
                         </div>
                       </div>
 
-                      {Array.isArray(cert.modules) && cert.modules.length > 0 && (
-                        <div className="stack-sm">
-                          <div className="eyebrow" style={{ marginBottom: 0 }}>4 Completed Workshop Modules</div>
-                          <div className="stack-sm" style={{ gap: '0.5rem' }}>
-                            {cert.modules.map((mod, mIdx) => (
-                              <div key={mIdx} className="subcard" style={{ padding: '0.75rem 0.9rem' }}>
-                                <div style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--text-main)' }}>
-                                  <span className="font-mono text-accent">0{mIdx + 1}. </span>
-                                  {mod.title}
-                                </div>
-                                <div className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.5, marginTop: '0.2rem' }}>
-                                  {mod.detail}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="stack-sm">
-                        <div className="eyebrow">Core Competencies Verified</div>
-                        <div className="btn-row" style={{ gap: '0.45rem' }}>
+                      <div className="stack-sm" style={{ gap: '0.5rem' }}>
+                        <div className="eyebrow" style={{ marginBottom: 0 }}>Core Competencies</div>
+                        <div className="cert-skills">
                           {cert.skills.map((sk, i) => (
                             <span key={i} className="tag">{sk}</span>
                           ))}
                         </div>
                       </div>
+
+                      {hasModules && (
+                        <div className="cert-modules-wrap">
+                          <button
+                            type="button"
+                            onClick={() => setExpandedCertId(isExpanded ? null : cert.id)}
+                            className="cert-modules-toggle"
+                            aria-expanded={isExpanded}
+                          >
+                            <span>
+                              {isExpanded ? 'Hide 4 Completed Workshop Modules' : 'View 4 Completed Workshop Modules'}
+                            </span>
+                            <ChevronDown
+                              size={15}
+                              style={{
+                                transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                                transition: 'transform 0.2s ease'
+                              }}
+                            />
+                          </button>
+                          {isExpanded && (
+                            <div className="cert-modules-list">
+                              {cert.modules.map((mod, mIdx) => (
+                                <div key={mIdx} className="cert-module-item">
+                                  <div className="cert-module-title">
+                                    <span className="font-mono text-accent">0{mIdx + 1}.</span> {mod.title}
+                                  </div>
+                                  <p className="cert-module-detail">{mod.detail}</p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
 
-                    <div className="divider-top stack-sm">
-                      {(cert.programUrl || cert.postUrl) && (
-                        <div className="btn-row" style={{ gap: '0.55rem' }}>
+                    <div className="cert-card-footer">
+                      <div className="cert-id-list">
+                        {verificationIds.map((item) => (
+                          <div key={item.value} className="cert-id-row">
+                            <div className="cert-id-text">
+                              <span className="cert-id-label font-mono">{item.label}</span>
+                              <code className="cert-id-code font-mono" title={item.value}>
+                                {formatCredentialId(item.value)}
+                              </code>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => copyCertId(item.value)}
+                              className="cert-copy-btn"
+                              title={`Copy full ${item.label}`}
+                            >
+                              {copiedId === item.value ? (
+                                <>
+                                  <Check size={13} />
+                                  <span>Copied</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy size={13} />
+                                  <span>Copy</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+
+                      {(cert.postUrl || cert.programUrl) && (
+                        <div className="cert-links-row">
                           {cert.postUrl && (
                             <a
                               href={cert.postUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="btn btn-outline"
-                              style={{ padding: '0.45rem 0.85rem', fontSize: '0.8rem' }}
+                              className="cert-link-pill"
                             >
-                              <LinkedInLogo size={14} />
-                              LinkedIn Reflection
-                              <ArrowUpRight size={13} />
+                              <LinkedInLogo size={13} />
+                              <span>LinkedIn Post</span>
+                              <ArrowUpRight size={12} />
                             </a>
                           )}
                           {cert.programUrl && (
@@ -1184,43 +1238,16 @@ export default function App() {
                               href={cert.programUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="btn btn-outline"
-                              style={{ padding: '0.45rem 0.85rem', fontSize: '0.8rem' }}
+                              className="cert-link-pill"
                             >
-                              Program Overview
-                              <ExternalLink size={13} />
+                              <span>Program Details</span>
+                              <ExternalLink size={12} />
                             </a>
                           )}
                         </div>
                       )}
-                      <div className="eyebrow" style={{ marginBottom: 0 }}>
-                        {verificationIds.length > 1 ? 'Verification Certificate IDs' : 'Verification Credential'}
-                      </div>
-                      {verificationIds.map((item) => (
-                        <div key={item.value} className="subcard flex-between" style={{ padding: '0.55rem 0.75rem', gap: '0.5rem', flexWrap: 'nowrap' }}>
-                          <div style={{ minWidth: 0 }}>
-                            {item.label && (
-                              <span className="text-muted font-mono" style={{ display: 'block', fontSize: '0.68rem', fontWeight: 600 }}>
-                                {item.label}
-                              </span>
-                            )}
-                            <code className="font-mono" style={{ fontSize: '0.74rem', wordBreak: 'break-all' }}>
-                              {item.value}
-                            </code>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => copyCertId(item.value)}
-                            className="btn btn-outline"
-                            style={{ padding: '0.3rem 0.55rem', fontSize: '0.75rem', flexShrink: 0 }}
-                            title={`Copy ${item.label ? `${item.label} ` : ''}Certificate ID`}
-                          >
-                            {copiedId === item.value ? <Check size={14} /> : <Copy size={14} />}
-                          </button>
-                        </div>
-                      ))}
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
