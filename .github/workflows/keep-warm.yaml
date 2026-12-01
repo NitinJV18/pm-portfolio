@@ -1,4 +1,4 @@
-name: Keep Render AI Backend Warm
+name: Keep Render Services Warm
 
 on:
   schedule:
@@ -7,12 +7,26 @@ on:
   workflow_dispatch:
 
 jobs:
-  ping-healthz:
+  ping-services:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Render /healthz endpoint
+      - name: Ping Portfolio AI Backend (/healthz)
+        id: ping-portfolio
+        continue-on-error: true
         run: |
-          status=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 65 "https://pm-portfolio-backend-1qdk.onrender.com/healthz")
-          echo "HTTP status: $status"
-          cat /tmp/health.json || true
+          status=$(curl -sS -o /tmp/portfolio-health.json -w "%{http_code}" --max-time 65 "https://pm-portfolio-backend-1qdk.onrender.com/healthz")
+          echo "Portfolio AI HTTP status: $status"
+          cat /tmp/portfolio-health.json || true
           test "$status" -eq 200
+
+      - name: Ping NCSU Camp Web App
+        id: ping-ncsu-camp
+        continue-on-error: true
+        run: |
+          status=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 65 "https://ncsu-camp.onrender.com/")
+          echo "NCSU Camp HTTP status: $status"
+          test "$status" -eq 200
+
+      - name: Fail if either service failed to respond
+        if: steps.ping-portfolio.outcome != 'success' || steps.ping-ncsu-camp.outcome != 'success'
+        run: exit 1
