@@ -25,19 +25,13 @@ import {
   Send,
   Heart,
   RotateCcw,
-  Target,
-  ClipboardCheck,
-  Network,
   Cpu,
   Link2
 } from 'lucide-react';
 import {
   PROFILE,
-  EXECUTIVE_SNAPSHOT,
   ABOUT_NARRATIVE,
   JOURNEY_TIMELINE,
-  MANAGEMENT_PILLARS,
-  IMPACT_METRICS,
   EDUCATION,
   EXPERIENCE,
   LEADERSHIP,
@@ -51,15 +45,6 @@ import JourneyTimeline from './components/JourneyTimeline';
 const CURRENT_YEAR = new Date().getFullYear();
 const AI_BACKEND_BASE = 'https://pm-portfolio-backend-1qdk.onrender.com';
 const FAVICON_SRC = `${import.meta.env.BASE_URL}favicon.svg`;
-
-const PILLAR_ICONS = {
-  product: Target,
-  project: ClipboardCheck,
-  program: Network,
-  engineering: Cpu
-};
-
-const FEATURED_STUDY_IDS = ['ocean-view-pil', 'medical-nlp', 'openai-smb', 'caterpillar-taas'];
 
 const INITIAL_CHAT_HISTORY = [];
 
@@ -469,147 +454,79 @@ export default function App() {
 
       {/* Main Router View */}
       <main className={activePage === 'ai-assistant' ? 'main-content main-content-fullscreen' : 'container main-content'}>
-        {/* ==================== PAGE 1: OVERVIEW ==================== */}
+        {/* ==================== PAGE 1: OVERVIEW (BIO-FIRST LANDING) ==================== */}
         {activePage === 'overview' && (
           <div key="overview" className="stack-lg page-transition">
-            {/* Executive Hero Section */}
+            {/* Clean Personal Bio Hero */}
             <section className="card card-lg hero-card stack-md">
-              <div className="hero-grid">
-                <div className="stack-md">
-                  <div className="stack-sm">
-                    <div>
-                      <span className="badge">
-                        Engineering • Product • Project • Program Leadership
-                      </span>
-                    </div>
-                    <h1 className="hero-title" style={{ margin: '0.25rem 0 0' }}>
-                      Hi, I’m {PROFILE.shortName}. <span className="hero-highlight">{PROFILE.tagline}</span>
-                    </h1>
-                    <p className="text-secondary hero-bio">
-                      {PROFILE.bio}
-                    </p>
-                  </div>
-
-                  <div className="btn-row hero-actions">
-                    <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
-                      Explore Case Studies ({CASE_STUDIES.length})
-                      <ChevronRight size={16} className="icon-shift" />
-                    </button>
-                    <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
-                      <Sparkles size={16} />
-                      Ask My Portfolio AI
-                      <span
-                        className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    <a
-                      href={PROFILE.resumePdfPath}
-                      target="_blank"
-                      rel="noreferrer"
-                      download="Nitin_Jeremiah_Vedanand_Resume.pdf"
-                      className="btn btn-outline"
-                    >
-                      <Download size={16} />
-                      Resume PDF
-                    </a>
-                    <a
-                      href={PROFILE.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-outline"
-                    >
-                      <LinkedInLogo size={16} />
-                      LinkedIn
-                      <ArrowUpRight size={14} />
-                    </a>
-                  </div>
-
-                  <div className="meta-strip">
-                    <span className="meta-link">
-                      <MapPin size={14} /> {PROFILE.location}
-                    </span>
-                    <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">
-                      <Mail size={14} /> {PROFILE.emailPrimary}
-                    </a>
-                    <a href={`tel:${PROFILE.phone}`} className="meta-link">
-                      <Phone size={14} /> {PROFILE.phone}
-                    </a>
-                  </div>
+              <div className="stack-sm">
+                <div>
+                  <span className="badge">
+                    NC State M.E.M. (3.9 GPA) • CSPO® • Raleigh, NC
+                  </span>
                 </div>
-
-                {/* Right Column: Executive Profile At a Glance */}
-                <aside className="hero-snapshot" aria-label="Executive profile snapshot">
-                  <div className="hero-snapshot-head">
-                    <span className="eyebrow" style={{ marginBottom: 0 }}>Executive Snapshot</span>
-                    <span className="gantt-status-live font-mono">
-                      <span className="ai-live-dot" aria-hidden="true" />
-                      Raleigh, NC
-                    </span>
-                  </div>
-
-                  <div className="snapshot-list">
-                    <div className="snapshot-row">
-                      <span className="snapshot-label">Current Focus</span>
-                      <span className="snapshot-value">{EXECUTIVE_SNAPSHOT.currentFocus}</span>
-                    </div>
-
-                    <div className="snapshot-row">
-                      <span className="snapshot-label">Industry Foundation</span>
-                      <span className="snapshot-value">{EXECUTIVE_SNAPSHOT.priorIndustry}</span>
-                    </div>
-
-                    <div className="snapshot-row">
-                      <span className="snapshot-label">Target Roles</span>
-                      <span className="snapshot-value text-accent" style={{ fontWeight: 600 }}>
-                        {EXECUTIVE_SNAPSHOT.availability}
-                      </span>
-                    </div>
-
-                    <div className="snapshot-row">
-                      <span className="snapshot-label">Verified Credentials</span>
-                      <div className="btn-row" style={{ gap: '0.35rem', marginTop: '0.15rem' }}>
-                        {EXECUTIVE_SNAPSHOT.credentials.map((cred) => (
-                          <span key={cred} className="tag font-mono" style={{ fontSize: '0.72rem', padding: '0.2rem 0.55rem' }}>
-                            {cred}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="snapshot-row">
-                      <span className="snapshot-label">Leadership Principles</span>
-                      <div className="btn-row" style={{ gap: '0.35rem', marginTop: '0.15rem' }}>
-                        {EXECUTIVE_SNAPSHOT.values.map((val) => (
-                          <span key={val} className="badge" style={{ fontSize: '0.72rem', padding: '0.2rem 0.6rem' }}>
-                            {val}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="faith-note divider-top" style={{ paddingTop: '0.75rem', fontSize: '0.82rem' }}>
-                    <Heart size={14} className="text-accent" style={{ flexShrink: 0 }} />
-                    <span>
-                      Student leader at <strong>Ignite Campus Ministry</strong> · Young adult leader &amp; worship team at <strong>CityMovement Church Raleigh</strong>
-                    </span>
-                  </div>
-                </aside>
+                <h1 className="hero-title" style={{ margin: '0.3rem 0 0', maxWidth: '24ch' }}>
+                  Hi, I’m {PROFILE.shortName}. <span className="hero-highlight">{PROFILE.tagline}</span>
+                </h1>
+                <p className="text-secondary hero-bio">
+                  {PROFILE.bio}
+                </p>
               </div>
 
-              <div className="grid-4 divider-top stagger-grid">
-                {IMPACT_METRICS.map((m, idx) => (
-                  <div key={idx} className="subcard metric-card">
-                    <div className="metric-value">{m.value}</div>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem', marginTop: '0.35rem' }}>
-                      {m.label}
-                    </div>
-                    <div className="text-muted" style={{ fontSize: '0.82rem', marginTop: '0.2rem', lineHeight: 1.45 }}>
-                      {m.sub}
-                    </div>
-                  </div>
-                ))}
+              <div className="btn-row hero-actions">
+                <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
+                  Explore Projects ({CASE_STUDIES.length})
+                  <ChevronRight size={16} className="icon-shift" />
+                </button>
+                <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
+                  <Sparkles size={16} />
+                  Ask My Portfolio AI
+                  <span
+                    className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+                <a
+                  href={PROFILE.resumePdfPath}
+                  target="_blank"
+                  rel="noreferrer"
+                  download="Nitin_Jeremiah_Vedanand_Resume.pdf"
+                  className="btn btn-outline"
+                >
+                  <Download size={16} />
+                  Resume PDF
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline"
+                >
+                  <LinkedInLogo size={16} />
+                  LinkedIn
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
+
+              <div className="hero-bio-footer divider-top">
+                <div className="meta-strip" style={{ paddingTop: 0 }}>
+                  <span className="meta-link">
+                    <MapPin size={14} /> {PROFILE.location}
+                  </span>
+                  <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">
+                    <Mail size={14} /> {PROFILE.emailPrimary}
+                  </a>
+                  <a href={`tel:${PROFILE.phone}`} className="meta-link">
+                    <Phone size={14} /> {PROFILE.phone}
+                  </a>
+                </div>
+
+                <div className="faith-note">
+                  <Heart size={14} className="text-accent" style={{ flexShrink: 0 }} />
+                  <span>
+                    Student leader at <strong>Ignite Campus Ministry</strong> · Young adult leader &amp; worship team at <strong>CityMovement Church Raleigh</strong>
+                  </span>
+                </div>
               </div>
             </section>
 
@@ -620,12 +537,12 @@ export default function App() {
               onAskAboutStory={handleAskAiWithScenario}
             />
 
-            {/* Get to Know Me: Personal Story, Leadership & Purpose */}
+            {/* Get to Know Me: Clean Personal Narrative */}
             <section className="stack-md">
               <div className="flex-between">
                 <div>
                   <span className="eyebrow">Get to Know Me</span>
-                  <h2 className="section-title">My Story, Values &amp; Leadership Perspective</h2>
+                  <h2 className="section-title">My Story, Values &amp; Perspective</h2>
                 </div>
                 <button
                   type="button"
@@ -647,105 +564,63 @@ export default function App() {
                     <span className="eyebrow" style={{ marginBottom: 0 }}>{item.eyebrow}</span>
                     <h3 className="story-card-title">{item.title}</h3>
                     <p className="story-card-body">{item.body}</p>
-                    <div className="btn-row" style={{ gap: '0.4rem', paddingTop: '0.35rem' }}>
-                      {item.tags.map((tag) => (
-                        <span key={tag} className="tag" style={{ fontSize: '0.73rem' }}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
                   </article>
                 ))}
               </div>
             </section>
 
-            {/* Engineering Management 4-Pillar Scope */}
+            {/* Lightweight Doorways to Explore Deeper */}
             <section className="stack-md">
-              <div className="flex-between">
-                <div>
-                  <span className="eyebrow">Core Capabilities</span>
-                  <h2 className="section-title">How I Deliver Across Disciplines</h2>
-                </div>
+              <div>
+                <span className="eyebrow">Explore Further</span>
+                <h2 className="section-title">Dive Deeper Into My Work</h2>
               </div>
 
-              <div className="grid-4 stagger-grid">
-                {MANAGEMENT_PILLARS.map((pillar) => {
-                  const PillarIcon = PILLAR_ICONS[pillar.id] || Layers;
-                  return (
-                    <div key={pillar.id} className="card pillar-card stack-sm">
-                      <div className="pillar-icon-wrap">
-                        <PillarIcon size={18} />
-                      </div>
-                      <span className="eyebrow" style={{ marginBottom: 0 }}>{pillar.eyebrow}</span>
-                      <h3 style={{ fontSize: '1.04rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                        {pillar.title}
-                      </h3>
-                      <p className="text-secondary" style={{ fontSize: '0.88rem', lineHeight: 1.6, flex: 1 }}>
-                        {pillar.summary}
-                      </p>
-                      <div className="btn-row" style={{ gap: '0.4rem', paddingTop: '0.4rem' }}>
-                        {pillar.proof.map((item, idx) => (
-                          <span key={idx} className="tag" style={{ fontSize: '0.74rem' }}>{item}</span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Featured Projects Grid */}
-            <section className="stack-md">
-              <div className="flex-between">
-                <div>
-                  <span className="eyebrow">Selected Work</span>
-                  <h2 className="section-title">Featured Projects & Case Studies</h2>
-                </div>
-                <button type="button" onClick={() => navigateTo('projects')} className="btn btn-outline">
-                  View All {CASE_STUDIES.length} Projects <ChevronRight size={15} />
-                </button>
-              </div>
-
-              <div className="grid-2 stagger-grid">
-                {CASE_STUDIES.filter((s) => FEATURED_STUDY_IDS.includes(s.id)).map((study) => (
-                  <div
-                    key={study.id}
-                    onClick={() => openCaseStudy(study)}
-                    className="card card-interactive"
-                  >
-                    <div className="stack-sm">
-                      <div className="flex-between">
-                        <span className="badge">{study.category}</span>
-                        <span className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
-                          {study.date}
-                        </span>
-                      </div>
-                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, lineHeight: 1.32, marginTop: '0.2rem' }}>
-                        {study.title}
-                      </h3>
-                      <p className="text-secondary line-clamp-2" style={{ fontSize: '0.92rem', lineHeight: 1.6 }}>
-                        {study.summary}
-                      </p>
-                    </div>
-
-                    <div className="divider-top stack-sm">
-                      <div className="grid-2" style={{ gap: '0.65rem' }}>
-                        {study.heroStats.slice(0, 2).map((st, idx) => (
-                          <div key={idx} className="subcard" style={{ padding: '0.75rem 0.85rem' }}>
-                            <div className="text-muted" style={{ fontSize: '0.74rem' }}>{st.label}</div>
-                            <div className="font-mono" style={{ fontSize: '0.86rem', fontWeight: 700, marginTop: '0.2rem' }}>
-                              {st.value}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      <div className="flex-between text-accent" style={{ fontSize: '0.86rem', fontWeight: 600, paddingTop: '0.25rem' }}>
-                        <span>Review Case Study</span>
-                        <ArrowUpRight size={16} className="icon-shift" />
-                      </div>
-                    </div>
+              <div className="grid-3 stagger-grid">
+                <button
+                  type="button"
+                  onClick={() => navigateTo('experience')}
+                  className="card card-interactive explore-card"
+                >
+                  <div className="explore-card-head">
+                    <GraduationCap size={18} className="text-accent" />
+                    <ArrowUpRight size={16} className="text-muted icon-shift" />
                   </div>
-                ))}
+                  <h3 className="explore-card-title">Experience &amp; Skills</h3>
+                  <p className="explore-card-desc">
+                    Amdocs Agile delivery, NC State club operations, internships, leadership roles, and technical toolkit.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigateTo('projects')}
+                  className="card card-interactive explore-card"
+                >
+                  <div className="explore-card-head">
+                    <Briefcase size={18} className="text-accent" />
+                    <ArrowUpRight size={16} className="text-muted icon-shift" />
+                  </div>
+                  <h3 className="explore-card-title">Projects &amp; Case Studies ({CASE_STUDIES.length})</h3>
+                  <p className="explore-card-desc">
+                    Ocean View PIL, Clinical BERT NLP, OpenAI SMB, Caterpillar TaaS, NVIDIA Rubin, and more.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigateTo('certifications')}
+                  className="card card-interactive explore-card"
+                >
+                  <div className="explore-card-head">
+                    <Award size={18} className="text-accent" />
+                    <ArrowUpRight size={16} className="text-muted icon-shift" />
+                  </div>
+                  <h3 className="explore-card-title">Verified Credentials ({CERTIFICATIONS.length})</h3>
+                  <p className="explore-card-desc">
+                    Shelton Leadership Center, CSPO®, Aha! Product Management, and HRCI® / SHRM® Engineering Management.
+                  </p>
+                </button>
               </div>
             </section>
           </div>

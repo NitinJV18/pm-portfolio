@@ -26,24 +26,21 @@ export const EXECUTIVE_SNAPSHOT = {
 export const ABOUT_NARRATIVE = [
   {
     id: 'turning-point',
-    eyebrow: '01 · Career Inflection Point',
+    eyebrow: '01 · Turning Point',
     title: 'From Writing Code to Leading the Whole Business',
-    body: 'After two years building enterprise software and driving Agile delivery at Amdocs (+25% sprint velocity, 90%+ Sprint Success KPI), I recognized that I wanted to understand how an entire organization succeeds. Pursuing my M.E.M. at NC State allows me to connect technical architecture with customer discovery, commercial economics, and operations.',
-    tags: ['2 Yrs at Amdocs', 'NC State M.E.M. (3.9)', 'End-to-End Ownership']
+    body: 'After two years building enterprise software and leading Agile delivery at Amdocs, I wanted to understand how an entire business succeeds. Pursuing my Master of Engineering Management at NC State lets me connect engineering execution with customer discovery, strategy, and operations.'
   },
   {
     id: 'culture-builder',
-    eyebrow: '02 · Leadership Philosophy',
-    title: 'Building High-Trust Culture From Scratch',
-    body: 'Participating in a 3-day international forum in Malaysia alongside global peers showed me firsthand how intentional culture and shared trust unlock strong execution. I carried those principles directly into coordinating community events and worship teams at Zealous, completing NC State\'s Shelton Leadership Center series, and serving in Raleigh.',
-    tags: ['Malaysia Global Forum', 'Zealous Community', 'Shelton Leadership']
+    eyebrow: '02 · Leadership & Culture',
+    title: 'Building High-Trust Teams From Scratch',
+    body: 'An international leadership forum in Malaysia showed me how intentional culture and shared trust unlock collaboration across diverse people. I carried those lessons directly into coordinating community events at Zealous, graduating from NC State\'s Shelton Leadership Center, and serving in Raleigh.'
   },
   {
     id: 'global-impact',
-    eyebrow: '03 · Values & Direction',
-    title: 'Anchored in Faith, Energized by Global Impact',
-    body: 'My approach to leadership is grounded in my Christian faith: listening with empathy, extending forgiveness so teams learn without fear, acting with integrity under pressure, and going the extra mile for people. What excites me next is building products and teams that genuinely improve lives at scale.',
-    tags: ['Servant Leadership', 'Human-Centered AI', 'Global Impact']
+    eyebrow: '03 · Values & Purpose',
+    title: 'Grounded in Faith, Driven by Global Impact',
+    body: 'My leadership is shaped by my Christian faith: empathy, forgiveness, integrity, and going the extra mile for people. What excites me most is building practical products and healthy teams that genuinely improve lives.'
   }
 ];
 
