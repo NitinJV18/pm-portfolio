@@ -14,8 +14,8 @@ In **August 2024**, Nitin attended a defining **3-day international forum in Mal
 
 Right after that, from **September 2024 to July 2025**, Nitin put those culture-building lessons into practice at **Zealous**. He served on the **worship team** and as **coordinator for community events**, organizing gatherings and discussion groups for 60+ participants and building welcoming, high-trust spaces.
 
-## 3. Core Values Rooted in Christian Faith
-Nitin's leadership style is shaped by his **Christian faith**. Rather than abstract slogans, his faith shows up practically in how he treats teammates, stakeholders, and users every day:
+## 3. Core Values Rooted in Faith
+Nitin's leadership style is shaped by his **faith values**. Rather than abstract slogans, his faith shows up practically in how he treats teammates, stakeholders, and users every day:
 - **Empathy:** Listening carefully to users and teammates before jumping to solutions.
 - **Forgiveness & Grace:** Building a safe team environment where people can learn from mistakes, recover quickly, and grow without blame.
 - **Integrity:** Being honest about risks, tradeoffs, and commitments, even under tight deadlines or business pressure.

@@ -113,7 +113,7 @@ export default function OverviewPage({
             <div className="hero-bio-item">
               <span className="hero-bio-label">Values</span>
               <span className="hero-bio-value">
-                Christian faith values: empathy, forgiveness, integrity &amp; going the extra mile
+                Faith values: empathy, forgiveness, integrity &amp; going the extra mile
               </span>
             </div>
             <div className="hero-bio-item">
