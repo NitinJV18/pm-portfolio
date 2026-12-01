@@ -240,25 +240,97 @@ input:focus-visible {
 }
 
 .header-inner {
-  min-height: 4.65rem;
+  min-height: 4.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.25rem;
-  padding-top: 0.7rem;
-  padding-bottom: 0.7rem;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   cursor: pointer;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .brand-text {
   min-width: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.header-ai-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.56rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0d9488 0%, #0891b2 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 18px -5px rgba(13, 148, 136, 0.52);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease, filter 0.2s ease;
+}
+
+.header-ai-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-spring);
+  pointer-events: none;
+}
+
+.header-ai-cta:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 24px -5px rgba(13, 148, 136, 0.65);
+  filter: brightness(1.05);
+}
+
+.header-ai-cta:hover::after {
+  transform: translateX(120%);
+}
+
+.header-ai-cta.active {
+  box-shadow: 0 0 0 3px var(--primary-soft), 0 8px 22px -5px rgba(13, 148, 136, 0.62);
+}
+
+.header-ai-cta .ai-live-dot {
+  background-color: #6ee7b7;
+}
+
+.dark-theme .header-ai-cta {
+  background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+  color: #042f2e;
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 6px 22px -4px rgba(20, 184, 166, 0.48);
+}
+
+.dark-theme .header-ai-cta .ai-live-dot {
+  background-color: #042f2e;
+  box-shadow: 0 0 0 0 rgba(4, 47, 46, 0.45);
+}
+
+.header-ai-label-short {
+  display: none;
 }
 
 .header-theme-btn {
@@ -282,9 +354,9 @@ input:focus-visible {
 }
 
 .brand-logo {
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 0.7rem;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.65rem;
   flex-shrink: 0;
   display: block;
   box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
@@ -333,17 +405,25 @@ input:focus-visible {
 .nav-bar {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-left: auto;
+  gap: 0.35rem;
   overflow-x: auto;
   padding: 0.25rem 0;
+}
+
+.header-nav {
+  margin: 0 auto;
+  padding: 0.22rem;
+  border-radius: 0.85rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  gap: 0.2rem;
 }
 
 .nav-tab {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.55rem 0.9rem;
+  padding: 0.5rem 0.85rem;
   border-radius: 0.65rem;
   font-size: 0.84rem;
   font-weight: 600;
@@ -363,6 +443,29 @@ input:focus-visible {
 .nav-tab.active {
   background-color: var(--primary);
   color: #ffffff;
+}
+
+/* Calm, clean active pill for header navigation so Ask My AI stands out as the primary CTA */
+.header-nav-tab {
+  padding: 0.45rem 0.82rem;
+  border-radius: 0.62rem;
+  color: var(--text-muted);
+}
+
+.header-nav-tab:hover {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.header-nav-tab.active {
+  background-color: var(--bg-surface);
+  color: var(--primary-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.dark-theme .header-nav-tab.active {
+  background-color: var(--bg-surface);
+  color: var(--primary-text);
 }
 
 .theme-btn {
@@ -1638,12 +1741,18 @@ input:focus-visible {
   transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring);
 }
 
-.dark-theme .nav-tab.active,
+.dark-theme .nav-tab:not(.header-nav-tab).active,
 .dark-theme .nav-tab-ai.active,
 .dark-theme .chat-bubble-user,
 .dark-theme .mobile-nav-item-ai.active {
   background: linear-gradient(135deg, #0f766e, #0e7490);
   color: #ffffff;
+}
+
+.dark-theme .header-nav .header-nav-tab.active {
+  background-color: var(--bg-surface);
+  color: var(--primary-text);
+  border: 1px solid var(--primary-border);
 }
 
 .dark-theme .ai-fab {
@@ -2545,22 +2654,25 @@ input:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 0.55rem 1rem;
-    padding-top: 0.65rem;
-    padding-bottom: 0.65rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
   }
   .brand {
     order: 1;
   }
-  .header-theme-btn {
+  .header-actions {
     order: 2;
   }
   .nav-bar {
     order: 3;
     width: 100%;
-    margin-left: 0;
-    justify-content: flex-start;
-    gap: 0.4rem;
-    padding-top: 0.1rem;
+    margin: 0;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .header-nav-tab {
+    flex: 1;
+    justify-content: center;
   }
   .card-lg {
     padding: 1.75rem;
@@ -2591,13 +2703,13 @@ input:focus-visible {
   }
 
   .brand {
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
 
   .brand-logo {
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 0.58rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.55rem;
   }
 
   .brand-name {
@@ -2611,9 +2723,23 @@ input:focus-visible {
     display: none;
   }
 
+  .header-ai-label-full {
+    display: none;
+  }
+
+  .header-ai-label-short {
+    display: inline;
+  }
+
+  .header-ai-cta {
+    padding: 0.46rem 0.78rem;
+    font-size: 0.78rem;
+    gap: 0.35rem;
+  }
+
   .header-theme-btn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
 
   /* Fixed Mobile Bottom Navigation (Solid & Crisp) */

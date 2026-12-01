@@ -262,7 +262,7 @@ export default function App() {
 
   const navItems = [
     { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: Layers },
-    { id: 'experience', label: 'Experience & Bio', shortLabel: 'Bio', icon: GraduationCap },
+    { id: 'experience', label: 'Experience', shortLabel: 'Bio', icon: GraduationCap },
     {
       id: 'projects',
       label: `Projects (${CASE_STUDIES.length})`,
@@ -275,7 +275,7 @@ export default function App() {
       shortLabel: 'Certs',
       icon: Award
     },
-    { id: 'ai-assistant', label: 'Ask My Portfolio AI', shortLabel: 'Ask AI', icon: Sparkles, isAi: true }
+    { id: 'ai-assistant', label: 'Ask My AI', shortLabel: 'Ask AI', icon: Sparkles, isAi: true }
   ];
 
   const navigateTo = (pageId) => {
@@ -409,46 +409,55 @@ export default function App() {
           <div className="brand" onClick={() => navigateTo('overview')}>
             <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
             <div className="brand-text">
-              <div className="brand-name">
-                <span>{PROFILE.name}</span>
-                <span className="badge brand-badge">{PROFILE.credentialsBadge}</span>
-              </div>
-              <div className="brand-role">{PROFILE.role}</div>
+              <div className="brand-name">{PROFILE.shortName}</div>
+              <div className="brand-role">MEM Student @ NC State • CSPO®</div>
             </div>
           </div>
 
-          <nav className="nav-bar" aria-label="Primary navigation">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  type="button"
-                  key={item.id}
-                  onClick={() => navigateTo(item.id)}
-                  className={`nav-tab ${item.isAi ? 'nav-tab-ai' : ''} ${activePage === item.id ? 'active' : ''}`}
-                >
-                  <Icon size={15} />
-                  <span>{item.label}</span>
-                  {item.isAi && (
-                    <span
-                      className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              );
-            })}
+          <nav className="nav-bar header-nav" aria-label="Primary navigation">
+            {navItems
+              .filter((item) => !item.isAi)
+              .map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    type="button"
+                    key={item.id}
+                    onClick={() => navigateTo(item.id)}
+                    className={`nav-tab header-nav-tab ${activePage === item.id ? 'active' : ''}`}
+                  >
+                    <Icon size={15} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-            className="theme-btn header-theme-btn"
-            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-          >
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-          </button>
+          <div className="header-actions">
+            <button
+              type="button"
+              onClick={() => navigateTo('ai-assistant')}
+              className={`header-ai-cta ${activePage === 'ai-assistant' ? 'active' : ''}`}
+            >
+              <Sparkles size={15} />
+              <span className="header-ai-label-full">Ask My AI</span>
+              <span className="header-ai-label-short">Ask AI</span>
+              <span
+                className={`ai-live-dot ${serverStatus === 'waking' ? 'ai-live-dot-waking' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              className="theme-btn header-theme-btn"
+              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+              aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+          </div>
         </div>
       </header>
 
