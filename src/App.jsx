@@ -828,7 +828,11 @@ export default function App() {
                 >
                   {study.visual && (
                     <div className="project-card-cover">
-                      <img src={study.visual.src} alt={study.visual.alt} loading="lazy" />
+                      <img
+                        src={study.visual.coverSrc || study.visual.src}
+                        alt={study.visual.alt}
+                        loading="lazy"
+                      />
                       <span className="badge project-card-badge">{study.category}</span>
                     </div>
                   )}
@@ -1311,7 +1315,7 @@ export default function App() {
               {modalTab === 'summary' && (
                 <div key="summary" className="stack-md modal-tab-panel">
                   {activeCaseStudy.visual && (
-                    <figure className="modal-visual">
+                    <figure className={`modal-visual ${activeCaseStudy.visual.contain ? 'modal-visual-contain' : ''}`}>
                       <img src={activeCaseStudy.visual.src} alt={activeCaseStudy.visual.alt} loading="lazy" />
                       {activeCaseStudy.visual.caption && (
                         <figcaption>{activeCaseStudy.visual.caption}</figcaption>
@@ -1427,6 +1431,18 @@ export default function App() {
                 Authored by <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong>
               </div>
               <div className="btn-row">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleAskAiWithScenario(
+                      `Walk me through Nitin's specific role, key decisions, and headline metrics in the "${activeCaseStudy.title}" case study.`
+                    )
+                  }
+                  className="btn btn-ai"
+                >
+                  <Sparkles size={14} />
+                  Ask AI About This Project
+                </button>
                 <button type="button" onClick={copyShareLink} className="btn btn-outline">
                   {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
                   {copiedLink ? 'Link Copied' : 'Copy Share Link'}
@@ -1442,7 +1458,7 @@ export default function App() {
                   </a>
                 )}
                 <button type="button" onClick={closeCaseStudy} className="btn btn-secondary">
-                  Close Window
+                  Close
                 </button>
               </div>
             </div>

@@ -522,7 +522,9 @@ export const CASE_STUDIES = [
     organization: 'NC State Product Innovation Lab (Team Snorkel)',
     role: 'Product Architecture, Technical Specs, Prototyping & Risk/FMEA',
     visual: {
+      coverSrc: `${import.meta.env.BASE_URL}projects/ocean-view-cover.jpg`,
       src: `${import.meta.env.BASE_URL}projects/ocean-view-blueprint.jpg`,
+      contain: true,
       alt: 'Ocean View 6-step face-scan kiosk journey, anthropometric measurement diagram, and Ocean View Fit Card',
       caption: 'Ocean View 6-step kiosk workflow, 30+ point facial anthropometry diagram, and guest Fit Card (NC State PIL)'
     },

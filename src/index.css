@@ -1809,6 +1809,12 @@ input:focus-visible {
   object-position: center;
 }
 
+.modal-visual-contain img {
+  max-height: 360px;
+  object-fit: contain;
+  background-color: #ffffff;
+}
+
 .modal-visual figcaption {
   padding: 0.6rem 0.95rem;
   font-size: 0.78rem;
