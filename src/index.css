@@ -1804,13 +1804,14 @@ input:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 360px;
+  max-height: 245px;
   object-fit: cover;
+  object-position: center;
 }
 
 .modal-visual figcaption {
-  padding: 0.7rem 1rem;
-  font-size: 0.8rem;
+  padding: 0.6rem 0.95rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   border-top: 1px solid var(--border-color);
   line-height: 1.45;
@@ -1825,7 +1826,7 @@ input:focus-visible {
 .project-card-cover {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 190px;
   overflow: hidden;
   background-color: #0b1120;
   border-bottom: 1px solid var(--border-color);
@@ -1836,6 +1837,7 @@ input:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.55s var(--ease-spring);
 }
 
@@ -3035,6 +3037,14 @@ input:focus-visible {
 
   .hero-bio-panel {
     padding: 0.95rem 1rem;
+  }
+
+  .project-card-cover {
+    height: 160px;
+  }
+
+  .modal-visual img {
+    max-height: 185px;
   }
 
   .card-lg {
