@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Download,
+  FileText,
   ExternalLink,
   Briefcase,
   GraduationCap,
@@ -32,11 +32,11 @@ export default function ExperiencePage() {
             href={PROFILE.resumePdfPath}
             target="_blank"
             rel="noreferrer"
-            download="Nitin_Jeremiah_Vedanand_Resume.pdf"
             className="btn btn-secondary"
           >
-            <Download size={15} />
-            Download Resume PDF
+            <FileText size={15} />
+            View Resume PDF
+            <ExternalLink size={14} />
           </a>
           <a
             href={PROFILE.linkedin}

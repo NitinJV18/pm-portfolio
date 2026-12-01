@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   ChevronRight,
   Sparkles,
-  Download,
+  FileText,
   ArrowUpRight,
   MapPin,
   Mail,
@@ -77,11 +77,11 @@ export default function OverviewPage({
                 href={PROFILE.resumePdfPath}
                 target="_blank"
                 rel="noreferrer"
-                download="Nitin_Jeremiah_Vedanand_Resume.pdf"
                 className="btn btn-outline"
               >
-                <Download size={16} />
+                <FileText size={16} />
                 Resume PDF
+                <ArrowUpRight size={14} />
               </a>
               <a
                 href={PROFILE.linkedin}

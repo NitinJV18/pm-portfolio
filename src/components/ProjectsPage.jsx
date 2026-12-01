@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { ChevronRight, FileText, ExternalLink } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ChevronRight, FileText, ExternalLink, Search, X } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 
 const CATEGORIES = [
@@ -14,10 +14,44 @@ export default function ProjectsPage({
   onSelectCategory,
   onOpenCaseStudy
 }) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [onlyWithPdf, setOnlyWithPdf] = useState(false);
+
+  const pdfCount = useMemo(
+    () => CASE_STUDIES.filter((p) => p.artifacts?.length > 0).length,
+    []
+  );
+
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All') return CASE_STUDIES;
-    return CASE_STUDIES.filter((p) => p.category === selectedCategory);
-  }, [selectedCategory]);
+    const q = searchQuery.trim().toLowerCase();
+    return CASE_STUDIES.filter((p) => {
+      if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
+      if (onlyWithPdf && !(p.artifacts?.length > 0)) return false;
+      if (!q) return true;
+      const haystack = [
+        p.title,
+        p.subtitle,
+        p.organization,
+        p.role,
+        p.category,
+        p.summary,
+        ...(p.heroStats || []).map((s) => `${s.label} ${s.value}`),
+        ...(p.solutionPillars || []).map((s) => `${s.name} ${s.desc}`),
+        ...(p.takeaways || [])
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [selectedCategory, onlyWithPdf, searchQuery]);
+
+  const hasActiveFilters = selectedCategory !== 'All' || onlyWithPdf || Boolean(searchQuery.trim());
+
+  const resetFilters = () => {
+    onSelectCategory('All');
+    setOnlyWithPdf(false);
+    setSearchQuery('');
+  };
 
   return (
     <div key="projects" className="stack-lg page-transition">
@@ -32,110 +66,158 @@ export default function ProjectsPage({
           </p>
         </div>
 
-        <div className="btn-row filter-bar" style={{ gap: '0.4rem' }}>
-          {CATEGORIES.map((cat) => (
+        <div className="projects-toolbar">
+          <div className="projects-search-wrap">
+            <Search size={15} className="projects-search-icon" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search skills, domains, or tools (e.g. PLM, BERT, GTM)..."
+              aria-label="Search projects and case studies"
+              className="projects-search-input"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="projects-search-clear"
+                aria-label="Clear search"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+
+          <div className="btn-row filter-bar" style={{ gap: '0.4rem' }}>
+            {CATEGORIES.map((cat) => (
+              <button
+                type="button"
+                key={cat}
+                onClick={() => onSelectCategory(cat)}
+                className={`nav-tab ${selectedCategory === cat ? 'active' : ''}`}
+                style={{ border: '1px solid var(--border-color)' }}
+              >
+                {cat}
+              </button>
+            ))}
             <button
               type="button"
-              key={cat}
-              onClick={() => onSelectCategory(cat)}
-              className={`nav-tab ${selectedCategory === cat ? 'active' : ''}`}
+              onClick={() => setOnlyWithPdf((prev) => !prev)}
+              aria-pressed={onlyWithPdf}
+              className={`nav-tab ${onlyWithPdf ? 'active' : ''}`}
               style={{ border: '1px solid var(--border-color)' }}
             >
-              {cat}
+              <FileText size={13} />
+              <span>PDF Reports ({pdfCount})</span>
             </button>
-          ))}
+          </div>
         </div>
       </div>
 
-      <div key={selectedCategory} className="grid-2 stagger-grid">
-        {filteredProjects.map((study) => (
-          <article
-            key={study.id}
-            role="button"
-            tabIndex={0}
-            aria-label={`Open case study: ${study.title}`}
-            onClick={() => onOpenCaseStudy(study)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onOpenCaseStudy(study);
-              }
-            }}
-            className="card card-interactive project-card"
-          >
-            {study.visual && (
-              <div className="project-card-cover">
-                <img
-                  src={study.visual.coverSrc || study.visual.src}
-                  alt={study.visual.alt}
-                  loading="lazy"
-                />
-                <span className="badge project-card-badge">{study.category}</span>
-                {study.artifacts?.[0]?.src && (
-                  <a
-                    href={study.artifacts[0].src}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    onKeyDown={(e) => e.stopPropagation()}
-                    className="project-card-artifact-pill"
-                    aria-label={`Open full PDF report for ${study.title}`}
-                    title={`Open full PDF report (${study.artifacts[0].pages} pages)`}
-                  >
-                    <FileText size={12} />
-                    <span>PDF Report</span>
-                    <ExternalLink size={11} />
-                  </a>
-                )}
-              </div>
-            )}
-
-            <div className="project-card-body">
-              <div className="stack-md">
-                <div className="flex-between">
-                  <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
-                    {study.organization}
-                  </span>
-                  <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
-                    {study.date}
-                  </span>
+      {filteredProjects.length === 0 ? (
+        <div className="card stack-sm" style={{ alignItems: 'center', textAlign: 'center', padding: '2.5rem 1.5rem' }}>
+          <p style={{ fontWeight: 700, fontSize: '1.05rem' }}>No matching projects found</p>
+          <p className="text-muted" style={{ fontSize: '0.9rem' }}>
+            Try another keyword or clear your active filters to view all {CASE_STUDIES.length} case studies.
+          </p>
+          {hasActiveFilters && (
+            <button type="button" onClick={resetFilters} className="btn btn-outline" style={{ marginTop: '0.4rem' }}>
+              Reset Filters
+            </button>
+          )}
+        </div>
+      ) : (
+        <div key={`${selectedCategory}-${onlyWithPdf}`} className="grid-2 stagger-grid">
+          {filteredProjects.map((study) => (
+            <article
+              key={study.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open case study: ${study.title}`}
+              onClick={() => onOpenCaseStudy(study)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onOpenCaseStudy(study);
+                }
+              }}
+              className="card card-interactive project-card"
+            >
+              {study.visual && (
+                <div className="project-card-cover">
+                  <img
+                    src={study.visual.coverSrc || study.visual.src}
+                    alt={study.visual.alt}
+                    loading="lazy"
+                  />
+                  <span className="badge project-card-badge">{study.category}</span>
+                  {study.artifacts?.[0]?.src && (
+                    <a
+                      href={study.artifacts[0].src}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      onKeyDown={(e) => e.stopPropagation()}
+                      className="project-card-artifact-pill"
+                      aria-label={`Open full PDF report for ${study.title}`}
+                      title={`Open full PDF report (${study.artifacts[0].pages} pages)`}
+                    >
+                      <FileText size={12} />
+                      <span>PDF Report</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  )}
                 </div>
+              )}
 
-                <div>
-                  <h2 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.32 }}>{study.title}</h2>
-                  <p className="text-muted" style={{ fontSize: '0.86rem', marginTop: '0.28rem', lineHeight: 1.5 }}>
-                    {study.subtitle}
+              <div className="project-card-body">
+                <div className="stack-md">
+                  <div className="flex-between">
+                    <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                      {study.organization}
+                    </span>
+                    <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                      {study.date}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h2 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.32 }}>{study.title}</h2>
+                    <p className="text-muted" style={{ fontSize: '0.86rem', marginTop: '0.28rem', lineHeight: 1.5 }}>
+                      {study.subtitle}
+                    </p>
+                  </div>
+
+                  <p className="text-secondary line-clamp-3" style={{ fontSize: '0.91rem', lineHeight: 1.62 }}>
+                    {study.summary}
                   </p>
-                </div>
 
-                <p className="text-secondary line-clamp-3" style={{ fontSize: '0.91rem', lineHeight: 1.62 }}>
-                  {study.summary}
-                </p>
-
-                <div className="stats-grid">
-                  {study.heroStats.map((st, i) => (
-                    <div key={i} className="subcard" style={{ padding: '0.7rem 0.8rem' }}>
-                      <div className="text-muted" style={{ fontSize: '0.72rem' }}>{st.label}</div>
-                      <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: '0.2rem' }}>
-                        {st.value}
+                  <div className="stats-grid">
+                    {study.heroStats.map((st, i) => (
+                      <div key={i} className="subcard" style={{ padding: '0.7rem 0.8rem' }}>
+                        <div className="text-muted" style={{ fontSize: '0.72rem' }}>{st.label}</div>
+                        <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: '0.2rem' }}>
+                          {st.value}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+                </div>
+
+                <div className="divider-top flex-between" style={{ fontSize: '0.84rem', gap: '0.75rem', marginTop: '1.25rem' }}>
+                  <span className="text-muted" style={{ minWidth: 0 }}>
+                    Role: <strong style={{ color: 'var(--text-main)' }}>{study.role}</strong>
+                  </span>
+                  <span className="text-accent" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
+                    Open Case Study <ChevronRight size={15} className="icon-shift" />
+                  </span>
                 </div>
               </div>
-
-              <div className="divider-top flex-between" style={{ fontSize: '0.84rem', gap: '0.75rem', marginTop: '1.25rem' }}>
-                <span className="text-muted" style={{ minWidth: 0 }}>
-                  Role: <strong style={{ color: 'var(--text-main)' }}>{study.role}</strong>
-                </span>
-                <span className="text-accent" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
-                  Open Case Study <ChevronRight size={15} className="icon-shift" />
-                </span>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

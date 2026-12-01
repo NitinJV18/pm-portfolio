@@ -7,9 +7,12 @@ import {
   Check,
   Link2,
   ExternalLink,
-  FileText
+  FileText,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2
 } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { PROFILE, CASE_STUDIES } from '../data/portfolioData';
 import { copyTextSafe } from '../utils/clipboard';
 
 const CaseStudyDiagram = lazy(() => import('./CaseStudyDiagram'));
@@ -21,15 +24,44 @@ const MODAL_TABS = [
   { id: 'financials', label: '4. Metrics & Financials' }
 ];
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export default function CaseStudyModal({
   study,
   modalTab,
   onTabChange,
+  onSelectStudy,
   onClose,
   onAskAi
 }) {
   const [copiedLink, setCopiedLink] = useState(false);
+  const [zoomedContent, setZoomedContent] = useState(null);
+  const modalWindowRef = useRef(null);
+  const lightboxRef = useRef(null);
+  const modalBodyRef = useRef(null);
   const closeBtnRef = useRef(null);
+
+  const currentIdx = CASE_STUDIES.findIndex((c) => c.id === study.id);
+  const totalStudies = CASE_STUDIES.length;
+  const prevStudy =
+    currentIdx >= 0 ? CASE_STUDIES[(currentIdx - 1 + totalStudies) % totalStudies] : null;
+  const nextStudy =
+    currentIdx >= 0 ? CASE_STUDIES[(currentIdx + 1) % totalStudies] : null;
+  const activeZoom = zoomedContent && zoomedContent.studyId === study.id ? zoomedContent : null;
+
+  const navigateStudy = (targetStudy) => {
+    if (!onSelectStudy || !targetStudy) return;
+    setZoomedContent(null);
+    setCopiedLink(false);
+    onSelectStudy(targetStudy, 'summary');
+  };
+
+  useEffect(() => {
+    if (modalBodyRef.current) {
+      modalBodyRef.current.scrollTop = 0;
+    }
+  }, [study.id, modalTab]);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement;
@@ -37,18 +69,65 @@ export default function CaseStudyModal({
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
 
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
       if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
         previouslyFocused.focus();
       }
     };
-  }, [onClose]);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (activeZoom) {
+          setZoomedContent(null);
+        } else {
+          onClose();
+        }
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const container = activeZoom ? lightboxRef.current : modalWindowRef.current;
+        if (!container) return;
+        const focusables = Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR));
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first || !container.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
+
+      if (!activeZoom && onSelectStudy && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowLeft' && prevStudy) {
+          e.preventDefault();
+          setZoomedContent(null);
+          setCopiedLink(false);
+          onSelectStudy(prevStudy, 'summary');
+        } else if (e.key === 'ArrowRight' && nextStudy) {
+          e.preventDefault();
+          setZoomedContent(null);
+          setCopiedLink(false);
+          onSelectStudy(nextStudy, 'summary');
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeZoom, onClose, onSelectStudy, prevStudy, nextStudy]);
 
   const handleCopyShareLink = async () => {
     const url = `${window.location.origin}${window.location.pathname}#projects/${study.id}`;
@@ -62,6 +141,7 @@ export default function CaseStudyModal({
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div
+        ref={modalWindowRef}
         className="modal-window"
         role="dialog"
         aria-modal="true"
@@ -81,15 +161,42 @@ export default function CaseStudyModal({
             </h2>
             <p className="text-muted" style={{ fontSize: '0.88rem' }}>{study.subtitle}</p>
           </div>
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={onClose}
-            className="theme-btn"
-            aria-label="Close case study modal"
-          >
-            <X size={18} />
-          </button>
+          <div className="modal-header-controls">
+            {onSelectStudy && currentIdx >= 0 && (
+              <div className="modal-nav-group" aria-label="Case study pagination">
+                <span className="font-mono text-muted modal-counter">
+                  {currentIdx + 1} / {totalStudies}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => navigateStudy(prevStudy)}
+                  className="theme-btn modal-nav-btn"
+                  aria-label={`Previous case study: ${prevStudy.title}`}
+                  title={`Previous: ${prevStudy.title} (Left Arrow)`}
+                >
+                  <ChevronLeft size={17} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateStudy(nextStudy)}
+                  className="theme-btn modal-nav-btn"
+                  aria-label={`Next case study: ${nextStudy.title}`}
+                  title={`Next: ${nextStudy.title} (Right Arrow)`}
+                >
+                  <ChevronRight size={17} />
+                </button>
+              </div>
+            )}
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={onClose}
+              className="theme-btn"
+              aria-label="Close case study modal"
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
 
         <div className="modal-tabs" role="tablist" aria-label="Case study sections">
@@ -107,7 +214,7 @@ export default function CaseStudyModal({
           ))}
         </div>
 
-        <div className="modal-body stack-md">
+        <div ref={modalBodyRef} className="modal-body stack-md">
           <div className="grid-4">
             {study.heroStats.map((st, i) => (
               <div key={i} className="subcard">
@@ -123,7 +230,20 @@ export default function CaseStudyModal({
             <div key="summary" className="stack-md modal-tab-panel">
               {study.visual && (
                 <figure className={`modal-visual ${study.visual.contain ? 'modal-visual-contain' : ''}`}>
-                  <img src={study.visual.src} alt={study.visual.alt} loading="lazy" />
+                  <button
+                    type="button"
+                    className="modal-visual-trigger"
+                    onClick={() =>
+                      setZoomedContent({ type: 'image', studyId: study.id, visual: study.visual })
+                    }
+                    aria-label={`Expand visual full screen: ${study.visual.alt}`}
+                  >
+                    <img src={study.visual.src} alt={study.visual.alt} loading="lazy" />
+                    <span className="modal-visual-zoom-pill" aria-hidden="true">
+                      <Maximize2 size={13} />
+                      <span>Click to expand</span>
+                    </span>
+                  </button>
                   {study.visual.caption && (
                     <figcaption>{study.visual.caption}</figcaption>
                   )}
@@ -202,9 +322,16 @@ export default function CaseStudyModal({
 
           {modalTab === 'architecture' && (
             <div key="architecture" className="stack-md modal-tab-panel">
-              <Suspense fallback={<div className="subcard text-muted">Loading architecture diagram...</div>}>
-                <CaseStudyDiagram studyId={study.id} />
-              </Suspense>
+              {activeZoom?.type === 'diagram' ? (
+                <div className="subcard text-muted">Viewing architecture diagram full screen...</div>
+              ) : (
+                <Suspense fallback={<div className="subcard text-muted">Loading architecture diagram...</div>}>
+                  <CaseStudyDiagram
+                    studyId={study.id}
+                    onExpand={() => setZoomedContent({ type: 'diagram', studyId: study.id })}
+                  />
+                </Suspense>
+              )}
               <div className="grid-2">
                 {study.solutionPillars.map((pillar, idx) => (
                   <div key={idx} className="subcard stack-sm">
@@ -326,6 +453,58 @@ export default function CaseStudyModal({
           </div>
         </div>
       </div>
+
+      {activeZoom && (
+        <div
+          className="lightbox-backdrop"
+          onClick={(e) => {
+            e.stopPropagation();
+            setZoomedContent(null);
+          }}
+        >
+          <div
+            ref={lightboxRef}
+            className="lightbox-window"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Expanded visual view"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="lightbox-header">
+              <span className="font-mono text-muted" style={{ fontSize: '0.78rem' }}>
+                {study.title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomedContent(null)}
+                className="theme-btn"
+                aria-label="Close expanded view"
+                autoFocus
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="lightbox-body">
+              {activeZoom.type === 'image' ? (
+                <figure className="lightbox-figure">
+                  <img
+                    src={activeZoom.visual.src}
+                    alt={activeZoom.visual.alt}
+                    className={activeZoom.visual.contain ? 'lightbox-img-contain' : ''}
+                  />
+                  {activeZoom.visual.caption && (
+                    <figcaption>{activeZoom.visual.caption}</figcaption>
+                  )}
+                </figure>
+              ) : (
+                <Suspense fallback={<div className="subcard text-muted">Loading diagram...</div>}>
+                  <CaseStudyDiagram studyId={activeZoom.studyId} expanded />
+                </Suspense>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

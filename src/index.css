@@ -1773,6 +1773,230 @@ input:focus-visible {
   margin-top: 0.22rem;
 }
 
+/* Keyboard Skip-to-Content Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.65rem 1.05rem;
+  border-radius: 0.7rem;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top 0.16s ease;
+}
+
+.skip-link:focus {
+  top: 0.85rem;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.main-content:focus {
+  outline: none;
+}
+
+/* Projects Search & Filter Toolbar */
+.projects-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 680px;
+}
+
+.projects-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+}
+
+.projects-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.projects-search-input {
+  width: 100%;
+  padding: 0.56rem 2.2rem 0.56rem 2.35rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projects-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.projects-search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.projects-search-clear {
+  position: absolute;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.projects-search-clear:hover {
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+}
+
+/* Modal Prev/Next Controls & Click-to-Zoom Lightbox */
+.modal-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.modal-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.modal-counter {
+  font-size: 0.74rem;
+  margin-right: 0.2rem;
+  white-space: nowrap;
+}
+
+.modal-visual-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.modal-visual-zoom-pill {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(11, 17, 32, 0.82);
+  color: #f8fafc;
+  border: 1px solid rgba(248, 250, 252, 0.22);
+  backdrop-filter: blur(8px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.86;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.modal-visual-trigger:hover .modal-visual-zoom-pill,
+.modal-visual-trigger:focus-visible .modal-visual-zoom-pill {
+  opacity: 1;
+  background-color: rgba(15, 118, 110, 0.94);
+  transform: translateY(-1px);
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: rgba(4, 8, 18, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: fadeIn 0.18s ease-out both;
+}
+
+.lightbox-window {
+  background-color: var(--bg-surface-solid);
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
+  width: min(1240px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-modal);
+  animation: modalPop 0.24s var(--ease-spring) both;
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.lightbox-body {
+  padding: 1.15rem;
+  overflow: auto;
+  flex: 1;
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.lightbox-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+}
+
+.lightbox-img-contain {
+  background-color: #ffffff;
+}
+
+.lightbox-figure figcaption {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 72ch;
+}
+
 /* Interactive Theme-Aware SVG Architecture & Strategy Diagrams */
 .diag-card {
   margin: 0;
@@ -1783,9 +2007,39 @@ input:focus-visible {
 }
 
 .diag-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   padding: 0.7rem 1.15rem;
   border-bottom: 1px solid var(--border-color);
   background-color: var(--bg-surface);
+}
+
+.diag-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.diag-expand-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.diag-card-expanded .diag-svg {
+  min-width: 820px;
 }
 
 .diag-scroll {
@@ -3057,8 +3311,25 @@ input:focus-visible {
     animation: sheetSlideUp 0.3s var(--ease-spring) both;
   }
 
+  .projects-toolbar {
+    align-items: stretch;
+    max-width: 100%;
+  }
+
+  .projects-search-wrap {
+    max-width: 100%;
+  }
+
   .modal-header {
     padding: 1rem 1.1rem;
+  }
+
+  .modal-counter {
+    display: none;
+  }
+
+  .lightbox-backdrop {
+    padding: 0.6rem;
   }
 
   .modal-tabs {

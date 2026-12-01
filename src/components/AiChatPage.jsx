@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Sparkles,
   RotateCcw,
@@ -55,6 +55,14 @@ export default function AiChatPage({
   chatEndRef
 }) {
   const [copiedMsgIdx, setCopiedMsgIdx] = useState(null);
+  const textareaRef = useRef(null);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(220, Math.max(76, el.scrollHeight))}px`;
+  }, [chatQuery]);
 
   const handleCopyReply = async (text, idx) => {
     const ok = await copyTextSafe(text);
@@ -271,7 +279,8 @@ export default function AiChatPage({
 
           <form onSubmit={handleSubmit} className="chat-composer-box">
             <textarea
-              rows={3}
+              ref={textareaRef}
+              rows={2}
               placeholder="Ask anything about Nitin's work and story, or paste a role description to explore alignment..."
               value={chatQuery}
               onChange={(e) => onChatQueryChange(e.target.value)}

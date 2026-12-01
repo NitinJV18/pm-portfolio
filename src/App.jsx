@@ -19,7 +19,46 @@ const CaseStudyModal = lazy(() => import('./components/CaseStudyModal'));
 
 const CURRENT_YEAR = new Date().getFullYear();
 const AI_BACKEND_BASE = 'https://pm-portfolio-backend-1qdk.onrender.com';
+const CHAT_STORAGE_KEY = 'nv-portfolio-chat-v1';
 const VALID_PAGES = new Set(['overview', 'experience', 'projects', 'certifications', 'ai-assistant']);
+
+function loadSavedChatHistory() {
+  try {
+    const raw = sessionStorage.getItem(CHAT_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (m) =>
+          m &&
+          (m.sender === 'user' || m.sender === 'ai') &&
+          typeof m.text === 'string' &&
+          m.text.trim().length > 0
+      )
+      .slice(-40);
+  } catch {
+    return [];
+  }
+}
+
+function sleepWithAbort(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException('Aborted', 'AbortError'));
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException('Aborted', 'AbortError'));
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
 
 function parseHashRoute() {
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
@@ -54,7 +93,7 @@ export default function App() {
 
   // Portfolio AI Chat State
   const [chatQuery, setChatQuery] = useState('');
-  const [chatHistory, setChatHistory] = useState([]);
+  const [chatHistory, setChatHistory] = useState(loadSavedChatHistory);
   const [isThinking, setIsThinking] = useState(false);
   const [serverStatus, setServerStatus] = useState('waking'); // 'waking' | 'ready' | 'offline'
   const wakeInFlightRef = useRef(false);
@@ -84,6 +123,15 @@ export default function App() {
 
   useEffect(() => {
     chatHistoryRef.current = chatHistory;
+    try {
+      if (chatHistory.length === 0) {
+        sessionStorage.removeItem(CHAT_STORAGE_KEY);
+      } else {
+        sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatHistory.slice(-40)));
+      }
+    } catch {
+      // Ignore storage quota or private-mode errors
+    }
   }, [chatHistory]);
 
   useEffect(() => {
@@ -190,7 +238,7 @@ export default function App() {
     setChatHistory((prev) => [...prev, { sender: 'user', text: userMsg }]);
     setIsThinking(true);
 
-    try {
+    const executeRequest = async () => {
       // Attempt low-latency SSE streaming first
       const streamRes = await fetch(`${AI_BACKEND_BASE}/api/chat/stream`, {
         method: 'POST',
@@ -250,6 +298,12 @@ export default function App() {
         return;
       }
 
+      if (streamRes.status === 502 || streamRes.status === 503 || streamRes.status === 504) {
+        const transientErr = new Error('Cold start wakeup');
+        transientErr.isTransient = true;
+        throw transientErr;
+      }
+
       // Graceful fallback to standard JSON endpoint
       const response = await fetch(`${AI_BACKEND_BASE}/api/chat`, {
         method: 'POST',
@@ -257,6 +311,12 @@ export default function App() {
         body: JSON.stringify({ message: userMsg, history: recentHistory }),
         signal: controller.signal
       });
+
+      if (response.status === 502 || response.status === 503 || response.status === 504) {
+        const transientErr = new Error('Cold start wakeup');
+        transientErr.isTransient = true;
+        throw transientErr;
+      }
 
       const data = await response.json();
       if (response.ok) {
@@ -270,6 +330,18 @@ export default function App() {
           text: data.reply || data.error || 'Sorry, no response received.'
         }
       ]);
+    };
+
+    try {
+      try {
+        await executeRequest();
+      } catch (firstErr) {
+        if (firstErr?.name === 'AbortError') throw firstErr;
+        // Auto-retry once on Render cold-start network or 502/503/504 wakeup
+        setServerStatus('waking');
+        await sleepWithAbort(3500, controller.signal);
+        await executeRequest();
+      }
     } catch (err) {
       if (err?.name === 'AbortError') return;
       setChatHistory((prev) => [
@@ -365,6 +437,10 @@ export default function App() {
 
   return (
     <div className={`app-shell ${theme === 'dark' ? 'dark-theme' : ''}`}>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       <Header
         navItems={navItems}
         activePage={activePage}
@@ -376,7 +452,11 @@ export default function App() {
       />
 
       <ErrorBoundary>
-        <main className={activePage === 'ai-assistant' ? 'main-content main-content-fullscreen' : 'container main-content'}>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className={activePage === 'ai-assistant' ? 'main-content main-content-fullscreen' : 'container main-content'}
+        >
           {activePage === 'overview' && (
             <OverviewPage
               navigateTo={navigateTo}
@@ -421,6 +501,7 @@ export default function App() {
               study={activeCaseStudy}
               modalTab={modalTab}
               onTabChange={setModalTab}
+              onSelectStudy={openCaseStudy}
               onClose={closeCaseStudy}
               onAskAi={handleAskAiWithScenario}
             />
@@ -454,6 +535,7 @@ export default function App() {
               type="button"
               key={item.id}
               onClick={() => navigateTo(item.id)}
+              aria-current={activePage === item.id ? 'page' : undefined}
               className={`mobile-nav-item ${item.isAi ? 'mobile-nav-item-ai' : ''} ${activePage === item.id ? 'active' : ''}`}
             >
               <span className="mobile-nav-icon">

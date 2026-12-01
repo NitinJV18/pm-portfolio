@@ -1,4 +1,5 @@
 import React from 'react';
+import { Maximize2 } from 'lucide-react';
 
 function ArrowDefs({ idPrefix }) {
   return (
@@ -111,7 +112,7 @@ const DIAGRAM_META = {
   }
 };
 
-export default function CaseStudyDiagram({ studyId }) {
+export default function CaseStudyDiagram({ studyId, onExpand, expanded = false }) {
   const meta = DIAGRAM_META[studyId];
   if (!meta) return null;
 
@@ -328,11 +329,22 @@ export default function CaseStudyDiagram({ studyId }) {
   };
 
   return (
-    <figure className="diag-card">
+    <figure className={`diag-card ${expanded ? 'diag-card-expanded' : ''}`}>
       <div className="diag-card-head">
         <span className="eyebrow" style={{ marginBottom: 0 }}>
           System &amp; Strategy Diagram · {meta.eyebrow}
         </span>
+        {onExpand && !expanded && (
+          <button
+            type="button"
+            onClick={onExpand}
+            className="diag-expand-btn"
+            aria-label={`Expand ${meta.eyebrow} diagram full screen`}
+          >
+            <Maximize2 size={13} />
+            <span>Expand</span>
+          </button>
+        )}
       </div>
       <div className="diag-scroll">{renderSvg()}</div>
       <figcaption className="diag-caption">{meta.caption}</figcaption>
