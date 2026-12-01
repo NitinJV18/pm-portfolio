@@ -478,11 +478,11 @@
         }
       ],
       "visual": {
-        "coverSrc": "projects/ocean-view-cover.jpg",
-        "src": "projects/ocean-view-blueprint.jpg",
+        "coverSrc": "projects/fitseal-cover.jpg",
+        "src": "projects/fitseal-blueprint.jpg",
         "contain": true,
-        "alt": "FitSeal 6-step face-scan kiosk journey, 30+ point facial anthropometry diagram, and guest Fit Card",
-        "caption": "FitSeal (originally piloted as Ocean View) 6-step kiosk workflow, 30+ point facial anthropometry diagram, and guest Fit Card (NC State PIL)"
+        "alt": "FitSeal 6-step face-scan kiosk journey, 30+ point facial anthropometry diagram, and FitSeal Fit Card",
+        "caption": "FitSeal 6-step kiosk workflow, 30+ point facial anthropometry diagram, and guest Fit Card (NC State PIL)"
       },
       "heroStats": [
         {
