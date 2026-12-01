@@ -61,12 +61,7 @@ const PILLAR_ICONS = {
 
 const FEATURED_STUDY_IDS = ['ocean-view-pil', 'medical-nlp', 'openai-smb', 'caterpillar-taas'];
 
-const INITIAL_CHAT_HISTORY = [
-  {
-    sender: 'ai',
-    text: `Welcome. I am **Nitin's Portfolio AI & Role-Fit Assistant**.\n* **Explore Nitin's Background:** Ask about his transition from Amdocs to NC State M.E.M., his international leadership experience in Malaysia, verified Agile metrics, or any of his **${CASE_STUDIES.length} case studies**.\n* **Evaluate Role Fit:** Paste a full **Job Description** below for a structured breakdown of aligned experience, relevant case studies, ramp considerations, and tailored interview questions.`
-  }
-];
+const INITIAL_CHAT_HISTORY = [];
 
 const VALID_PAGES = new Set(['overview', 'experience', 'projects', 'certifications', 'ai-assistant']);
 
@@ -87,11 +82,34 @@ function parseHashRoute() {
   return { page: 'overview', study: null };
 }
 
+const WELCOME_PROMPT_CARDS = [
+  {
+    tag: 'Personal Story',
+    title: 'Turning Point & Leadership',
+    prompt: "Walk me through Nitin's turning point at Amdocs, his Malaysia leadership story, and core values."
+  },
+  {
+    tag: 'JD Role Fit',
+    title: 'AI Product Manager Fit',
+    prompt: 'Evaluate Nitin for an AI Product Manager role with matching metrics, case studies, and ramp areas.'
+  },
+  {
+    tag: 'JD Role Fit',
+    title: 'Technical Program Manager Fit',
+    prompt: 'Evaluate Nitin for a Technical Program Manager (TPM) role with verified experience and governance proof.'
+  },
+  {
+    tag: 'Case Studies',
+    title: 'Ocean View PIL & OpenAI SMB',
+    prompt: 'Summarize the key decisions, architecture, and numbers behind Ocean View PIL and OpenAI ChatGPT Business.'
+  }
+];
+
 const SUGGESTED_PROMPTS = [
-  "Tell me about Nitin's turning point & Malaysia leadership story",
-  'Evaluate Nitin for an AI Product Manager role',
-  'Evaluate Nitin for a Technical Program Manager (TPM) role',
-  'Highlight Ocean View PIL & OpenAI SMB case studies'
+  "Nitin's Amdocs turning point & values",
+  'Evaluate for AI Product Manager',
+  'Evaluate for Technical Program Manager',
+  'Top metrics across case studies'
 ];
 
 const LinkedInLogo = ({ size = 16, ...props }) => (
@@ -121,6 +139,7 @@ export default function App() {
   const [activeCaseStudy, setActiveCaseStudy] = useState(() => parseHashRoute().study);
   const [modalTab, setModalTab] = useState('summary');
   const [copiedId, setCopiedId] = useState(null);
+  const [copiedMsgIdx, setCopiedMsgIdx] = useState(null);
   const [expandedCertId, setExpandedCertId] = useState(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -318,12 +337,18 @@ export default function App() {
     return value;
   };
 
+  const copyChatReply = (text, idx) => {
+    navigator.clipboard.writeText(text);
+    setCopiedMsgIdx(idx);
+    setTimeout(() => setCopiedMsgIdx(null), 2000);
+  };
+
   const sendChatMessage = async (rawMessage) => {
     const userMsg = rawMessage.trim();
     if (!userMsg || isThinking) return;
 
-    // Pass recent conversation turns (excluding the static greeting) for multi-turn memory
-    const recentHistory = chatHistory.slice(1).slice(-8);
+    // Pass recent conversation turns for multi-turn memory
+    const recentHistory = chatHistory.slice(-8);
 
     setChatQuery('');
     setChatHistory((prev) => [...prev, { sender: 'user', text: userMsg }]);
@@ -588,6 +613,13 @@ export default function App() {
               </div>
             </section>
 
+            {/* Interactive Story & Journey Timeline */}
+            <JourneyTimeline
+              items={JOURNEY_TIMELINE}
+              onViewFullResume={() => navigateTo('experience')}
+              onAskAboutStory={handleAskAiWithScenario}
+            />
+
             {/* Get to Know Me: Personal Story, Leadership & Purpose */}
             <section className="stack-md">
               <div className="flex-between">
@@ -626,13 +658,6 @@ export default function App() {
                 ))}
               </div>
             </section>
-
-            {/* Interactive Story & Journey Timeline (Option A: Natural Narrative Flow) */}
-            <JourneyTimeline
-              items={JOURNEY_TIMELINE}
-              onViewFullResume={() => navigateTo('experience')}
-              onAskAboutStory={handleAskAiWithScenario}
-            />
 
             {/* Engineering Management 4-Pillar Scope */}
             <section className="stack-md">
@@ -950,16 +975,21 @@ export default function App() {
           <div key="ai-assistant" className="chat-container page-transition">
             <div className="chat-header">
               <div className="chat-header-inner">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0 }}>
-                  <div className="chat-avatar chat-avatar-ai" style={{ width: '40px', height: '40px', marginTop: 0 }}>
-                    <Sparkles size={18} />
+                <div className="chat-brand-bar">
+                  <div className="chat-avatar chat-avatar-ai chat-brand-icon">
+                    <Sparkles size={17} />
                   </div>
                   <div style={{ minWidth: 0 }}>
-                    <h1 style={{ fontSize: '1.12rem', fontWeight: 700, lineHeight: 1.25 }}>
-                      Nitin&apos;s Portfolio AI &amp; Job Description Fitter
-                    </h1>
-                    <p className="text-muted" style={{ fontSize: '0.82rem', marginTop: '0.15rem' }}>
-                      Ask about Nitin&apos;s background &amp; {CASE_STUDIES.length} case studies, or paste a full Job Description for a structured role-fit evaluation.
+                    <div className="chat-title-row">
+                      <h1 className="chat-header-title">
+                        Portfolio AI &amp; JD Fitter
+                      </h1>
+                      <span className="tag font-mono" style={{ fontSize: '0.68rem', padding: '0.16rem 0.5rem' }}>
+                        Q&amp;A + Role Fit
+                      </span>
+                    </div>
+                    <p className="text-muted chat-header-sub">
+                      Grounded in Nitin&apos;s verified experience, {CASE_STUDIES.length} case studies &amp; leadership story
                     </p>
                   </div>
                 </div>
@@ -986,14 +1016,14 @@ export default function App() {
                       Wake AI Server
                     </button>
                   )}
-                  {chatHistory.length > 1 && (
+                  {chatHistory.length > 0 && (
                     <button
                       type="button"
                       onClick={handleResetChat}
                       disabled={isThinking}
                       className="btn btn-outline"
-                      style={{ padding: '0.4rem 0.75rem', fontSize: '0.78rem' }}
-                      title="Reset conversation"
+                      style={{ padding: '0.4rem 0.8rem', fontSize: '0.78rem' }}
+                      title="Start a fresh conversation"
                     >
                       <RotateCcw size={13} />
                       New Chat
@@ -1005,50 +1035,107 @@ export default function App() {
 
             <div className="chat-messages">
               <div className="chat-messages-inner">
-                {chatHistory.map((msg, idx) => (
-                  <div
-                    key={idx}
-                    className={`chat-row ${msg.sender === 'user' ? 'chat-row-user' : 'chat-row-ai'}`}
-                  >
-                    <div className={`chat-avatar ${msg.sender === 'user' ? 'chat-avatar-user' : 'chat-avatar-ai'}`}>
-                      {msg.sender === 'user' ? 'YOU' : <Sparkles size={15} />}
+                {chatHistory.length === 0 ? (
+                  <div className="chat-welcome">
+                    <div className="chat-welcome-icon">
+                      <Sparkles size={24} />
                     </div>
-                    <div
-                      className={`chat-bubble ${msg.sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'}`}
-                    >
-                      <span className="chat-sender">
-                        {msg.sender === 'user' ? 'Recruiter / You' : 'Portfolio Assistant'}
-                      </span>
-                      {msg.sender === 'ai' ? (
-                        <ChatMarkdown content={msg.text} />
-                      ) : (
-                        <div style={{ whiteSpace: 'pre-wrap' }}>{msg.text}</div>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                    <h2 className="chat-welcome-title">
+                      Ask anything about Nitin, or paste a full Job Description.
+                    </h2>
+                    <p className="chat-welcome-sub">
+                      Get direct, verified answers with exact metrics, or paste a Job Description below for an instant structured Role-Fit Breakdown.
+                    </p>
 
-                {isThinking && (
-                  <div className="chat-row chat-row-ai">
-                    <div className="chat-avatar chat-avatar-ai">
-                      <Sparkles size={15} />
-                    </div>
-                    <div className="chat-bubble chat-bubble-ai">
-                      <span className="chat-sender">Portfolio Assistant</span>
-                      <div className="chat-typing">
-                        <span>
-                          {serverStatus === 'ready'
-                            ? 'Thinking'
-                            : 'Waking up server & thinking (first reply may take ~30s)'}
-                        </span>
-                        <span className="chat-typing-dots" aria-hidden="true">
-                          <span />
-                          <span />
-                          <span />
-                        </span>
-                      </div>
+                    <div className="chat-welcome-grid">
+                      {WELCOME_PROMPT_CARDS.map((card, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          disabled={isThinking}
+                          onClick={() => sendChatMessage(card.prompt)}
+                          className="chat-prompt-card"
+                        >
+                          <div className="chat-prompt-card-top">
+                            <span className="eyebrow" style={{ marginBottom: 0 }}>{card.tag}</span>
+                            <ArrowUpRight size={15} className="text-muted chat-prompt-arrow" />
+                          </div>
+                          <div className="chat-prompt-card-title">{card.title}</div>
+                          <div className="chat-prompt-card-desc">{card.prompt}</div>
+                        </button>
+                      ))}
                     </div>
                   </div>
+                ) : (
+                  <>
+                    {chatHistory.map((msg, idx) => (
+                      <div
+                        key={idx}
+                        className={`chat-row ${msg.sender === 'user' ? 'chat-row-user' : 'chat-row-ai'}`}
+                      >
+                        <div className={`chat-avatar ${msg.sender === 'user' ? 'chat-avatar-user' : 'chat-avatar-ai'}`}>
+                          {msg.sender === 'user' ? 'YOU' : <Sparkles size={15} />}
+                        </div>
+                        <div
+                          className={`chat-bubble ${msg.sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'}`}
+                        >
+                          <div className="chat-bubble-head">
+                            <span className="chat-sender" style={{ marginBottom: 0 }}>
+                              {msg.sender === 'user' ? 'You' : 'Portfolio Assistant'}
+                            </span>
+                            {msg.sender === 'ai' && (
+                              <button
+                                type="button"
+                                onClick={() => copyChatReply(msg.text, idx)}
+                                className="chat-copy-btn"
+                                title="Copy response"
+                              >
+                                {copiedMsgIdx === idx ? (
+                                  <>
+                                    <Check size={12} />
+                                    <span>Copied</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy size={12} />
+                                    <span>Copy</span>
+                                  </>
+                                )}
+                              </button>
+                            )}
+                          </div>
+                          {msg.sender === 'ai' ? (
+                            <ChatMarkdown content={msg.text} />
+                          ) : (
+                            <div style={{ whiteSpace: 'pre-wrap' }}>{msg.text}</div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+
+                    {isThinking && (
+                      <div className="chat-row chat-row-ai">
+                        <div className="chat-avatar chat-avatar-ai">
+                          <Sparkles size={15} />
+                        </div>
+                        <div className="chat-bubble chat-bubble-ai">
+                          <span className="chat-sender">Portfolio Assistant</span>
+                          <div className="chat-typing">
+                            <span>
+                              {serverStatus === 'ready'
+                                ? 'Analyzing verified portfolio data'
+                                : 'Waking up server & analyzing (first reply may take ~30s)'}
+                            </span>
+                            <span className="chat-typing-dots" aria-hidden="true">
+                              <span />
+                              <span />
+                              <span />
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </>
                 )}
 
                 <div ref={chatEndRef} />
@@ -1057,39 +1144,45 @@ export default function App() {
 
             <div className="chat-composer-wrap">
               <div className="chat-composer-inner">
-                <div className="chat-suggestions">
-                  {SUGGESTED_PROMPTS.map((prompt, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      disabled={isThinking}
-                      onClick={() => sendChatMessage(prompt)}
-                      className="chat-chip"
-                    >
-                      {prompt}
-                    </button>
-                  ))}
-                </div>
+                {chatHistory.length > 0 && (
+                  <div className="chat-suggestions">
+                    {SUGGESTED_PROMPTS.map((prompt, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        disabled={isThinking}
+                        onClick={() => sendChatMessage(prompt)}
+                        className="chat-chip"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-                <form onSubmit={handleSendMessage} className="chat-input-bar">
+                <form onSubmit={handleSendMessage} className="chat-composer-box">
                   <textarea
                     rows={3}
-                    placeholder="Ask a question about Nitin, or paste a full Job Description to evaluate role fit... (Enter to send, Shift+Enter for new line)"
+                    placeholder="Ask a direct question about Nitin, or paste a full Job Description here to evaluate role fit..."
                     value={chatQuery}
                     onChange={(e) => setChatQuery(e.target.value)}
                     onKeyDown={handleChatKeyDown}
                     disabled={isThinking}
-                    className="input-field chat-textarea"
-                    style={{ flex: 1 }}
+                    className="chat-composer-textarea"
                   />
-                  <button
-                    type="submit"
-                    disabled={isThinking || !chatQuery.trim()}
-                    className="btn btn-primary chat-send-btn"
-                  >
-                    <Send size={16} />
-                    {isThinking ? 'Sending...' : 'Send'}
-                  </button>
+                  <div className="chat-composer-bar">
+                    <span className="chat-composer-hint">
+                      Enter to send · Shift + Enter for new line · Supports full Job Descriptions
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={isThinking || !chatQuery.trim()}
+                      className="btn btn-primary chat-send-btn"
+                    >
+                      <Send size={15} />
+                      <span>{isThinking ? 'Sending...' : 'Send'}</span>
+                    </button>
+                  </div>
                 </form>
               </div>
             </div>

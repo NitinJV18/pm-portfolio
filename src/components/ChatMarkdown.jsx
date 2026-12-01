@@ -62,6 +62,9 @@ function normalizeMarkdown(rawText) {
   // split them onto their own lines so they render as clean bullet items.
   text = text.replace(/([:.!?])\s+\*\s+(\*\*)/g, '$1\n* $2');
 
+  // Keep output clean and free of sentence em-dashes
+  text = text.replace(/\s*—\s*/g, ', ');
+
   return text;
 }
 
