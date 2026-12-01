@@ -47,25 +47,42 @@ export default function ProjectsPage({
 
   return (
     <div key="projects" className="stack-lg page-transition">
-      <div className="page-header">
-        <div>
-          <span className="eyebrow">Complete Portfolio Directory</span>
-          <h1 className="page-title">
-            Product Builds, AI Pipelines &amp; Strategic Case Studies ({filteredProjects.length})
-          </h1>
-          <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-            Select any project card to review the executive summary, solution architecture, go-to-market plan, and financial model.
-          </p>
+      <div className="stack-md">
+        <div className="page-header" style={{ paddingBottom: '1rem' }}>
+          <div>
+            <span className="eyebrow">Complete Portfolio Directory</span>
+            <h1 className="page-title">
+              Product Builds, AI Pipelines &amp; Strategic Case Studies ({filteredProjects.length})
+            </h1>
+            <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
+              Select any project card to review the executive summary, solution architecture, go-to-market plan, and financial model.
+            </p>
+          </div>
         </div>
 
-        <div className="projects-toolbar">
+        <div className="projects-controls">
+          <div className="projects-filter-pills filter-bar" role="tablist" aria-label="Filter projects by category">
+            {CATEGORIES.map((cat) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === cat}
+                key={cat}
+                onClick={() => onSelectCategory(cat)}
+                className={`nav-tab projects-filter-tab ${selectedCategory === cat ? 'active' : ''}`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
           <div className="projects-search-wrap">
-            <Search size={15} className="projects-search-icon" aria-hidden="true" />
+            <Search size={14} className="projects-search-icon" aria-hidden="true" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills, domains, or tools (e.g. PLM, BERT, GTM)..."
+              placeholder="Search skills, tools, or topics..."
               aria-label="Search projects and case studies"
               className="projects-search-input"
             />
@@ -76,23 +93,9 @@ export default function ProjectsPage({
                 className="projects-search-clear"
                 aria-label="Clear search"
               >
-                <X size={14} />
+                <X size={13} />
               </button>
             )}
-          </div>
-
-          <div className="btn-row filter-bar" style={{ gap: '0.4rem' }}>
-            {CATEGORIES.map((cat) => (
-              <button
-                type="button"
-                key={cat}
-                onClick={() => onSelectCategory(cat)}
-                className={`nav-tab ${selectedCategory === cat ? 'active' : ''}`}
-                style={{ border: '1px solid var(--border-color)' }}
-              >
-                {cat}
-              </button>
-            ))}
           </div>
         </div>
       </div>
