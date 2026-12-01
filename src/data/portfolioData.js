@@ -2,9 +2,9 @@ export const PROFILE = {
   name: 'Nitin Jeremiah Vedanand',
   shortName: 'Nitin Vedanand',
   role: 'Engineering Management • Product, Project & Program Leadership',
-  credentialsBadge: 'CSPO® • M.E.M. @ NC State (3.9 GPA)',
+  credentialsBadge: 'CSPO® • MEM Student @ NC State (3.9 GPA)',
   tagline: 'I unite engineering rigor, business strategy, and people-first leadership.',
-  bio: 'Former Software Engineer at Amdocs now pursuing my Master of Engineering Management at NC State (3.9 GPA) as a Certified Scrum Product Owner (CSPO®). Guided by values rooted in my Christian faith, I partner with engineering, design, and business teams to build practical products that make lives better.',
+  bio: 'Former Software Engineer at Amdocs and current Master of Engineering Management (MEM) student at NC State (3.9 GPA), certified as a Scrum Product Owner (CSPO®). Grounded in values rooted in my Christian faith, I partner with engineering, design, and business teams to build practical products that make lives better.',
   location: 'Raleigh, NC',
   phone: '984-382-9995',
   emailPrimary: 'nitinjvedanand@gmail.com',
@@ -15,20 +15,12 @@ export const PROFILE = {
   aiSimUrl: 'https://ncsu-camp.onrender.com/'
 };
 
-export const EXECUTIVE_SNAPSHOT = {
-  availability: 'Open to Engineering, Product, Project & TPM Roles',
-  currentFocus: 'M.E.M. Candidate at NC State (3.9 GPA) & Program Manager Assistant overseeing 52+ clubs',
-  priorIndustry: '2 years in enterprise software engineering & Agile delivery at Amdocs',
-  credentials: ['CSPO®', 'Aha! PM', 'HRCI® & SHRM®', 'Shelton Leadership'],
-  values: ['Empathy', 'Forgiveness', 'Integrity', 'Going the Extra Mile']
-};
-
 export const ABOUT_NARRATIVE = [
   {
     id: 'turning-point',
     eyebrow: '01 · Turning Point',
     title: 'From Writing Code to Leading the Whole Business',
-    body: 'After two years building enterprise software and leading Agile delivery at Amdocs, I wanted to understand how an entire business succeeds. Pursuing my Master of Engineering Management at NC State lets me connect engineering execution with customer discovery, strategy, and operations.'
+    body: 'After two years building enterprise software and leading Agile delivery at Amdocs, I wanted to understand how an entire business succeeds. As a Master of Engineering Management (MEM) student at NC State, I connect engineering execution with customer discovery, strategy, and operations.'
   },
   {
     id: 'culture-builder',
@@ -183,12 +175,12 @@ export const JOURNEY_TIMELINE = [
     laneRow: 0,
     period: 'Aug 2025 – May 2027',
     duration: 'In Progress',
-    shortTitle: 'NC State M.E.M. (3.9)',
+    shortTitle: 'NC State MEM (3.9)',
     track: 'education',
     trackLabel: 'Education',
     chapter: 'Current Degree',
     accent: true,
-    title: 'Master of Engineering Management (M.E.M.)',
+    title: 'Master of Engineering Management (MEM)',
     org: 'North Carolina State University • Raleigh, NC',
     story:
       'Integrating applied AI, engineering economics, and Product Lifecycle Management while maintaining a 3.9 GPA. Delivered hands-on projects including Ocean View (Product Innovation Lab) and Clinical BERT NLP alongside earning CSPO® certification.',
@@ -253,65 +245,11 @@ export const JOURNEY_TIMELINE = [
   }
 ];
 
-export const MANAGEMENT_PILLARS = [
-  {
-    id: 'product',
-    eyebrow: '01 · Product Management',
-    title: 'Strategy & Commercialization',
-    summary: 'Translating customer discovery into prioritized roadmaps, pricing models, and defensible P&L cases.',
-    proof: ['CSPO® & Aha!', '$480K Feature Revenue']
-  },
-  {
-    id: 'project',
-    eyebrow: '02 · Project Management',
-    title: 'Predictable Agile Delivery',
-    summary: 'Driving disciplined sprint execution, scope control, and automated CI/CD release velocity.',
-    proof: ['+25% Velocity', '90%+ Sprint KPI']
-  },
-  {
-    id: 'program',
-    eyebrow: '03 · Program Management',
-    title: 'Cross-Functional Governance',
-    summary: 'Coordinating multi-team milestones, operational compliance, and end-to-end product lifecycle risk.',
-    proof: ['3 Pillars in 6 Mos', '52+ Clubs Ops']
-  },
-  {
-    id: 'engineering',
-    eyebrow: '04 · Engineering Leadership',
-    title: 'Technical & People Fluency',
-    summary: 'Combining hands-on AI/ML and full-stack experience with empathetic, high-trust team leadership.',
-    proof: ['99% Clinical NLP', 'HRCI® & SHRM®']
-  }
-];
-
-export const IMPACT_METRICS = [
-  {
-    label: 'Agile Delivery',
-    value: '+25% / 90%+',
-    sub: 'Sprint velocity & KPI sustained at Amdocs'
-  },
-  {
-    label: '0-to-1 Product Revenue',
-    value: '$480K',
-    sub: 'Concept-to-launch ownership at ECBEE'
-  },
-  {
-    label: 'Commercial Strategy',
-    value: '$1.21B / $80M',
-    sub: 'OpenAI SMB & Caterpillar TaaS models'
-  },
-  {
-    label: 'Applied AI Accuracy',
-    value: '99% / 98%',
-    sub: 'Clinical BERT privacy & EEG ML pipelines'
-  }
-];
-
 export const EDUCATION = [
   {
     school: 'North Carolina State University',
     location: 'Raleigh, NC',
-    degree: 'Master of Engineering Management (M.E.M.)',
+    degree: 'Master of Engineering Management (MEM)',
     period: 'Aug 2025 – May 2027',
     gpa: '3.9 / 4.0',
     coursework: [

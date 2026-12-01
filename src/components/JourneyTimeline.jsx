@@ -358,7 +358,7 @@ export default function JourneyTimeline({
 
               const shortDisplay = item.shortTitle
                 .replace(' B.Tech CS & Business', ' B.Tech')
-                .replace(' M.E.M. (3.9)', ' M.E.M.')
+                .replace(' MEM (3.9)', ' MEM')
                 .replace(' SWE Associate', '')
                 .replace(' Program Mgr Asst', ' Ops')
                 .replace('Zealous Community', 'Zealous')

@@ -463,7 +463,7 @@ export default function App() {
                 <div className="stack-sm" style={{ gap: '0.95rem' }}>
                   <div>
                     <span className="badge">
-                      NC State M.E.M. (3.9 GPA) • CSPO® • Raleigh, NC
+                      NC State MEM Student (3.9 GPA) • CSPO® • Raleigh, NC
                     </span>
                   </div>
 
@@ -517,7 +517,7 @@ export default function App() {
                   <div className="hero-bio-item">
                     <span className="hero-bio-label">Currently</span>
                     <span className="hero-bio-value">
-                      M.E.M. Candidate at NC State (3.9 GPA) &amp; Program Manager Assistant
+                      MEM Student at NC State (3.9 GPA) &amp; Program Manager Assistant
                     </span>
                   </div>
                   <div className="hero-bio-item">
@@ -569,23 +569,9 @@ export default function App() {
 
             {/* Get to Know Me: Clean Personal Narrative */}
             <section className="stack-md">
-              <div className="flex-between">
-                <div>
-                  <span className="eyebrow">Get to Know Me</span>
-                  <h2 className="section-title">My Story, Values &amp; Perspective</h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleAskAiWithScenario(
-                      "Give me a concise executive introduction to Nitin: his turning point from Amdocs to NC State M.E.M., his Malaysia leadership story, and the values he brings to a team."
-                    )
-                  }
-                  className="btn btn-outline"
-                >
-                  <Sparkles size={15} />
-                  Ask AI About My Story
-                </button>
+              <div>
+                <span className="eyebrow">Get to Know Me</span>
+                <h2 className="section-title">My Story, Values &amp; Perspective</h2>
               </div>
 
               <div className="grid-3 stagger-grid">
@@ -845,7 +831,7 @@ export default function App() {
                       </p>
                     </div>
 
-                    <p className="text-secondary" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>
+                    <p className="text-secondary line-clamp-3" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>
                       {study.summary}
                     </p>
 
@@ -861,12 +847,12 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="divider-top flex-between" style={{ fontSize: '0.85rem' }}>
-                    <span className="text-muted">
+                  <div className="divider-top flex-between" style={{ fontSize: '0.85rem', gap: '0.75rem' }}>
+                    <span className="text-muted" style={{ minWidth: 0 }}>
                       My Role: <strong style={{ color: 'var(--text-main)' }}>{study.role}</strong>
                     </span>
-                    <span className="text-accent" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                      Open Full Case Study <ChevronRight size={15} className="icon-shift" />
+                    <span className="text-accent" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
+                      Open Case Study <ChevronRight size={15} className="icon-shift" />
                     </span>
                   </div>
                 </div>
@@ -1333,7 +1319,7 @@ export default function App() {
                     <h3 className="section-title" style={{ fontSize: '1.05rem' }}>
                       <CheckCircle2 size={17} className="text-accent" /> Key Product & Program Takeaways
                     </h3>
-                    <div className="grid-3">
+                    <div className={activeCaseStudy.takeaways.length === 2 ? 'grid-2' : 'grid-3'}>
                       {activeCaseStudy.takeaways.map((tk, idx) => (
                         <div key={idx} className="subcard" style={{ fontSize: '0.88rem', lineHeight: 1.6 }}>
                           {tk}

@@ -55,7 +55,7 @@ const PORTFOLIO_KNOWLEDGE = {
     education: [
       {
         school: 'North Carolina State University',
-        degree: 'Master of Engineering Management (M.E.M.)',
+        degree: 'Master of Engineering Management (MEM) Student',
         period: 'Aug 2025 – May 2027',
         gpa: '3.9 / 4.0',
         coursework: [

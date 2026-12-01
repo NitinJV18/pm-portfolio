@@ -1236,6 +1236,13 @@ input:focus-visible {
   overflow: hidden;
 }
 
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .meta-strip {
   display: flex;
   flex-wrap: wrap;
@@ -2696,6 +2703,14 @@ input:focus-visible {
   .card {
     padding: 1.15rem;
     border-radius: 1rem;
+  }
+
+  .hero-compact {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .hero-bio-panel {
+    padding: 0.95rem 1rem;
   }
 
   .card-lg {
