@@ -415,6 +415,11 @@ export const CASE_STUDIES = [
     date: '2025',
     organization: 'Healthcare AI & Privacy Compliance',
     role: 'AI Product & MLOps Engineer',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/medical-nlp.jpg`,
+      alt: 'Clinical NLP automated privacy shield masking unstructured medical document streams',
+      caption: 'Automated BERT clinical de-identification pipeline masking sensitive patient identifiers at 99% accuracy'
+    },
     heroStats: [
       { label: 'PHI Detection Accuracy', value: '99.0%' },
       { label: 'Compliance Audit Reduction', value: '-60% Manual Effort' },
@@ -464,6 +469,11 @@ export const CASE_STUDIES = [
     organization: 'Biomedical Data Science & ML',
     role: 'Machine Learning Engineer',
     liveUrl: 'https://www.kaggle.com/code/nitinvedanand/eeg-confusion-prediction-full-eda-ml/edit',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/eeg-ml.jpg`,
+      alt: 'Multi-channel neurological EEG waveforms flowing through a neural network prism',
+      caption: 'Multi-channel EEG signal processing and deep neural network classification achieving 98% accuracy'
+    },
     heroStats: [
       { label: 'Classification Accuracy', value: '98.0%' },
       { label: 'Tech Stack', value: 'Python / TensorFlow' },
@@ -594,6 +604,11 @@ export const CASE_STUDIES = [
     date: 'April 2026',
     organization: 'OpenAI Strategic Growth Initiative',
     role: 'Product Strategy, GTM & 3-Year Financial Modeling',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/openai-smb.jpg`,
+      alt: 'Central AI node connecting embedded commerce, accounting, and CRM small business platforms',
+      caption: 'Embedded SMB platform strategy connecting ChatGPT Business ($79 flat rate) inside Shopify, QuickBooks, and HubSpot'
+    },
     heroStats: [
       { label: 'US SMB TAM', value: '$47B (33.2M SMBs)' },
       { label: 'Flat-Rate Pricing', value: '$79 / month' },
@@ -647,6 +662,11 @@ export const CASE_STUDIES = [
     date: 'Spring 2026',
     organization: 'NVIDIA Strategic Case Study',
     role: 'Platform Strategy, Pricing & Ecosystem Moats',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/nvidia-rubin.jpg`,
+      alt: 'Liquid-cooled next-generation sovereign AI supercomputer data center racks with optical interconnects',
+      caption: '7-chip NVL72 / NVL144 AI Factory rack architecture powering a 3-year sovereign allocation moat'
+    },
     heroStats: [
       { label: 'Architecture', value: '7-Chip AI Factory' },
       { label: 'Yr 1 Sovereign Target', value: '$30B → $50B+' },
@@ -700,6 +720,11 @@ export const CASE_STUDIES = [
     date: 'April 2026',
     organization: 'Caterpillar Strategic Blueprint',
     role: 'Service Architecture, IoT/MLOps & Corporate Finance',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/caterpillar-taas.jpg`,
+      alt: 'Autonomous mining haul truck transmitting telemetry arcs to a remote digital control hub',
+      caption: 'Hub & Spoke autonomous haulage telemetry connecting Cat 793 fleets to Helios AI remote operations'
+    },
     heroStats: [
       { label: 'Cost of Mine Downtime', value: '$50K / hr / truck' },
       { label: 'Fleet ARR (50 Trucks)', value: '$80M / year' },
@@ -753,6 +778,11 @@ export const CASE_STUDIES = [
     date: 'Spring 2026',
     organization: 'Product Lifecycle Management (EM 507)',
     role: 'PLM Analysis, Engineering Tradeoffs & Roadmapping',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/tesla-cybertruck.jpg`,
+      alt: 'Angular stainless-steel pickup industrial wireframe blueprint on dark engineering grid',
+      caption: 'PLM structural blueprint analyzing stainless exoskeleton tradeoffs, air-bending ramp risks, and Dual-Roadmap recovery'
+    },
     heroStats: [
       { label: '2025 Sales Drop', value: '-48% (20,237 units)' },
       { label: 'Capacity Utilization', value: '~16% of Target' },
@@ -806,6 +836,11 @@ export const CASE_STUDIES = [
     date: '2026',
     organization: 'NexaFlow Logistics Board Proposal',
     role: 'AI Product Architecture & Business Case Lead',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/nexaflow-cascade.jpg`,
+      alt: 'Automated logistics fulfillment hub orchestrated by four interconnected AI decision nodes',
+      caption: '4-Brain agentic supply chain orchestration integrating SAP, WMS, and 6 Carrier APIs for 8-day payback'
+    },
     heroStats: [
       { label: 'Total Investment Ask', value: '$300,000' },
       { label: 'ROI Payback Period', value: '8 Days (192 Hrs)' },
@@ -856,6 +891,11 @@ export const CASE_STUDIES = [
     date: '2026',
     organization: 'Aerospace Systems & Supply Chain Case Study',
     role: 'Program Risk Governance & Systems Architecture',
+    visual: {
+      src: `${import.meta.env.BASE_URL}projects/jwst-csa.jpg`,
+      alt: 'Golden hexagonal infrared space telescope primary mirror with cyan optical precision rays',
+      caption: 'Deep-space optical stability governed by the NASA-CSA Structured Liaison Model and 40K cryogenic testing'
+    },
     heroStats: [
       { label: 'Pointing Precision', value: '1/1,000,000th Deg' },
       { label: 'Operating Temp', value: '~40K (-240°C)' },

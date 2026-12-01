@@ -41,6 +41,7 @@ import {
 } from './data/portfolioData';
 import ChatMarkdown from './components/ChatMarkdown';
 import JourneyTimeline from './components/JourneyTimeline';
+import CaseStudyDiagram from './components/CaseStudyDiagram';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const AI_BACKEND_BASE = 'https://pm-portfolio-backend-1qdk.onrender.com';
@@ -823,46 +824,57 @@ export default function App() {
                 <div
                   key={study.id}
                   onClick={() => openCaseStudy(study)}
-                  className="card card-interactive"
+                  className="card card-interactive project-card"
                 >
-                  <div className="stack-md">
-                    <div className="flex-between">
-                      <span className="badge">{study.category}</span>
-                      <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
-                        {study.organization} • {study.date}
+                  {study.visual && (
+                    <div className="project-card-cover">
+                      <img src={study.visual.src} alt={study.visual.alt} loading="lazy" />
+                      <span className="badge project-card-badge">{study.category}</span>
+                    </div>
+                  )}
+
+                  <div className="project-card-body">
+                    <div className="stack-md">
+                      <div className="flex-between">
+                        <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                          {study.organization}
+                        </span>
+                        <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                          {study.date}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h2 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.32 }}>{study.title}</h2>
+                        <p className="text-muted" style={{ fontSize: '0.86rem', marginTop: '0.28rem', lineHeight: 1.5 }}>
+                          {study.subtitle}
+                        </p>
+                      </div>
+
+                      <p className="text-secondary line-clamp-3" style={{ fontSize: '0.91rem', lineHeight: 1.62 }}>
+                        {study.summary}
+                      </p>
+
+                      <div className="stats-grid">
+                        {study.heroStats.map((st, i) => (
+                          <div key={i} className="subcard" style={{ padding: '0.7rem 0.8rem' }}>
+                            <div className="text-muted" style={{ fontSize: '0.72rem' }}>{st.label}</div>
+                            <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: '0.2rem' }}>
+                              {st.value}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="divider-top flex-between" style={{ fontSize: '0.84rem', gap: '0.75rem', marginTop: '1.25rem' }}>
+                      <span className="text-muted" style={{ minWidth: 0 }}>
+                        Role: <strong style={{ color: 'var(--text-main)' }}>{study.role}</strong>
+                      </span>
+                      <span className="text-accent" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
+                        Open Case Study <ChevronRight size={15} className="icon-shift" />
                       </span>
                     </div>
-
-                    <div>
-                      <h2 style={{ fontSize: '1.22rem', fontWeight: 700, lineHeight: 1.32 }}>{study.title}</h2>
-                      <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.3rem', lineHeight: 1.5 }}>
-                        {study.subtitle}
-                      </p>
-                    </div>
-
-                    <p className="text-secondary line-clamp-3" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>
-                      {study.summary}
-                    </p>
-
-                    <div className="stats-grid">
-                      {study.heroStats.map((st, i) => (
-                        <div key={i} className="subcard" style={{ padding: '0.75rem 0.85rem' }}>
-                          <div className="text-muted" style={{ fontSize: '0.73rem' }}>{st.label}</div>
-                          <div className="font-mono" style={{ fontSize: '0.84rem', fontWeight: 700, marginTop: '0.2rem' }}>
-                            {st.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="divider-top flex-between" style={{ fontSize: '0.85rem', gap: '0.75rem' }}>
-                    <span className="text-muted" style={{ minWidth: 0 }}>
-                      My Role: <strong style={{ color: 'var(--text-main)' }}>{study.role}</strong>
-                    </span>
-                    <span className="text-accent" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
-                      Open Case Study <ChevronRight size={15} className="icon-shift" />
-                    </span>
                   </div>
                 </div>
               ))}
@@ -1340,14 +1352,17 @@ export default function App() {
               )}
 
               {modalTab === 'architecture' && (
-                <div key="architecture" className="grid-2 modal-tab-panel">
-                  {activeCaseStudy.solutionPillars.map((pillar, idx) => (
-                    <div key={idx} className="subcard stack-sm">
-                      <span className="eyebrow">Pillar 0{idx + 1}</span>
-                      <h4 style={{ fontSize: '1.02rem', fontWeight: 700 }}>{pillar.name}</h4>
-                      <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>{pillar.desc}</p>
-                    </div>
-                  ))}
+                <div key="architecture" className="stack-md modal-tab-panel">
+                  <CaseStudyDiagram studyId={activeCaseStudy.id} />
+                  <div className="grid-2">
+                    {activeCaseStudy.solutionPillars.map((pillar, idx) => (
+                      <div key={idx} className="subcard stack-sm">
+                        <span className="eyebrow">Pillar 0{idx + 1}</span>
+                        <h4 style={{ fontSize: '1.02rem', fontWeight: 700 }}>{pillar.name}</h4>
+                        <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>{pillar.desc}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 
