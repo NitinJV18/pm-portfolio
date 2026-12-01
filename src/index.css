@@ -89,6 +89,21 @@ body {
   line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  caret-color: transparent;
+}
+
+input,
+textarea,
+[contenteditable='true'] {
+  caret-color: var(--primary);
+}
+
+button,
+.brand,
+.nav-tab,
+.badge,
+.tag {
+  user-select: none;
 }
 
 button:focus-visible,
