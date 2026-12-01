@@ -59,7 +59,16 @@ const PORTFOLIO_KNOWLEDGE = {
     gtmHeadline: study.gtmStrategy?.headline,
     gtmMetrics: study.gtmStrategy?.metrics,
     financialNote: study.financials?.note,
-    takeaways: study.takeaways
+    takeaways: study.takeaways,
+    ...(study.artifacts
+      ? {
+          artifacts: study.artifacts.map(({ type, title, pages }) => ({
+            type,
+            title,
+            pages
+          }))
+        }
+      : {})
   }))
 };
 

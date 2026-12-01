@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, FileText, ExternalLink } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 
 const CATEGORIES = [
@@ -71,6 +71,22 @@ export default function ProjectsPage({
                   loading="lazy"
                 />
                 <span className="badge project-card-badge">{study.category}</span>
+                {study.artifacts?.[0]?.src && (
+                  <a
+                    href={study.artifacts[0].src}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                    className="project-card-artifact-pill"
+                    aria-label={`Open full PDF report for ${study.title}`}
+                    title={`Open full PDF report (${study.artifacts[0].pages} pages)`}
+                  >
+                    <FileText size={12} />
+                    <span>PDF Report</span>
+                    <ExternalLink size={11} />
+                  </a>
+                )}
               </div>
             )}
 

@@ -17,6 +17,7 @@ assert.ok(Array.isArray(data.JOURNEY_TIMELINE) && data.JOURNEY_TIMELINE.length >
 const resumePath = path.join(publicDir, data.PROFILE.resumePdfPath);
 assert.ok(fs.existsSync(resumePath), `Missing resume asset: ${data.PROFILE.resumePdfPath}`);
 
+let artifactCount = 0;
 for (const study of data.CASE_STUDIES) {
   assert.ok(study.id && study.title && study.summary, `Incomplete case study: ${study.id}`);
   assert.ok(Array.isArray(study.heroStats) && study.heroStats.length === 4, `${study.id} should have 4 heroStats`);
@@ -26,7 +27,17 @@ for (const study of data.CASE_STUDIES) {
   if (study.visual?.coverSrc) {
     assert.ok(fs.existsSync(path.join(publicDir, study.visual.coverSrc)), `Missing cover image: ${study.visual.coverSrc}`);
   }
+  if (Array.isArray(study.artifacts)) {
+    for (const artifact of study.artifacts) {
+      assert.ok(artifact.title && artifact.src, `Incomplete artifact on ${study.id}`);
+      const fullPath = path.join(publicDir, artifact.src);
+      assert.ok(fs.existsSync(fullPath), `Missing artifact file: ${artifact.src}`);
+      assert.ok(fs.statSync(fullPath).size > 0, `Empty artifact file: ${artifact.src}`);
+      artifactCount += 1;
+    }
+  }
 }
+assert.ok(artifactCount >= 5, `Expected at least 5 PDF artifacts, found ${artifactCount}`);
 
 // 3. Verify AI knowledge loader & personal story markdown
 const storyMd = loadPersonalStoryMarkdown();
@@ -41,5 +52,5 @@ assert.ok(!/\bcandidate\b/i.test(rawJsonText), 'Found disallowed "candidate" wor
 assert.ok(!/\bcandidate\b/i.test(storyMd), 'Found disallowed "candidate" wording in server/nitin_story.md');
 
 console.log(
-  `Smoke test passed: ${data.CASE_STUDIES.length} case studies, ${data.CERTIFICATIONS.length} credentials, ${data.JOURNEY_TIMELINE.length} timeline items, all public assets verified.`
+  `Smoke test passed: ${data.CASE_STUDIES.length} case studies, ${artifactCount} PDF artifacts, ${data.CERTIFICATIONS.length} credentials, ${data.JOURNEY_TIMELINE.length} timeline items, all public assets verified.`
 );

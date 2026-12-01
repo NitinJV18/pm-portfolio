@@ -17,15 +17,23 @@ export const LEADERSHIP = rawData.LEADERSHIP;
 export const SKILL_GROUPS = rawData.SKILL_GROUPS;
 export const CERTIFICATIONS = rawData.CERTIFICATIONS;
 
-export const CASE_STUDIES = rawData.CASE_STUDIES.map((study) =>
-  study.visual
+export const CASE_STUDIES = rawData.CASE_STUDIES.map((study) => ({
+  ...study,
+  ...(study.visual
     ? {
-        ...study,
         visual: {
           ...study.visual,
           src: withBase(study.visual.src),
           ...(study.visual.coverSrc ? { coverSrc: withBase(study.visual.coverSrc) } : {})
         }
       }
-    : study
-);
+    : {}),
+  ...(study.artifacts
+    ? {
+        artifacts: study.artifacts.map((artifact) => ({
+          ...artifact,
+          src: withBase(artifact.src)
+        }))
+      }
+    : {})
+}));

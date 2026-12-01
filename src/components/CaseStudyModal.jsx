@@ -6,7 +6,8 @@ import {
   Sparkles,
   Check,
   Link2,
-  ExternalLink
+  ExternalLink,
+  FileText
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { copyTextSafe } from '../utils/clipboard';
@@ -136,6 +137,42 @@ export default function CaseStudyModal({
                 </p>
               </div>
 
+              {study.artifacts?.length > 0 && (
+                <div className="stack-sm">
+                  <h3 className="section-title" style={{ fontSize: '1.05rem' }}>
+                    <FileText size={17} className="text-accent" /> Project Artifacts
+                  </h3>
+                  {study.artifacts.map((artifact, idx) => (
+                    <div key={idx} className="artifact-card">
+                      <div className="artifact-card-main">
+                        <div className="artifact-icon-box" aria-hidden="true">
+                          <FileText size={19} />
+                        </div>
+                        <div style={{ minWidth: 0 }}>
+                          <div className="artifact-meta-row">
+                            <span className="artifact-title">{artifact.title}</span>
+                            <span className="badge font-mono">
+                              PDF{artifact.pages ? ` • ${artifact.pages} Pages` : ''}
+                            </span>
+                          </div>
+                          {artifact.subtitle && (
+                            <p className="artifact-subtitle">{artifact.subtitle}</p>
+                          )}
+                        </div>
+                      </div>
+                      <a
+                        href={artifact.src}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn-primary"
+                      >
+                        Open PDF <ExternalLink size={14} />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               <div className="stack-sm">
                 <h3 className="section-title" style={{ fontSize: '1.05rem' }}>
                   <AlertTriangle size={17} className="text-accent" /> Problem Statement &amp; Structural Constraints
@@ -263,6 +300,16 @@ export default function CaseStudyModal({
               {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
               {copiedLink ? 'Link Copied' : 'Copy Share Link'}
             </button>
+            {study.artifacts?.[0]?.src && (
+              <a
+                href={study.artifacts[0].src}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                <FileText size={14} /> Open Report PDF <ExternalLink size={14} />
+              </a>
+            )}
             {study.liveUrl && (
               <a
                 href={study.liveUrl}
