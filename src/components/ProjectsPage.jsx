@@ -18,24 +18,26 @@ export default function ProjectsPage({
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return CASE_STUDIES.filter((p) => {
-      if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
-      if (!q) return true;
-      const haystack = [
-        p.title,
-        p.subtitle,
-        p.organization,
-        p.role,
-        p.category,
-        p.summary,
-        ...(p.heroStats || []).map((s) => `${s.label} ${s.value}`),
-        ...(p.solutionPillars || []).map((s) => `${s.name} ${s.desc}`),
-        ...(p.takeaways || [])
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
-    });
+    if (q) {
+      return CASE_STUDIES.filter((p) => {
+        const haystack = [
+          p.title,
+          p.subtitle,
+          p.organization,
+          p.role,
+          p.category,
+          p.summary,
+          ...(p.heroStats || []).map((s) => `${s.label} ${s.value}`),
+          ...(p.solutionPillars || []).map((s) => `${s.name} ${s.desc}`),
+          ...(p.takeaways || [])
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+    if (selectedCategory === 'All') return CASE_STUDIES;
+    return CASE_STUDIES.filter((p) => p.category === selectedCategory);
   }, [selectedCategory, searchQuery]);
 
   const hasActiveFilters = selectedCategory !== 'All' || Boolean(searchQuery.trim());
@@ -68,7 +70,10 @@ export default function ProjectsPage({
                 role="tab"
                 aria-selected={selectedCategory === cat}
                 key={cat}
-                onClick={() => onSelectCategory(cat)}
+                onClick={() => {
+                  setSearchQuery('');
+                  onSelectCategory(cat);
+                }}
                 className={`nav-tab projects-filter-tab ${selectedCategory === cat ? 'active' : ''}`}
               >
                 {cat}
@@ -82,7 +87,7 @@ export default function ProjectsPage({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills, tools, or topics..."
+              placeholder="Search all projects, skills, or tools..."
               aria-label="Search projects and case studies"
               className="projects-search-input"
             />
