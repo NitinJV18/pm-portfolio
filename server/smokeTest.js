@@ -41,6 +41,8 @@ assert.ok(fs.existsSync(path.join(publicDir, 'og-preview.jpg')), 'Missing optimi
 assert.ok(fs.existsSync(path.join(publicDir, 'robots.txt')), 'Missing public/robots.txt');
 assert.ok(fs.existsSync(path.join(publicDir, 'sitemap.xml')), 'Missing public/sitemap.xml');
 
+const sitemapSource = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf8');
+
 const diagramSource = fs.readFileSync(
   path.join(rootDir, 'src', 'components', 'CaseStudyDiagram.jsx'),
   'utf8'
@@ -53,6 +55,10 @@ for (const study of data.CASE_STUDIES) {
   assert.ok(
     diagramSource.includes(`'${study.id}'`),
     `Missing diagram definition in CaseStudyDiagram.jsx for study "${study.id}"`
+  );
+  assert.ok(
+    sitemapSource.includes(`/projects/${study.id}</loc>`),
+    `Missing sitemap entry for /projects/${study.id}`
   );
   if (study.liveUrl) {
     assert.ok(!/\/edit\/?$/i.test(study.liveUrl), `Public liveUrl should not end with /edit on ${study.id}`);

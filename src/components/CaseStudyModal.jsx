@@ -134,7 +134,8 @@ export default function CaseStudyModal({
   }, [activeZoom, onClose, onSelectStudy, prevStudy, nextStudy, clearCopied]);
 
   const handleCopyShareLink = () => {
-    const url = `${window.location.origin}${window.location.pathname}#projects/${study.id}`;
+    const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+    const url = `${window.location.origin}${base}/projects/${study.id}`;
     copy(url, study.id);
   };
 

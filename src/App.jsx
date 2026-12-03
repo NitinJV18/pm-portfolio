@@ -39,28 +39,99 @@ const PAGE_PREFETCHERS = {
 
 const CURRENT_YEAR = new Date().getFullYear();
 const VALID_PAGES = new Set(['overview', 'experience', 'projects', 'certifications', 'ai-assistant']);
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const LEGACY_PROJECT_ALIASES = {
+  'ocean-view-pil': 'fitseal-pil'
+};
 
-function parseHashRoute() {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!raw) return { page: 'overview', study: null, canonicalHash: null };
+function buildRoutePath(pageId, studyId = null) {
+  if (studyId) {
+    return `${BASE_PATH}/projects/${studyId}`;
+  }
+  if (!pageId || pageId === 'overview') {
+    return `${BASE_PATH}/`;
+  }
+  return `${BASE_PATH}/${pageId}`;
+}
 
-  const [segment, subId] = raw.split('/');
+function resolveProjectStudy(rawSlug) {
+  if (!rawSlug) return { study: null, wasAlias: false };
+  const normalized = decodeURIComponent(rawSlug).trim().toLowerCase();
+  const mappedId = LEGACY_PROJECT_ALIASES[normalized] || normalized;
+  const study = CASE_STUDIES.find((c) => c.id === mappedId) || null;
+  return { study, wasAlias: Boolean(study && mappedId !== normalized) };
+}
+
+function parseRouteSegments(rawRoute) {
+  const cleaned = rawRoute.replace(/^\/+|\/+$/g, '');
+  if (!cleaned) return null;
+
+  const [segment, subId] = cleaned.split('/');
   if (segment === 'projects' && subId) {
-    const isLegacyFitSeal = subId === 'ocean-view-pil';
-    const resolvedId = isLegacyFitSeal ? 'fitseal-pil' : subId;
-    const matched = CASE_STUDIES.find((c) => c.id === resolvedId) || null;
+    const { study, wasAlias } = resolveProjectStudy(subId);
     return {
       page: 'projects',
-      study: matched,
-      canonicalHash: isLegacyFitSeal && matched ? `#projects/${matched.id}` : null
+      study,
+      canonicalUrl: study ? buildRoutePath('projects', study.id) : null,
+      wasAlias
     };
   }
 
   if (VALID_PAGES.has(segment)) {
-    return { page: segment, study: null, canonicalHash: null };
+    return {
+      page: segment,
+      study: null,
+      canonicalUrl: buildRoutePath(segment),
+      wasAlias: false
+    };
   }
 
-  return { page: 'overview', study: null, canonicalHash: null };
+  return null;
+}
+
+function parseCurrentRoute() {
+  // 1. Support legacy/internal hash routes (e.g. #projects/fitseal-pil, #experience)
+  const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
+  if (rawHash) {
+    const hashRoute = parseRouteSegments(rawHash);
+    if (hashRoute) {
+      return {
+        page: hashRoute.page,
+        study: hashRoute.study,
+        canonicalUrl: hashRoute.canonicalUrl
+      };
+    }
+  }
+
+  // 2. Support query-string project links (e.g. ?project=fitseal-pil)
+  const params = new URLSearchParams(window.location.search);
+  const queryProject = params.get('project');
+  if (queryProject) {
+    const { study } = resolveProjectStudy(queryProject);
+    if (study) {
+      return {
+        page: 'projects',
+        study,
+        canonicalUrl: buildRoutePath('projects', study.id)
+      };
+    }
+  }
+
+  // 3. Primary clean path routes (e.g. /pm-portfolio/projects/fitseal-pil)
+  let relPath = window.location.pathname;
+  if (BASE_PATH && relPath.startsWith(BASE_PATH)) {
+    relPath = relPath.slice(BASE_PATH.length);
+  }
+  const pathRoute = parseRouteSegments(relPath);
+  if (pathRoute) {
+    return {
+      page: pathRoute.page,
+      study: pathRoute.study,
+      canonicalUrl: pathRoute.wasAlias ? pathRoute.canonicalUrl : null
+    };
+  }
+
+  return { page: 'overview', study: null, canonicalUrl: null };
 }
 
 export default function App() {
@@ -71,9 +142,9 @@ export default function App() {
       return 'dark';
     }
   });
-  const [activePage, setActivePage] = useState(() => parseHashRoute().page);
+  const [activePage, setActivePage] = useState(() => parseCurrentRoute().page);
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [activeCaseStudy, setActiveCaseStudy] = useState(() => parseHashRoute().study);
+  const [activeCaseStudy, setActiveCaseStudy] = useState(() => parseCurrentRoute().study);
   const [modalTab, setModalTab] = useState('summary');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
@@ -118,25 +189,29 @@ export default function App() {
     document.title = `${prefix} | ${PROFILE.name}`;
   }, [activePage, activeCaseStudy]);
 
-  // Sync browser Back/Forward navigation and internal hash links
+  // Sync browser Back/Forward navigation, clean path URLs, and internal hash links
   useEffect(() => {
-    const initial = parseHashRoute();
-    if (initial.canonicalHash) {
-      window.history.replaceState(null, '', initial.canonicalHash);
+    const initial = parseCurrentRoute();
+    if (initial.canonicalUrl) {
+      window.history.replaceState(null, '', initial.canonicalUrl);
     }
 
-    const handleHashChange = () => {
-      const next = parseHashRoute();
-      if (next.canonicalHash) {
-        window.history.replaceState(null, '', next.canonicalHash);
+    const handleRouteChange = () => {
+      const next = parseCurrentRoute();
+      if (next.canonicalUrl) {
+        window.history.replaceState(null, '', next.canonicalUrl);
       }
       setActivePage(next.page);
       setActiveCaseStudy(next.study);
       if (next.study) setModalTab('summary');
       window.scrollTo({ top: 0 });
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handleRouteChange);
+    window.addEventListener('hashchange', handleRouteChange);
+    return () => {
+      window.removeEventListener('popstate', handleRouteChange);
+      window.removeEventListener('hashchange', handleRouteChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -176,9 +251,9 @@ export default function App() {
   const navigateTo = useCallback((pageId) => {
     setActiveCaseStudy(null);
     setActivePage(pageId);
-    const nextHash = `#${pageId}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+    const nextUrl = buildRoutePath(pageId);
+    if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
+      window.history.pushState(null, '', nextUrl);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -186,17 +261,17 @@ export default function App() {
   const openCaseStudy = useCallback((study, tab = 'summary') => {
     setActiveCaseStudy(study);
     setModalTab(tab);
-    const nextHash = `#projects/${study.id}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+    const nextUrl = buildRoutePath('projects', study.id);
+    if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
+      window.history.pushState(null, '', nextUrl);
     }
   }, []);
 
   const closeCaseStudy = useCallback(() => {
     setActiveCaseStudy(null);
-    const fallbackHash = `#${activePage}`;
-    if (window.location.hash !== fallbackHash) {
-      window.history.pushState(null, '', fallbackHash);
+    const fallbackUrl = buildRoutePath(activePage);
+    if (window.location.pathname !== fallbackUrl || window.location.hash || window.location.search) {
+      window.history.pushState(null, '', fallbackUrl);
     }
   }, [activePage]);
 
@@ -205,7 +280,7 @@ export default function App() {
       chat.queuePrompt(promptText);
       setActiveCaseStudy(null);
       setActivePage('ai-assistant');
-      window.history.pushState(null, '', '#ai-assistant');
+      window.history.pushState(null, '', buildRoutePath('ai-assistant'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [chat]
