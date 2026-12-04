@@ -19,6 +19,8 @@ const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.7-flash';
 const GEMINI_TIMEOUT_MS = 35000;
 
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://nitinjv.me',
+  'https://www.nitinjv.me',
   'https://nitinjv18.github.io',
   'http://localhost:5173',
   'http://localhost:4173',

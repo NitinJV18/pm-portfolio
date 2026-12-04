@@ -5,8 +5,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SITE_ORIGIN = 'https://nitinjv18.github.io';
-const BASE_PATH = '/pm-portfolio/';
+const SITE_ORIGIN = 'https://nitinjv.me';
+const BASE_PATH = '/';
 
 function escapeHtml(str = '') {
   return String(str)

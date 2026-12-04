@@ -40,6 +40,11 @@ assert.ok(fs.existsSync(resumePath), `Missing resume asset: ${data.PROFILE.resum
 assert.ok(fs.existsSync(path.join(publicDir, 'og-preview.jpg')), 'Missing optimized og-preview.jpg');
 assert.ok(fs.existsSync(path.join(publicDir, 'robots.txt')), 'Missing public/robots.txt');
 assert.ok(fs.existsSync(path.join(publicDir, 'sitemap.xml')), 'Missing public/sitemap.xml');
+assert.strictEqual(
+  fs.readFileSync(path.join(publicDir, 'CNAME'), 'utf8').trim(),
+  'nitinjv.me',
+  'public/CNAME must match custom domain nitinjv.me'
+);
 
 const sitemapSource = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf8');
 
