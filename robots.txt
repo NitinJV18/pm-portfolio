@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nitinjv18.github.io/pm-portfolio/sitemap.xml
+Sitemap: https://nitinjv.me/sitemap.xml
