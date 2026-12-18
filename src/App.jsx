@@ -335,6 +335,8 @@ export default function App() {
           {activePage === 'overview' && (
             <OverviewPage
               navigateTo={navigateTo}
+              onOpenCaseStudy={openCaseStudy}
+              onPrefetchProjects={() => prefetchPage('projects')}
               serverStatus={chat.serverStatus}
               onAskAboutStory={handleAskAiWithScenario}
             />

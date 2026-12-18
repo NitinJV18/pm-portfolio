@@ -26,13 +26,18 @@ import LinkedInLogo from './LinkedInLogo';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { trackEvent } from '../utils/analytics';
 
+const FEATURED_IDS = ['fitseal-pil', 'ncsu-camp', 'student-ai-math-ml'];
+
 export default function OverviewPage({
   navigateTo,
+  onOpenCaseStudy,
+  onPrefetchProjects,
   serverStatus,
   onAskAboutStory
 }) {
   const { copiedKey, copy } = useCopyFeedback();
   const copiedEmail = copiedKey === 'email';
+  const featuredStudies = FEATURED_IDS.map((id) => CASE_STUDIES.find((c) => c.id === id)).filter(Boolean);
 
   const handleCopyEmail = () => copy(PROFILE.emailPrimary, 'email');
   return (
@@ -180,6 +185,76 @@ export default function OverviewPage({
           </span>
         </div>
       </section>
+
+      {/* Selected Work: 3-Card Flagship Preview */}
+      {featuredStudies.length > 0 && (
+        <section className="stack-md" aria-labelledby="selected-work-heading">
+          <div className="flex-between" style={{ alignItems: 'flex-end' }}>
+            <div>
+              <span className="eyebrow">Selected Work</span>
+              <h2 id="selected-work-heading" className="section-title">
+                Featured Builds &amp; Case Studies
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigateTo('projects')}
+              onMouseEnter={onPrefetchProjects}
+              className="btn btn-outline"
+              style={{ padding: '0.45rem 0.9rem', fontSize: '0.82rem' }}
+            >
+              View All {CASE_STUDIES.length} Projects
+              <ChevronRight size={15} className="icon-shift" />
+            </button>
+          </div>
+
+          <div className="grid-3 stagger-grid">
+            {featuredStudies.map((study) => (
+              <button
+                key={study.id}
+                type="button"
+                onClick={() => onOpenCaseStudy?.(study)}
+                onMouseEnter={onPrefetchProjects}
+                onFocus={onPrefetchProjects}
+                className="card card-interactive featured-project-card"
+              >
+                {study.visual && (
+                  <div className="featured-project-media">
+                    <img
+                      src={study.visual.coverSrc || study.visual.src}
+                      alt={study.visual.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {study.projectType && (
+                      <span className="featured-project-type font-mono">{study.projectType}</span>
+                    )}
+                  </div>
+                )}
+                <div className="featured-project-body">
+                  <span className="eyebrow" style={{ marginBottom: 0 }}>
+                    {study.organization} • {study.date}
+                  </span>
+                  <h3 className="featured-project-title">{study.title}</h3>
+                  <p className="featured-project-sub">{study.subtitle}</p>
+                  <div className="featured-project-stats">
+                    {study.heroStats.slice(0, 2).map((stat, i) => (
+                      <div key={i} className="featured-project-stat">
+                        <span className="featured-project-stat-val font-mono">{stat.value}</span>
+                        <span className="featured-project-stat-lbl">{stat.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="featured-project-cta">
+                    <span>Open Case Study</span>
+                    <ArrowUpRight size={14} className="icon-shift" />
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Interactive Story & Journey Timeline */}
       <JourneyTimeline

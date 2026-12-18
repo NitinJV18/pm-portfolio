@@ -6,7 +6,8 @@ import {
   Copy,
   Check,
   Send,
-  Square
+  Square,
+  FileText
 } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import ChatMarkdown from './ChatMarkdown';
@@ -42,6 +43,25 @@ const SUGGESTED_PROMPTS = [
   'Fit across management & leadership roles'
 ];
 
+const ROLE_FIT_TRACKS = [
+  {
+    label: 'Product Manager',
+    prompt: "Evaluate Nitin's fit for a Product Manager role, highlighting his strongest case studies, VOC/GTM decisions, and metrics."
+  },
+  {
+    label: 'Program / Ops Manager',
+    prompt: "Evaluate Nitin's fit for a Program or Operations Manager role, citing his Agile delivery, NC State club operations, and governance work."
+  },
+  {
+    label: 'Engineering Manager',
+    prompt: "Evaluate Nitin's fit for an Engineering Manager or technical leadership track, connecting his Amdocs SWE experience with his NC State MEM."
+  },
+  {
+    label: 'AI / Technical PM',
+    prompt: "Evaluate Nitin's fit for an AI / Technical Product Manager role, highlighting NCSU Camp, Student-AI Math ML, Clinical NLP, and OpenAI SMB."
+  }
+];
+
 export default function AiChatPage({
   chatHistory,
   chatQuery,
@@ -65,6 +85,20 @@ export default function AiChatPage({
   }, [chatQuery]);
 
   const handleCopyReply = (text, idx) => copy(text, idx);
+
+  const handleStartJdEvaluation = () => {
+    const template = "Evaluate Nitin's fit for this role:\n\n";
+    if (!chatQuery.trim()) {
+      onChatQueryChange(template);
+    }
+    requestAnimationFrame(() => {
+      const el = textareaRef.current;
+      if (!el) return;
+      el.focus();
+      const len = el.value.length;
+      el.setSelectionRange(len, len);
+    });
+  };
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -157,6 +191,44 @@ export default function AiChatPage({
               <p className="chat-welcome-sub">
                 Get direct, verified answers across his experience, {CASE_STUDIES.length} case studies, and leadership philosophy. You can also paste any management role description for a tailored fit perspective.
               </p>
+
+              <div className="chat-jd-banner">
+                <div className="chat-jd-banner-copy">
+                  <span className="badge font-mono" style={{ width: 'fit-content' }}>
+                    Recruiter Tool · 5-Section Fit Report
+                  </span>
+                  <div className="chat-jd-banner-title">
+                    Evaluate Nitin Against a Job Description
+                  </div>
+                  <p className="chat-jd-banner-desc">
+                    Paste any Product, Program, Operations, or Engineering Management JD to get a grounded Fit Verdict, matching metrics, relevant case studies, honest ramp areas, and interview questions.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={isThinking}
+                  onClick={handleStartJdEvaluation}
+                  className="btn btn-primary chat-jd-btn"
+                >
+                  <FileText size={15} />
+                  <span>Paste a Job Description</span>
+                </button>
+              </div>
+
+              <div className="chat-role-tracks" aria-label="Quick role fit checks">
+                <span className="chat-role-tracks-label font-mono">Quick Role Fit:</span>
+                {ROLE_FIT_TRACKS.map((track) => (
+                  <button
+                    key={track.label}
+                    type="button"
+                    disabled={isThinking}
+                    onClick={() => onSendMessage(track.prompt)}
+                    className="chat-chip"
+                  >
+                    {track.label}
+                  </button>
+                ))}
+              </div>
 
               <div className="chat-welcome-grid">
                 {WELCOME_PROMPT_CARDS.map((card, idx) => (

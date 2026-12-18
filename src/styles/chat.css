@@ -121,8 +121,76 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
-  margin-top: 0.75rem;
+  margin-top: 0.45rem;
   text-align: left;
+}
+
+.chat-jd-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--primary-soft) 0%, var(--bg-surface) 72%);
+  border: 1px solid var(--primary-border);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  margin-top: 0.35rem;
+}
+
+.chat-jd-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-width: 0;
+}
+
+.chat-jd-banner-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.chat-jd-banner-desc {
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.chat-jd-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.chat-role-tracks {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chat-role-tracks-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.15rem;
+}
+
+@media (max-width: 640px) {
+  .chat-jd-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .chat-jd-btn {
+    justify-content: center;
+  }
 }
 
 .chat-prompt-card {
