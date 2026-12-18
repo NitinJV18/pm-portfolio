@@ -37,6 +37,8 @@ assertUniqueIds(data.JOURNEY_TIMELINE, 'JOURNEY_TIMELINE');
 // 2. Verify all referenced public assets exist on disk
 const resumePath = path.join(publicDir, data.PROFILE.resumePdfPath);
 assert.ok(fs.existsSync(resumePath), `Missing resume asset: ${data.PROFILE.resumePdfPath}`);
+const photoPath = path.join(publicDir, data.PROFILE.photoPath);
+assert.ok(fs.existsSync(photoPath), `Missing profile photo asset: ${data.PROFILE.photoPath}`);
 assert.ok(fs.existsSync(path.join(publicDir, 'og-preview.jpg')), 'Missing optimized og-preview.jpg');
 assert.ok(fs.existsSync(path.join(publicDir, 'robots.txt')), 'Missing public/robots.txt');
 assert.ok(fs.existsSync(path.join(publicDir, 'sitemap.xml')), 'Missing public/sitemap.xml');

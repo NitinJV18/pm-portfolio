@@ -94,8 +94,26 @@ export default function OverviewPage({
             </div>
           </div>
 
-          {/* Right Column: Minimalist Bio Quick-Facts */}
+          {/* Right Column: Portrait & Minimalist Bio Quick-Facts */}
           <aside className="hero-bio-panel" aria-label="Personal overview">
+            {PROFILE.photoPath && (
+              <div className="hero-profile-head">
+                <img
+                  src={PROFILE.photoPath}
+                  alt={PROFILE.name}
+                  width={84}
+                  height={84}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="hero-avatar"
+                />
+                <div className="hero-profile-meta">
+                  <div className="hero-profile-name">{PROFILE.shortName}</div>
+                  <div className="hero-profile-sub">MEM Student @ NC State • CSPO®</div>
+                  <span className="hero-profile-loc font-mono">Raleigh, NC</span>
+                </div>
+              </div>
+            )}
             <div className="hero-bio-item">
               <span className="hero-bio-label">Currently</span>
               <span className="hero-bio-value">

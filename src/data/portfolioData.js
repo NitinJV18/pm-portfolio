@@ -6,7 +6,8 @@ const withBase = (relPath) => (relPath ? `${BASE}${relPath.replace(/^\/+/, '')}`
 
 export const PROFILE = {
   ...rawData.PROFILE,
-  resumePdfPath: withBase(rawData.PROFILE.resumePdfPath)
+  resumePdfPath: withBase(rawData.PROFILE.resumePdfPath),
+  photoPath: withBase(rawData.PROFILE.photoPath)
 };
 
 export const ABOUT_NARRATIVE = rawData.ABOUT_NARRATIVE;

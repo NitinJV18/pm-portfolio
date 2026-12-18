@@ -44,6 +44,69 @@
   border: 1px solid var(--border-color);
 }
 
+.hero-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-avatar {
+  width: 5.25rem;
+  height: 5.25rem;
+  border-radius: 1rem;
+  object-fit: cover;
+  object-position: center 20%;
+  flex-shrink: 0;
+  border: 2px solid var(--primary-border);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.22);
+}
+
+.hero-profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.hero-profile-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.hero-profile-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.hero-profile-loc {
+  font-size: 0.7rem;
+  color: var(--primary-text);
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+
+.exp-header-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.exp-avatar {
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  flex-shrink: 0;
+  border: 2px solid var(--primary-border);
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.2);
+}
+
 .hero-bio-item {
   display: flex;
   flex-direction: column;

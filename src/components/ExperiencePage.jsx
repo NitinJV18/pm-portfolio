@@ -21,12 +21,24 @@ export default function ExperiencePage() {
   return (
     <div key="experience" className="stack-lg page-transition">
       <div className="page-header">
-        <div>
-          <span className="eyebrow">Curriculum Vitae &amp; Leadership</span>
-          <h1 className="page-title">Work Experience, Education &amp; Community Impact</h1>
-          <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-            {PROFILE.location} • {PROFILE.phone} • {PROFILE.emailPrimary}
-          </p>
+        <div className="exp-header-identity">
+          {PROFILE.photoPath && (
+            <img
+              src={PROFILE.photoPath}
+              alt={PROFILE.name}
+              width={68}
+              height={68}
+              decoding="async"
+              className="exp-avatar"
+            />
+          )}
+          <div>
+            <span className="eyebrow">Curriculum Vitae &amp; Leadership</span>
+            <h1 className="page-title">Work Experience, Education &amp; Community Impact</h1>
+            <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
+              {PROFILE.location} • {PROFILE.phone} • {PROFILE.emailPrimary}
+            </p>
+          </div>
         </div>
         <div className="btn-row">
           <a
