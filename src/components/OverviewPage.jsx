@@ -186,6 +186,13 @@ export default function OverviewPage({
         </div>
       </section>
 
+      {/* Interactive Story & Journey Timeline */}
+      <JourneyTimeline
+        items={JOURNEY_TIMELINE}
+        onViewFullResume={() => navigateTo('experience')}
+        onAskAboutStory={onAskAboutStory}
+      />
+
       {/* Selected Work: 3-Card Flagship Preview */}
       {featuredStudies.length > 0 && (
         <section className="stack-md" aria-labelledby="selected-work-heading">
@@ -255,13 +262,6 @@ export default function OverviewPage({
           </div>
         </section>
       )}
-
-      {/* Interactive Story & Journey Timeline */}
-      <JourneyTimeline
-        items={JOURNEY_TIMELINE}
-        onViewFullResume={() => navigateTo('experience')}
-        onAskAboutStory={onAskAboutStory}
-      />
 
       {/* Get to Know Me: Clean Personal Narrative */}
       <section className="stack-md">
