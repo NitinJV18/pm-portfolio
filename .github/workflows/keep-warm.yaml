@@ -5,28 +5,169 @@ on:
     # Ping every 14 minutes during active daytime/evening hours (12:00-03:59 UTC / ~7am-11pm EST)
     - cron: '*/14 0-3,12-23 * * *'
   workflow_dispatch:
+    inputs:
+      fail_on_transient:
+        description: 'Fail run if Render returns transient upstream errors (429/502/503/504/timeout) after retries'
+        type: boolean
+        default: true
+
+concurrency:
+  group: keep-render-warm
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   ping-services:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - name: Ping Portfolio AI Backend (/healthz)
-        id: ping-portfolio
-        continue-on-error: true
+      - name: Ping Render services
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FAIL_ON_TRANSIENT: ${{ inputs.fail_on_transient }}
         run: |
-          status=$(curl -sS -o /tmp/portfolio-health.json -w "%{http_code}" --max-time 65 "https://pm-portfolio-backend-1qdk.onrender.com/healthz")
-          echo "Portfolio AI HTTP status: $status"
-          cat /tmp/portfolio-health.json || true
-          test "$status" -eq 200
+          set -uo pipefail
 
-      - name: Ping NCSU Camp Web App
-        id: ping-ncsu-camp
-        continue-on-error: true
-        run: |
-          status=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 65 "https://ncsu-camp.onrender.com/")
-          echo "NCSU Camp HTTP status: $status"
-          test "$status" -eq 200
+          MAX_ATTEMPTS="${KEEP_WARM_MAX_ATTEMPTS:-3}"
+          CONNECT_TIMEOUT="${KEEP_WARM_CONNECT_TIMEOUT:-15}"
+          MAX_TIME="${KEEP_WARM_MAX_TIME:-75}"
+          BASE_DELAY="${KEEP_WARM_BASE_DELAY:-10}"
+          RETRY_AFTER_CAP="${KEEP_WARM_RETRY_AFTER_CAP:-30}"
+          SUMMARY_FILE="${GITHUB_STEP_SUMMARY:-/dev/null}"
 
-      - name: Fail if either service failed to respond
-        if: steps.ping-portfolio.outcome != 'success' || steps.ping-ncsu-camp.outcome != 'success'
-        run: exit 1
+          if [ "${EVENT_NAME:-schedule}" = "workflow_dispatch" ] && [ "${FAIL_ON_TRANSIENT:-true}" = "true" ]; then
+            strict_transient=1
+          else
+            strict_transient=0
+          fi
+
+          has_failure=0
+          {
+            echo "### Render Keep-Warm Summary"
+            echo ""
+            echo "| Service | Result | HTTP | Curl Exit | Attempts |"
+            echo "| --- | --- | --- | --- | --- |"
+          } >> "$SUMMARY_FILE"
+
+          is_retryable() {
+            local exit_code="$1"
+            local http_code="$2"
+            if [ "$exit_code" -ne 0 ]; then
+              return 0
+            fi
+            case "$http_code" in
+              000|429|500|502|503|504) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          is_transient_upstream() {
+            local exit_code="$1"
+            local http_code="$2"
+            if [ "$exit_code" -ne 0 ]; then
+              return 0
+            fi
+            case "$http_code" in
+              000|429|502|503|504) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          ping_service() {
+            local name="$1"
+            local url="$2"
+            local print_body="$3"
+            local slug="$4"
+
+            local body_file="/tmp/${slug}-body.txt"
+            local headers_file="/tmp/${slug}-headers.txt"
+            local attempt=1
+            local curl_exit=0
+            local status="000"
+
+            echo "::group::Ping ${name}"
+            while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
+              rm -f "$body_file" "$headers_file"
+              curl_exit=0
+              status=$(curl -sS -L \
+                -A "pm-portfolio-keep-warm/1.0 (+https://github.com/NitinJV18/pm-portfolio)" \
+                -D "$headers_file" \
+                -o "$body_file" \
+                -w "%{http_code}" \
+                --connect-timeout "$CONNECT_TIMEOUT" \
+                --max-time "$MAX_TIME" \
+                "$url") || curl_exit=$?
+
+              status="${status:-000}"
+              echo "${name} attempt ${attempt}/${MAX_ATTEMPTS}: HTTP ${status} (curl exit ${curl_exit})"
+
+              if [ "$curl_exit" -eq 0 ] && [ "$status" = "200" ]; then
+                if [ "$print_body" = "true" ] && [ -s "$body_file" ]; then
+                  head -c 500 "$body_file"
+                  echo ""
+                fi
+                echo "::endgroup::"
+                echo "| ${name} | OK | ${status} | ${curl_exit} | ${attempt}/${MAX_ATTEMPTS} |" >> "$SUMMARY_FILE"
+                return 0
+              fi
+
+              if [ -s "$headers_file" ]; then
+                grep -iE '^(HTTP/|retry-after:|x-render-routing:|cf-ray:|server:)' "$headers_file" | tr -d '\r' || true
+              fi
+              if [ -s "$body_file" ]; then
+                echo "Response snippet: $(head -c 300 "$body_file" | tr '\r\n' ' ')"
+              fi
+
+              if [ "$attempt" -lt "$MAX_ATTEMPTS" ] && is_retryable "$curl_exit" "$status"; then
+                local delay=$((attempt * BASE_DELAY))
+                if [ -s "$headers_file" ]; then
+                  local retry_after
+                  retry_after=$(awk -F': *' 'tolower($1)=="retry-after" { gsub(/\r/, "", $2); val=$2 } END { print val }' "$headers_file" 2>/dev/null || true)
+                  if [[ "$retry_after" =~ ^[0-9]+$ ]] && [ "$retry_after" -gt 0 ]; then
+                    delay="$retry_after"
+                    if [ "$delay" -gt "$RETRY_AFTER_CAP" ]; then
+                      delay="$RETRY_AFTER_CAP"
+                    fi
+                  fi
+                fi
+                echo "Transient error on ${name}; retrying in ${delay}s..."
+                sleep "$delay"
+                attempt=$((attempt + 1))
+                continue
+              fi
+
+              break
+            done
+            echo "::endgroup::"
+
+            if is_transient_upstream "$curl_exit" "$status"; then
+              echo "::warning title=Render upstream issue (${name})::HTTP ${status} (curl exit ${curl_exit}) after ${attempt} attempt(s). Render Free Tier may be spinning up, rate-limiting, or experiencing an outage."
+              echo "| ${name} | Transient upstream error | ${status} | ${curl_exit} | ${attempt}/${MAX_ATTEMPTS} |" >> "$SUMMARY_FILE"
+              if [ "$strict_transient" -eq 1 ]; then
+                has_failure=1
+              fi
+            else
+              echo "::error title=Service check failed (${name})::HTTP ${status} (curl exit ${curl_exit}) after ${attempt} attempt(s)."
+              echo "| ${name} | Failed | ${status} | ${curl_exit} | ${attempt}/${MAX_ATTEMPTS} |" >> "$SUMMARY_FILE"
+              has_failure=1
+            fi
+          }
+
+          ping_service \
+            "Portfolio AI Backend (/healthz)" \
+            "${PORTFOLIO_HEALTH_URL:-https://pm-portfolio-backend-1qdk.onrender.com/healthz}" \
+            "true" \
+            "portfolio-health"
+
+          ping_service \
+            "NCSU Camp Web App" \
+            "${NCSU_CAMP_URL:-https://ncsu-camp.onrender.com/}" \
+            "false" \
+            "ncsu-camp"
+
+          if [ "$has_failure" -ne 0 ]; then
+            echo "One or more Render service checks failed."
+            exit 1
+          fi
