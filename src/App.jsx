@@ -137,9 +137,9 @@ function parseCurrentRoute() {
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('nv-portfolio-theme-v2') === 'light' ? 'light' : 'dark';
+      return localStorage.getItem('nv-portfolio-theme-v3') === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
   const [activePage, setActivePage] = useState(() => parseCurrentRoute().page);
@@ -217,13 +217,14 @@ export default function App() {
   useEffect(() => {
     const isDark = theme === 'dark';
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.documentElement.style.backgroundColor = isDark ? '#060a14' : '#f4f7fa';
     document.body.style.backgroundColor = isDark ? '#060a14' : '#f4f7fa';
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
       themeMeta.setAttribute('content', isDark ? '#0b1120' : '#ffffff');
     }
     try {
-      localStorage.setItem('nv-portfolio-theme-v2', theme);
+      localStorage.setItem('nv-portfolio-theme-v3', theme);
     } catch {
       // Ignore storage errors in restricted contexts
     }

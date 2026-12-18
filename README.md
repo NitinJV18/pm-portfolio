@@ -11,7 +11,7 @@ Personal portfolio for **Nitin Jeremiah Vedanand** spanning **Engineering Manage
 - **4-Pillar Engineering Management Positioning:** Maps verified metrics, work experience, and coursework across Product, Project, Program, and Engineering Management.
 - **11 Interactive Case Study Dossiers:** Filterable by domain (*Technical & AI Builds*, *Product & GTM Strategy*, *Systems, PLM & Supply Chain*), each with its own clean URL (`/projects/<id>`) opening a 4-tab modal (Executive Summary, Architecture, Execution/GTM, Financials & Tradeoffs).
 - **Ask My Portfolio AI (Recruiter Assistant):** Multi-turn Gemini-powered chat backed by an Express proxy (`server/`) with automatic Render cold-start wake-up on page load, Markdown response rendering, CORS allowlisting, and IP rate limiting.
-- **Multi-Device Responsive UI:** Dark-mode-first design with Light/Dark theme persistence, solid sticky header + scroll progress bar, desktop/tablet floating AI launcher, and a native-style mobile bottom tab bar.
+- **Multi-Device Responsive UI:** Light-mode-first design with Light/Dark theme persistence, solid sticky header + scroll progress bar, desktop/tablet floating AI launcher, and a native-style mobile bottom tab bar.
 
 ## Tech Stack
 
