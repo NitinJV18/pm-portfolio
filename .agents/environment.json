@@ -1,0 +1,13 @@
+{
+  "install": "npm ci --no-audit --no-fund && npm --prefix server install --no-package-lock --no-audit --no-fund",
+  "terminals": [
+    {
+      "name": "Frontend Dev Server",
+      "command": "npm run dev"
+    },
+    {
+      "name": "Backend API Server",
+      "command": "npm --prefix server start"
+    }
+  ]
+}
