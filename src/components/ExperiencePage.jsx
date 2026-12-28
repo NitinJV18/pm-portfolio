@@ -19,7 +19,7 @@ import { trackEvent } from '../utils/analytics';
 
 export default function ExperiencePage() {
   return (
-    <div key="experience" className="stack-lg page-transition">
+    <div key="experience" className="editorial-flow page-transition">
       <div className="page-header">
         <div className="exp-header-identity">
           {PROFILE.photoPath && (
@@ -33,10 +33,10 @@ export default function ExperiencePage() {
             />
           )}
           <div>
-            <span className="eyebrow">Curriculum Vitae &amp; Leadership</span>
+            <span className="section-kicker font-mono">Curriculum Vitae &amp; Leadership</span>
             <h1 className="page-title">Work Experience, Education &amp; Community Impact</h1>
             <p className="text-muted" style={{ fontSize: '0.88rem', marginTop: '0.25rem' }}>
-              {PROFILE.location} • {PROFILE.phone} • {PROFILE.emailPrimary}
+              {PROFILE.location} · {PROFILE.phone} · {PROFILE.emailPrimary}
             </p>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default function ExperiencePage() {
             target="_blank"
             rel="noreferrer"
             onClick={() => trackEvent('outbound', 'linkedin')}
-            className="btn btn-primary"
+            className="btn btn-primary btn-magnetic"
           >
             <LinkedInLogo size={15} />
             Connect on LinkedIn
@@ -66,63 +66,80 @@ export default function ExperiencePage() {
         </div>
       </div>
 
-      <section className="paper-band stack-md" data-band-reveal="">
-        <h2 className="section-title sticky-band-header">
+      {/* Professional Experience with Architectural Timeline Rail */}
+      <section className="editorial-section stack-md">
+        <h2 className="section-title">
           <Briefcase size={20} className="text-accent" /> Professional Experience
         </h2>
-        <div className="stack-md">
+        <div className="exp-timeline-list">
           {EXPERIENCE.map((exp, idx) => (
-            <div
+            <article
               key={exp.id}
               data-reveal=""
-              style={{ '--reveal-delay': `${idx * 70}ms` }}
-              className="card spotlight-card stack-md"
+              style={{ '--reveal-delay': `${idx * 75}ms` }}
+              className="exp-timeline-item"
             >
-              <div className="flex-between">
-                <div>
-                  <span className="eyebrow">{exp.type}</span>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>
-                    {exp.role} at <span className="text-accent">{exp.company}</span>
-                  </h3>
-                  <div className="text-muted" style={{ fontSize: '0.8rem' }}>{exp.location}</div>
+              <div className="exp-timeline-rail" aria-hidden="true">
+                <span className={`exp-timeline-node ${idx === 0 ? 'is-current' : ''}`} />
+                {idx < EXPERIENCE.length - 1 && <span className="exp-timeline-line" />}
+              </div>
+
+              <div className="card spotlight-card exp-role-card stack-md">
+                <div className="flex-between">
+                  <div>
+                    <span className="section-kicker font-mono">{exp.type}</span>
+                    <h3 className="exp-role-title">
+                      {exp.role} <span className="text-muted" style={{ fontWeight: 500 }}>at</span>{' '}
+                      <span className="text-accent">{exp.company}</span>
+                    </h3>
+                    <div className="text-muted" style={{ fontSize: '0.82rem', marginTop: '0.15rem' }}>
+                      {exp.location}
+                    </div>
+                  </div>
+                  <span className="tag font-mono">{exp.period}</span>
                 </div>
-                <span className="tag font-mono">{exp.period}</span>
-              </div>
 
-              <ul className="stack-sm text-secondary" style={{ paddingLeft: '1.25rem', fontSize: '0.94rem', lineHeight: 1.68 }}>
-                {exp.highlights.map((h, i) => (
-                  <li key={i}>{h}</li>
-                ))}
-              </ul>
+                <ul className="stack-sm text-secondary exp-highlights">
+                  {exp.highlights.map((h, i) => (
+                    <li key={i}>{h}</li>
+                  ))}
+                </ul>
 
-              <div className="btn-row">
-                {exp.metrics.map((m, i) => (
-                  <span key={i} className="badge font-mono">{m}</span>
-                ))}
+                <div className="btn-row">
+                  {exp.metrics.map((m, i) => (
+                    <span key={i} className="badge font-mono">{m}</span>
+                  ))}
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="stack-md">
+      {/* Academic Background */}
+      <section className="editorial-section stack-md">
         <h2 className="section-title">
           <GraduationCap size={20} className="text-accent" /> Academic Background
         </h2>
         <div className="grid-2">
           {EDUCATION.map((edu, i) => (
-            <div key={i} className="card stack-sm">
-              <div className="flex-between">
-                <div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>{edu.school}</h3>
+            <div
+              key={i}
+              data-reveal=""
+              style={{ '--reveal-delay': `${i * 75}ms` }}
+              className="card spotlight-card stack-sm"
+            >
+              <div className="flex-between" style={{ alignItems: 'flex-start', flexWrap: 'nowrap', gap: '0.75rem' }}>
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 700 }}>{edu.school}</h3>
                   <p className="text-accent" style={{ fontSize: '0.88rem', fontWeight: 600 }}>
                     {edu.degree}
                   </p>
                 </div>
-                <span className="badge font-mono">GPA: {edu.gpa}</span>
+                <span className="badge font-mono" style={{ flexShrink: 0 }}>GPA: {edu.gpa}</span>
               </div>
               <div className="text-muted font-mono" style={{ fontSize: '0.78rem' }}>
-                {edu.period} • {edu.location}
+                {edu.period} · {edu.location}
               </div>
               <div className="btn-row" style={{ gap: '0.4rem', marginTop: '0.5rem' }}>
                 {edu.coursework.map((c, idx) => (
@@ -134,34 +151,47 @@ export default function ExperiencePage() {
         </div>
       </section>
 
-      <section className="stack-md">
+      {/* Leadership & Community Engagement */}
+      <section className="editorial-section stack-md">
         <h2 className="section-title">
           <Users size={20} className="text-accent" /> Leadership &amp; Community Engagement
         </h2>
-        <div className="grid-3">
+        <div className="monograph-grid">
           {LEADERSHIP.map((item, idx) => (
-            <div key={idx} className="card stack-sm">
-              <span className="eyebrow">{item.period}</span>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>{item.role}</h3>
-              <div className="text-muted" style={{ fontSize: '0.84rem', fontWeight: 600 }}>
+            <article
+              key={idx}
+              data-reveal=""
+              style={{ '--reveal-delay': `${idx * 75}ms` }}
+              className="monograph-col"
+            >
+              <div className="monograph-meta font-mono">
+                <span className="monograph-index">{String(idx + 1).padStart(2, '0')}</span>
+                <span>{item.period}</span>
+              </div>
+              <h3 className="monograph-title">{item.role}</h3>
+              <div className="text-accent" style={{ fontSize: '0.84rem', fontWeight: 600 }}>
                 {item.org}
               </div>
-              <p className="text-secondary" style={{ fontSize: '0.9rem', lineHeight: 1.62 }}>
-                {item.detail}
-              </p>
-            </div>
+              <p className="monograph-body">{item.detail}</p>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="stack-md">
+      {/* Toolkit */}
+      <section className="editorial-section stack-md">
         <h2 className="section-title">
           <Cpu size={20} className="text-accent" /> Engineering, Product, Project &amp; Program Toolkit
         </h2>
         <div className="grid-3">
           {SKILL_GROUPS.map((grp, idx) => (
-            <div key={idx} className="card stack-sm">
-              <div className="eyebrow" style={{ marginBottom: 0 }}>{grp.title}</div>
+            <div
+              key={idx}
+              data-reveal=""
+              style={{ '--reveal-delay': `${idx * 55}ms` }}
+              className="card spotlight-card stack-sm"
+            >
+              <div className="section-kicker font-mono" style={{ marginBottom: 0 }}>{grp.title}</div>
               <div className="btn-row" style={{ gap: '0.45rem', paddingTop: '0.25rem' }}>
                 {grp.items.map((skill, sIdx) => (
                   <span key={sIdx} className="tag">{skill}</span>

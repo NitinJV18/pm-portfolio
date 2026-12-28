@@ -25,10 +25,11 @@
   --radius-pill: 9999px;
 
   /* Motion */
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 200ms;
-  --duration-base: 380ms;
-  --duration-slow: 620ms;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-base: 420ms;
+  --duration-slow: 720ms;
 
   /* Derived Emerald & Surface Tokens */
   --emerald-soft: rgba(11, 110, 79, 0.08);

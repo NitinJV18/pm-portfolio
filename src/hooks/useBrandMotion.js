@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 
 /**
- * nitinjv.me — 7-Layer Motion System Runtime (Zero-Dependency, GPU-Accelerated)
+ * nitinjv.me — Inertial Spring-Lerped Motion Runtime (Zero-Dependency, GPU-Accelerated)
  * Drives:
- *  - Layer 1 & 4: Staggered scroll reveals ([data-reveal], [data-band-reveal])
- *  - Layer 3: Multi-layer parallax (0.15x dot-grid + 0.35x floating depth elements)
- *  - Layer 5: Desktop-only emerald spotlight borders (--mouse-x, --mouse-y) & magnetic CTAs (--mag-x, --mag-y)
- *  - Layer 6: Scroll-linked expanding media frames (.media-expand) & horizontal parallax strip (.parallax-media-strip)
+ *  - Smooth damped scroll physics (0% idle CPU via auto-sleep)
+ *  - Masked typography, staggered card reveals & paper-band reveals (MutationObserver-aware for React.lazy)
+ *  - Scroll-scrubbed expanding media frames with inner image parallax
+ *  - Desktop-only lerped emerald spotlight borders, 3D tactile tilt ([data-tilt]), and magnetic CTAs
  */
 export function useBrandMotion(routeKey) {
   useEffect(() => {
@@ -14,7 +14,7 @@ export function useBrandMotion(routeKey) {
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const cleanups = [];
 
-    // Layers 1 & 4: Staggered Scroll Reveals & Paper-Band Clip-Path Reveals
+    // 1. Staggered Scroll Reveals, Masked Headings & Paper-Band Reveals
     const observedReveals = new WeakSet();
     let revealObserver = null;
 
@@ -27,7 +27,7 @@ export function useBrandMotion(routeKey) {
               if (!entry.target.style.getPropertyValue('--reveal-delay')) {
                 entry.target.style.setProperty(
                   '--reveal-delay',
-                  `${Math.min(visibleBatch, 6) * 70}ms`
+                  `${Math.min(visibleBatch, 6) * 65}ms`
                 );
               }
               entry.target.classList.add('is-visible');
@@ -42,7 +42,9 @@ export function useBrandMotion(routeKey) {
     }
 
     const scanReveals = () => {
-      const revealTargets = document.querySelectorAll('[data-reveal], [data-band-reveal]');
+      const revealTargets = document.querySelectorAll(
+        '[data-reveal], [data-band-reveal], [data-reveal-mask]'
+      );
       revealTargets.forEach((el) => {
         if (observedReveals.has(el)) return;
         observedReveals.add(el);
@@ -55,33 +57,40 @@ export function useBrandMotion(routeKey) {
       });
     };
 
-    // Layers 3 & 6: Scroll-Linked Parallax (Dot-Grid 0.15x, Floats 0.35x, Expanding Media Frames, Horizontal Strip)
+    // 2. Continuous Inertial Lerp Scroll Loop (auto-sleeps when settled)
     let gridEl = null;
     let floatEls = [];
     let mediaFrames = [];
-    let horizontalStrips = [];
-    let onScroll = null;
+    let wakeScrollLoop = null;
 
     const scanScrollLayers = () => {
       if (prefersReducedMotion) return;
       gridEl = document.querySelector('.parallax-grid');
       floatEls = Array.from(document.querySelectorAll('.parallax-float'));
       mediaFrames = Array.from(document.querySelectorAll('.media-expand'));
-      horizontalStrips = Array.from(document.querySelectorAll('.parallax-media-strip'));
-      onScroll?.();
+      wakeScrollLoop?.();
     };
 
     if (!prefersReducedMotion) {
       let rafId = 0;
-      const updateScrollLayers = () => {
+      let targetY = window.scrollY;
+      let smoothY = window.scrollY;
+      let forceFrame = true;
+
+      const tickScroll = () => {
         rafId = 0;
-        const scrollY = window.scrollY;
+        targetY = window.scrollY;
+        const diff = targetY - smoothY;
+        smoothY += diff * 0.12;
+        const settled = Math.abs(diff) < 0.25;
+        if (settled) smoothY = targetY;
+
         const vh = window.innerHeight || 800;
 
-        // Batch ALL DOM reads first (prevents layout thrashing)
+        // Batch DOM reads
         const floatReads = floatEls.map((el) => ({
           el,
-          speed: parseFloat(el.dataset.parallaxSpeed || '0.35'),
+          speed: parseFloat(el.dataset.parallaxSpeed || '0.28'),
           rect: el.getBoundingClientRect()
         }));
 
@@ -90,65 +99,55 @@ export function useBrandMotion(routeKey) {
           rect: frame.getBoundingClientRect()
         }));
 
-        const stripReads = horizontalStrips
-          .map((strip) => {
-            const wrap = strip.parentElement;
-            if (!wrap) return null;
-            return {
-              strip,
-              rect: wrap.getBoundingClientRect(),
-              scrollWidth: strip.scrollWidth,
-              clientWidth: wrap.clientWidth,
-              manualOffset: parseFloat(strip.dataset.manualOffset || '0')
-            };
-          })
-          .filter(Boolean);
-
-        // Batch ALL DOM writes second
+        // Batch DOM writes
         if (gridEl) {
-          const gridOffset = (scrollY * 0.15) % 24;
+          const gridOffset = (smoothY * 0.14) % 28;
           gridEl.style.transform = `translate3d(0, ${-gridOffset.toFixed(2)}px, 0)`;
         }
 
         floatReads.forEach(({ el, speed, rect }) => {
-          const delta = (rect.top + rect.height / 2 - vh / 2) * speed * 0.18;
-          const clamped = Math.max(-42, Math.min(42, delta));
+          const centerOffset = (rect.top + rect.height / 2 - vh * 0.5) * speed * 0.16;
+          const clamped = Math.max(-32, Math.min(32, centerOffset));
           el.style.transform = `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
         });
 
         mediaReads.forEach(({ frame, rect }) => {
-          const centerDist = Math.abs(rect.top + rect.height / 2 - vh * 0.52);
-          const progress = Math.max(0, Math.min(1, 1 - centerDist / (vh * 0.65)));
-          const scale = 0.92 + progress * 0.08;
-          const radius = 22 - progress * 10;
+          const relCenter = (rect.top + rect.height / 2 - vh * 0.5) / (vh * 0.72);
+          const clampedRel = Math.max(-1, Math.min(1, relCenter));
+          const progress = 1 - Math.abs(clampedRel);
+          const scale = 0.955 + progress * 0.045;
+          const radius = 20 - progress * 6;
+          const imgShift = clampedRel * -14;
           frame.style.setProperty('--media-scale', scale.toFixed(4));
           frame.style.setProperty('--media-radius', `${radius.toFixed(1)}px`);
+          frame.style.setProperty('--img-parallax', `${imgShift.toFixed(1)}px`);
         });
 
-        stripReads.forEach(({ strip, rect, scrollWidth, clientWidth, manualOffset }) => {
-          const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-          const maxShift = Math.max(0, scrollWidth - clientWidth);
-          const scrollShift = progress * Math.min(maxShift, 260);
-          const totalShift = Math.max(0, Math.min(maxShift, scrollShift + manualOffset));
-          strip.style.transform = `translate3d(${-totalShift.toFixed(1)}px, 0, 0)`;
-        });
+        if (!settled || forceFrame) {
+          forceFrame = false;
+          if (!settled) {
+            rafId = window.requestAnimationFrame(tickScroll);
+          }
+        }
       };
 
-      onScroll = () => {
-        if (!rafId) rafId = window.requestAnimationFrame(updateScrollLayers);
+      wakeScrollLoop = () => {
+        forceFrame = true;
+        if (!rafId) rafId = window.requestAnimationFrame(tickScroll);
       };
 
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
+      window.addEventListener('scroll', wakeScrollLoop, { passive: true });
+      window.addEventListener('resize', wakeScrollLoop, { passive: true });
       cleanups.push(() => {
-        window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('resize', onScroll);
+        window.removeEventListener('scroll', wakeScrollLoop);
+        window.removeEventListener('resize', wakeScrollLoop);
         if (rafId) window.cancelAnimationFrame(rafId);
       });
     }
 
-    // Layer 5: Desktop-Only Emerald Spotlight Border & Magnetic CTA Pull (4–6px)
+    // 3. Desktop-Only Emerald Spotlight Border, 3D Tactile Tilt & Magnetic CTAs
     const boundCards = new WeakSet();
+    const boundTilt = new WeakSet();
     const boundMagnetic = new WeakSet();
 
     const scanInteractions = () => {
@@ -167,6 +166,36 @@ export function useBrandMotion(routeKey) {
         cleanups.push(() => card.removeEventListener('pointermove', onMove));
       });
 
+      const tiltCards = document.querySelectorAll('[data-tilt]');
+      tiltCards.forEach((card) => {
+        if (boundTilt.has(card)) return;
+        boundTilt.add(card);
+        const maxTilt = parseFloat(card.dataset.tilt || '4.5');
+        const onMove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotY = (px * maxTilt * 2).toFixed(2);
+          const rotX = (-py * maxTilt * 2).toFixed(2);
+          card.style.setProperty('--tilt-x', `${rotX}deg`);
+          card.style.setProperty('--tilt-y', `${rotY}deg`);
+          card.style.setProperty('--glare-x', `${((px + 0.5) * 100).toFixed(1)}%`);
+          card.style.setProperty('--glare-y', `${((py + 0.5) * 100).toFixed(1)}%`);
+        };
+        const onLeave = () => {
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+        };
+        card.addEventListener('pointermove', onMove, { passive: true });
+        card.addEventListener('pointerleave', onLeave);
+        cleanups.push(() => {
+          card.removeEventListener('pointermove', onMove);
+          card.removeEventListener('pointerleave', onLeave);
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+        });
+      });
+
       const magneticBtns = document.querySelectorAll(
         '.btn-primary, .header-ai-cta, .ai-fab, .btn-magnetic'
       );
@@ -175,8 +204,8 @@ export function useBrandMotion(routeKey) {
         boundMagnetic.add(btn);
         const onMove = (e) => {
           const rect = btn.getBoundingClientRect();
-          const dx = Math.max(-6, Math.min(6, (e.clientX - rect.left - rect.width / 2) * 0.22));
-          const dy = Math.max(-5, Math.min(5, (e.clientY - rect.top - rect.height / 2) * 0.22));
+          const dx = Math.max(-7, Math.min(7, (e.clientX - rect.left - rect.width / 2) * 0.24));
+          const dy = Math.max(-5, Math.min(5, (e.clientY - rect.top - rect.height / 2) * 0.24));
           btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
           btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
         };
