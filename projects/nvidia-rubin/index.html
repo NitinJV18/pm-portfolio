@@ -4,13 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#ffffff" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.jpg" />
+    <meta name="theme-color" content="#F7F5F0" />
     <script>
       try {
-        if (localStorage.getItem('nv-portfolio-theme-v3') === 'dark') {
-          document.documentElement.style.colorScheme = 'dark';
-          document.documentElement.style.backgroundColor = '#060a14';
-        }
+        var savedTheme = localStorage.getItem('nitinjv-theme') || localStorage.getItem('nv-portfolio-theme-v3');
+        var theme = savedTheme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+        document.documentElement.style.backgroundColor = theme === 'dark' ? '#0E1318' : '#F7F5F0';
       } catch (e) {}
     </script>
     <meta name="description" content="Three-Year Sovereign AI Infrastructure, Allocation &amp; Pricing Strategy (MEM Platform Strategy Case Study, Spring 2026)." />
@@ -50,7 +52,8 @@
           }
         ],
         "sameAs": [
-          "https://www.linkedin.com/in/nitinjv/"
+          "https://www.linkedin.com/in/nitinjv/",
+          "https://github.com/NitinJV18"
         ],
         "knowsAbout": [
           "Engineering Management",
@@ -64,12 +67,12 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-D7PjmXKU.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-BanmFwfg.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-i0CuBQFa.js">
     <link rel="modulepreload" crossorigin href="/assets/portfolio-data-e0quTEjo.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-CFSW9_0q.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dx2Fg72l.css">
       <link rel="canonical" href="https://nitinjv.me/projects/nvidia-rubin" />
   </head>
   <body>
