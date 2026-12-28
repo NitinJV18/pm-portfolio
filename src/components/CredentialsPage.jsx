@@ -38,12 +38,17 @@ export default function CredentialsPage() {
       </div>
 
       <div className="grid-2 cert-grid stagger-grid">
-        {CERTIFICATIONS.map((cert) => {
+        {CERTIFICATIONS.map((cert, idx) => {
           const verificationIds = cert.certIds || [{ label: 'Credential ID', value: cert.certId }];
           const hasModules = Array.isArray(cert.modules) && cert.modules.length > 0;
           const isExpanded = expandedCertId === cert.id;
           return (
-            <article key={cert.id} className="card cert-card">
+            <article
+              key={cert.id}
+              data-reveal=""
+              style={{ '--reveal-delay': `${idx * 70}ms` }}
+              className="card spotlight-card cert-card"
+            >
               <div className="cert-card-top">
                 <div className="cert-card-header">
                   <span className="badge">{cert.provider}</span>

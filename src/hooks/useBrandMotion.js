@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 
 /**
- * nitinjv.me — 7-Layer Motion System Runtime for React SPA
- * Re-binds scroll reveals, expanding media frames, parallax dot-grid,
- * desktop-only spotlight cards, and magnetic primary CTAs on route changes.
+ * nitinjv.me — 7-Layer Motion System Runtime (Zero-Dependency, GPU-Accelerated)
+ * Drives:
+ *  - Layer 1 & 4: Staggered scroll reveals ([data-reveal], [data-band-reveal])
+ *  - Layer 3: Multi-layer parallax (0.15x dot-grid + 0.35x floating depth elements)
+ *  - Layer 5: Desktop-only emerald spotlight borders (--mouse-x, --mouse-y) & magnetic CTAs (--mag-x, --mag-y)
+ *  - Layer 6: Scroll-linked expanding media frames (.media-expand) & horizontal parallax strip (.parallax-media-strip)
  */
 export function useBrandMotion(routeKey) {
   useEffect(() => {
@@ -11,51 +14,104 @@ export function useBrandMotion(routeKey) {
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const cleanups = [];
 
-    // Layer 3: Subtle 0.15x Parallax on Background Dot-Grid
-    const gridEl = document.querySelector('.parallax-grid');
-    if (gridEl && !prefersReducedMotion) {
-      let rafId = 0;
-      const onScroll = () => {
-        if (rafId) return;
-        rafId = window.requestAnimationFrame(() => {
-          const offset = Math.min(window.scrollY * 0.15, 160);
-          gridEl.style.transform = `translate3d(0, ${-offset.toFixed(1)}px, 0)`;
-          rafId = 0;
-        });
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      cleanups.push(() => {
-        window.removeEventListener('scroll', onScroll);
-        if (rafId) window.cancelAnimationFrame(rafId);
-      });
-    }
-
-    // Layers 4 & 6: Staggered Scroll Reveals & Expanding Media Frames
-    const revealTargets = Array.from(document.querySelectorAll('[data-reveal], .media-frame'));
+    // Layers 1 & 4: Staggered Scroll Reveals & Paper-Band Clip-Path Reveals
+    const revealTargets = Array.from(
+      document.querySelectorAll('[data-reveal], [data-band-reveal]')
+    );
     if (revealTargets.length > 0) {
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         revealTargets.forEach((el) => el.classList.add('is-visible'));
       } else {
         const observer = new IntersectionObserver(
           (entries) => {
-            entries.forEach((entry, index) => {
+            let visibleBatch = 0;
+            entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 if (!entry.target.style.getPropertyValue('--reveal-delay')) {
-                  entry.target.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 60}ms`);
+                  entry.target.style.setProperty(
+                    '--reveal-delay',
+                    `${Math.min(visibleBatch, 6) * 70}ms`
+                  );
                 }
                 entry.target.classList.add('is-visible');
                 observer.unobserve(entry.target);
+                visibleBatch += 1;
               }
             });
           },
-          { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
+          { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
         );
         revealTargets.forEach((el) => observer.observe(el));
         cleanups.push(() => observer.disconnect());
       }
     }
 
-    // Layer 5: Desktop-Only Cursor Interactions (Emerald Spotlight & Magnetic CTAs)
+    // Layers 3 & 6: Scroll-Linked Parallax (Dot-Grid 0.15x, Floats 0.35x, Expanding Media Frames, Horizontal Strip)
+    if (!prefersReducedMotion) {
+      const gridEl = document.querySelector('.parallax-grid');
+      const floatEls = Array.from(document.querySelectorAll('.parallax-float'));
+      const mediaFrames = Array.from(document.querySelectorAll('.media-expand'));
+      const horizontalStrips = Array.from(document.querySelectorAll('.parallax-media-strip'));
+
+      let rafId = 0;
+      const updateScrollLayers = () => {
+        rafId = 0;
+        const scrollY = window.scrollY;
+        const vh = window.innerHeight || 800;
+
+        // 0.15x continuous modulo-wrapped dot-grid parallax (never runs out of room)
+        if (gridEl) {
+          const gridOffset = (scrollY * 0.15) % 24;
+          gridEl.style.transform = `translate3d(0, ${-gridOffset.toFixed(2)}px, 0)`;
+        }
+
+        // 0.30x - 0.45x decorative floating badges/layers
+        floatEls.forEach((el) => {
+          const speed = parseFloat(el.dataset.parallaxSpeed || '0.35');
+          const rect = el.getBoundingClientRect();
+          const delta = (rect.top + rect.height / 2 - vh / 2) * speed * 0.18;
+          const clamped = Math.max(-42, Math.min(42, delta));
+          el.style.transform = `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
+        });
+
+        // Layer 6A: Scroll-linked expanding media frames (scale 0.92 -> 1.0 as frame enters viewport center)
+        mediaFrames.forEach((frame) => {
+          const rect = frame.getBoundingClientRect();
+          const centerDist = Math.abs(rect.top + rect.height / 2 - vh * 0.52);
+          const progress = Math.max(0, Math.min(1, 1 - centerDist / (vh * 0.65)));
+          const scale = 0.92 + progress * 0.08;
+          const radius = 22 - progress * 10;
+          frame.style.setProperty('--media-scale', scale.toFixed(4));
+          frame.style.setProperty('--media-radius', `${radius.toFixed(1)}px`);
+        });
+
+        // Layer 6B: Horizontal scroll-linked parallax gallery strip
+        horizontalStrips.forEach((strip) => {
+          const wrap = strip.parentElement;
+          if (!wrap) return;
+          const rect = wrap.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+          const maxShift = Math.max(0, strip.scrollWidth - wrap.clientWidth);
+          const shift = Math.min(maxShift, progress * Math.min(maxShift, 320));
+          strip.style.transform = `translate3d(${-shift.toFixed(1)}px, 0, 0)`;
+        });
+      };
+
+      const onScroll = () => {
+        if (!rafId) rafId = window.requestAnimationFrame(updateScrollLayers);
+      };
+
+      updateScrollLayers();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      cleanups.push(() => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (rafId) window.cancelAnimationFrame(rafId);
+      });
+    }
+
+    // Layer 5: Desktop-Only Emerald Spotlight Border & Magnetic CTA Pull (4–6px)
     if (canHover && !prefersReducedMotion) {
       const cards = Array.from(document.querySelectorAll('.card, .spotlight-card'));
       cards.forEach((card) => {
@@ -69,24 +125,27 @@ export function useBrandMotion(routeKey) {
       });
 
       const magneticBtns = Array.from(
-        document.querySelectorAll('.btn-primary, .header-ai-cta, .ai-fab')
+        document.querySelectorAll('.btn-primary, .header-ai-cta, .ai-fab, .btn-magnetic')
       );
       magneticBtns.forEach((btn) => {
         const onMove = (e) => {
           const rect = btn.getBoundingClientRect();
-          const dx = Math.max(-5, Math.min(5, (e.clientX - rect.left - rect.width / 2) * 0.14));
-          const dy = Math.max(-4, Math.min(4, (e.clientY - rect.top - rect.height / 2) * 0.14));
-          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          const dx = Math.max(-6, Math.min(6, (e.clientX - rect.left - rect.width / 2) * 0.22));
+          const dy = Math.max(-5, Math.min(5, (e.clientY - rect.top - rect.height / 2) * 0.22));
+          btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+          btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
         };
         const onLeave = () => {
-          btn.style.transform = '';
+          btn.style.setProperty('--mag-x', '0px');
+          btn.style.setProperty('--mag-y', '0px');
         };
         btn.addEventListener('pointermove', onMove, { passive: true });
         btn.addEventListener('pointerleave', onLeave);
         cleanups.push(() => {
           btn.removeEventListener('pointermove', onMove);
           btn.removeEventListener('pointerleave', onLeave);
-          btn.style.transform = '';
+          btn.style.setProperty('--mag-x', '0px');
+          btn.style.setProperty('--mag-y', '0px');
         });
       });
     }

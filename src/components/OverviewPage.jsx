@@ -31,6 +31,7 @@ const FEATURED_IDS = ['fitseal-pil', 'ncsu-camp', 'student-ai-math-ml'];
 export default function OverviewPage({
   navigateTo,
   onOpenCaseStudy,
+  onHoverCaseStudy,
   onPrefetchProjects,
   serverStatus,
   onAskAboutStory
@@ -38,12 +39,19 @@ export default function OverviewPage({
   const { copiedKey, copy } = useCopyFeedback();
   const copiedEmail = copiedKey === 'email';
   const featuredStudies = FEATURED_IDS.map((id) => CASE_STUDIES.find((c) => c.id === id)).filter(Boolean);
+  const galleryStudies = CASE_STUDIES.filter((c) => c.visual?.coverSrc || c.visual?.src);
 
   const handleCopyEmail = () => copy(PROFILE.emailPrimary, 'email');
   return (
     <div key="overview" className="stack-lg page-transition">
       {/* Clean Two-Column Personal Bio Hero */}
-      <section className="card hero-card hero-compact">
+      <section className="card spotlight-card hero-card hero-compact">
+        <span className="hero-depth-chip hero-depth-chip-a parallax-float" data-parallax-speed="0.34" aria-hidden="true">
+          CSPO® • Applied AI &amp; PLM
+        </span>
+        <span className="hero-depth-chip hero-depth-chip-b parallax-float" data-parallax-speed="-0.28" aria-hidden="true">
+          11 Case Studies • 3.9 GPA
+        </span>
         <div className="hero-grid">
           <div className="stack-sm" style={{ gap: '0.95rem' }}>
             <div>
@@ -62,9 +70,9 @@ export default function OverviewPage({
             </p>
 
             <div className="btn-row hero-actions" style={{ paddingTop: '0.2rem' }}>
-              <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary">
+              <button type="button" onClick={() => navigateTo('projects')} className="btn btn-primary btn-magnetic">
                 Explore Projects ({CASE_STUDIES.length})
-                <ChevronRight size={16} className="icon-shift" />
+                <ChevronRight size={16} className="icon-shift arrow-nudge" />
               </button>
               <button type="button" onClick={() => navigateTo('ai-assistant')} className="btn btn-ai">
                 <Sparkles size={16} />
@@ -83,7 +91,7 @@ export default function OverviewPage({
               >
                 <FileText size={16} />
                 Resume PDF
-                <ArrowUpRight size={14} />
+                <ArrowUpRight size={14} className="arrow-nudge" />
               </a>
               <a
                 href={PROFILE.linkedin}
@@ -94,7 +102,7 @@ export default function OverviewPage({
               >
                 <LinkedInLogo size={16} />
                 LinkedIn
-                <ArrowUpRight size={14} />
+                <ArrowUpRight size={14} className="arrow-nudge" />
               </a>
             </div>
           </div>
@@ -186,17 +194,31 @@ export default function OverviewPage({
         </div>
       </section>
 
-      {/* Interactive Story & Journey Timeline */}
-      <JourneyTimeline
-        items={JOURNEY_TIMELINE}
-        onViewFullResume={() => navigateTo('experience')}
-        onAskAboutStory={onAskAboutStory}
-      />
+      {/* Curved Emerald-Tinted Arc Divider */}
+      <div className="band-arc-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 36" preserveAspectRatio="none">
+          <path
+            d="M0,36 Q600,-12 1200,36"
+            fill="none"
+            stroke="var(--emerald-border)"
+            strokeWidth="1.5"
+          />
+        </svg>
+      </div>
 
-      {/* Selected Work: 3-Card Flagship Preview */}
+      {/* Interactive Story & Journey Timeline */}
+      <div className="paper-band paper-band-elevated" data-band-reveal="">
+        <JourneyTimeline
+          items={JOURNEY_TIMELINE}
+          onViewFullResume={() => navigateTo('experience')}
+          onAskAboutStory={onAskAboutStory}
+        />
+      </div>
+
+      {/* Selected Work: Paper-Stack Band + Expanding Media Frames + Scroll Parallax Strip + Cursor Preview Index */}
       {featuredStudies.length > 0 && (
-        <section className="stack-md section-band" aria-labelledby="selected-work-heading">
-          <div className="flex-between" style={{ alignItems: 'flex-end' }}>
+        <section className="paper-band stack-md" data-band-reveal="" aria-labelledby="selected-work-heading">
+          <div className="flex-between sticky-band-header" style={{ alignItems: 'flex-end' }}>
             <div>
               <span className="eyebrow">Selected Work</span>
               <h2 id="selected-work-heading" className="section-title">
@@ -221,14 +243,17 @@ export default function OverviewPage({
                 key={study.id}
                 type="button"
                 data-reveal=""
-                style={{ '--reveal-delay': `${idx * 60}ms` }}
+                style={{ '--reveal-delay': `${idx * 70}ms` }}
                 onClick={() => onOpenCaseStudy?.(study)}
                 onMouseEnter={onPrefetchProjects}
                 onFocus={onPrefetchProjects}
                 className="card card-interactive spotlight-card featured-project-card"
               >
                 {study.visual && (
-                  <div className="featured-project-media media-frame">
+                  <div
+                    className="featured-project-media media-expand"
+                    style={{ viewTransitionName: `project-cover-${study.id}` }}
+                  >
                     <img
                       src={study.visual.coverSrc || study.visual.src}
                       alt={study.visual.alt}
@@ -244,7 +269,12 @@ export default function OverviewPage({
                   <span className="eyebrow" style={{ marginBottom: 0 }}>
                     {study.organization} • {study.date}
                   </span>
-                  <h3 className="featured-project-title">{study.title}</h3>
+                  <h3
+                    className="featured-project-title"
+                    style={{ viewTransitionName: `project-title-${study.id}` }}
+                  >
+                    {study.title}
+                  </h3>
                   <p className="featured-project-sub">{study.subtitle}</p>
                   <div className="featured-project-stats">
                     {study.heroStats.slice(0, 2).map((stat, i) => (
@@ -256,25 +286,106 @@ export default function OverviewPage({
                   </div>
                   <div className="featured-project-cta">
                     <span>Open Case Study</span>
-                    <ArrowUpRight size={14} className="icon-shift" />
+                    <ArrowUpRight size={14} className="icon-shift arrow-nudge" />
                   </div>
                 </div>
               </button>
             ))}
           </div>
+
+          {/* Layer 6: Scroll-Linked Horizontal Parallax Visual Showcase Strip */}
+          {galleryStudies.length > 0 && (
+            <div className="stack-sm" style={{ marginTop: '0.5rem' }}>
+              <span className="eyebrow" style={{ marginBottom: 0 }}>
+                Visual Showcase Strip — Scroll to glide through prototypes &amp; case studies
+              </span>
+              <div className="parallax-media-strip-wrap">
+                <div className="parallax-media-strip">
+                  {galleryStudies.map((study) => (
+                    <button
+                      key={`strip-${study.id}`}
+                      type="button"
+                      className="parallax-strip-item"
+                      onClick={() => onOpenCaseStudy?.(study)}
+                      onMouseEnter={() => onPrefetchProjects?.()}
+                    >
+                      <img
+                        src={study.visual.coverSrc || study.visual.src}
+                        alt={study.visual.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="parallax-strip-caption">
+                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {study.title}
+                        </span>
+                        <ArrowUpRight size={12} />
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Layer 5: Interactive Project Index (Hover any row for cursor-tracked floating preview) */}
+          <div className="stack-sm" style={{ marginTop: '0.5rem' }}>
+            <span className="eyebrow" style={{ marginBottom: 0 }}>
+              Quick Index — Hover any project to preview, click to open
+            </span>
+            <div className="project-index-list">
+              {CASE_STUDIES.slice(0, 6).map((study, idx) => (
+                <button
+                  key={`idx-${study.id}`}
+                  type="button"
+                  data-reveal=""
+                  style={{ '--reveal-delay': `${idx * 60}ms` }}
+                  className="project-index-row"
+                  onMouseEnter={() => {
+                    onPrefetchProjects?.();
+                    onHoverCaseStudy?.(study);
+                  }}
+                  onMouseLeave={() => onHoverCaseStudy?.(null)}
+                  onFocus={() => onHoverCaseStudy?.(study)}
+                  onBlur={() => onHoverCaseStudy?.(null)}
+                  onClick={() => {
+                    onHoverCaseStudy?.(null);
+                    onOpenCaseStudy?.(study);
+                  }}
+                >
+                  <div className="project-index-left">
+                    <span className="project-index-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="project-index-title">{study.title}</span>
+                    <span className="project-index-org">{study.organization}</span>
+                  </div>
+                  <div className="project-index-right">
+                    {study.heroStats?.[0] && (
+                      <span className="project-index-metric">{study.heroStats[0].value}</span>
+                    )}
+                    <ArrowUpRight size={15} className="arrow-nudge text-accent" />
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
         </section>
       )}
 
       {/* Get to Know Me: Clean Personal Narrative */}
-      <section className="stack-md">
-        <div>
+      <section className="paper-band paper-band-elevated stack-md" data-band-reveal="">
+        <div className="sticky-band-header">
           <span className="eyebrow">Get to Know Me</span>
           <h2 className="section-title">My Story, Values &amp; Perspective</h2>
         </div>
 
         <div className="grid-3 stagger-grid">
-          {ABOUT_NARRATIVE.map((item) => (
-            <article key={item.id} className="card story-card">
+          {ABOUT_NARRATIVE.map((item, idx) => (
+            <article
+              key={item.id}
+              data-reveal=""
+              style={{ '--reveal-delay': `${idx * 70}ms` }}
+              className="card spotlight-card story-card"
+            >
               <span className="eyebrow" style={{ marginBottom: 0 }}>{item.eyebrow}</span>
               <h3 className="story-card-title">{item.title}</h3>
               <p className="story-card-body">{item.body}</p>
@@ -284,8 +395,8 @@ export default function OverviewPage({
       </section>
 
       {/* Lightweight Doorways to Explore Deeper */}
-      <section className="stack-md">
-        <div>
+      <section className="paper-band stack-md" data-band-reveal="">
+        <div className="sticky-band-header">
           <span className="eyebrow">Explore Further</span>
           <h2 className="section-title">Dive Deeper Into My Work</h2>
         </div>
@@ -293,12 +404,14 @@ export default function OverviewPage({
         <div className="grid-3 stagger-grid">
           <button
             type="button"
+            data-reveal=""
+            style={{ '--reveal-delay': '0ms' }}
             onClick={() => navigateTo('experience')}
-            className="card card-interactive explore-card"
+            className="card card-interactive spotlight-card explore-card"
           >
             <div className="explore-card-head">
               <GraduationCap size={18} className="text-accent" />
-              <ArrowUpRight size={16} className="text-muted icon-shift" />
+              <ArrowUpRight size={16} className="text-muted icon-shift arrow-nudge" />
             </div>
             <h3 className="explore-card-title">Experience &amp; Skills</h3>
             <p className="explore-card-desc">
@@ -308,12 +421,14 @@ export default function OverviewPage({
 
           <button
             type="button"
+            data-reveal=""
+            style={{ '--reveal-delay': '70ms' }}
             onClick={() => navigateTo('projects')}
-            className="card card-interactive explore-card"
+            className="card card-interactive spotlight-card explore-card"
           >
             <div className="explore-card-head">
               <Briefcase size={18} className="text-accent" />
-              <ArrowUpRight size={16} className="text-muted icon-shift" />
+              <ArrowUpRight size={16} className="text-muted icon-shift arrow-nudge" />
             </div>
             <h3 className="explore-card-title">Projects &amp; Case Studies ({CASE_STUDIES.length})</h3>
             <p className="explore-card-desc">
@@ -323,12 +438,14 @@ export default function OverviewPage({
 
           <button
             type="button"
+            data-reveal=""
+            style={{ '--reveal-delay': '140ms' }}
             onClick={() => navigateTo('certifications')}
-            className="card card-interactive explore-card"
+            className="card card-interactive spotlight-card explore-card"
           >
             <div className="explore-card-head">
               <Award size={18} className="text-accent" />
-              <ArrowUpRight size={16} className="text-muted icon-shift" />
+              <ArrowUpRight size={16} className="text-muted icon-shift arrow-nudge" />
             </div>
             <h3 className="explore-card-title">Verified Credentials ({CERTIFICATIONS.length})</h3>
             <p className="explore-card-desc">

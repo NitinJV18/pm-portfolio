@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { flushSync } from 'react-dom';
 import {
   Briefcase,
   Award,
@@ -12,6 +13,7 @@ import { useBrandMotion } from './hooks/useBrandMotion';
 import { initAnalytics, trackEvent } from './utils/analytics';
 import Header from './components/Header';
 import OverviewPage from './components/OverviewPage';
+import CursorProjectPreview from './components/CursorProjectPreview';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const loadExperiencePage = () => import('./components/ExperiencePage');
@@ -151,6 +153,8 @@ export default function App() {
   const [modalTab, setModalTab] = useState('summary');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  const [hoveredStudy, setHoveredStudy] = useState(null);
+  const [curtainKey, setCurtainKey] = useState(0);
 
   const chat = usePortfolioChat(activePage === 'ai-assistant');
   useBrandMotion(`${activePage}:${selectedCategory}`);
@@ -256,41 +260,60 @@ export default function App() {
     PAGE_PREFETCHERS[pageId]?.();
   }, []);
 
-  const navigateTo = useCallback((pageId) => {
-    const performNavigation = () => {
-      setActiveCaseStudy(null);
-      setActivePage(pageId);
-      const nextUrl = buildRoutePath(pageId);
-      if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
-        window.history.pushState(null, '', nextUrl);
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
+  const runWithTransition = useCallback((updateFn, withCurtainFallback = false) => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReduced && typeof document.startViewTransition === 'function') {
-      document.startViewTransition(performNavigation);
+      document.startViewTransition(() => {
+        flushSync(updateFn);
+      });
     } else {
-      performNavigation();
+      if (!prefersReduced && withCurtainFallback) {
+        setCurtainKey((k) => k + 1);
+      }
+      updateFn();
     }
   }, []);
 
-  const openCaseStudy = useCallback((study, tab = 'summary') => {
-    setActiveCaseStudy(study);
-    setModalTab(tab);
-    const nextUrl = buildRoutePath('projects', study.id);
-    if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
-      window.history.pushState(null, '', nextUrl);
-    }
-  }, []);
+  const navigateTo = useCallback(
+    (pageId) => {
+      setHoveredStudy(null);
+      runWithTransition(() => {
+        setActiveCaseStudy(null);
+        setActivePage(pageId);
+        const nextUrl = buildRoutePath(pageId);
+        if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
+          window.history.pushState(null, '', nextUrl);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, true);
+    },
+    [runWithTransition]
+  );
+
+  const openCaseStudy = useCallback(
+    (study, tab = 'summary') => {
+      setHoveredStudy(null);
+      runWithTransition(() => {
+        setActiveCaseStudy(study);
+        setModalTab(tab);
+        const nextUrl = buildRoutePath('projects', study.id);
+        if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
+          window.history.pushState(null, '', nextUrl);
+        }
+      }, false);
+    },
+    [runWithTransition]
+  );
 
   const closeCaseStudy = useCallback(() => {
-    setActiveCaseStudy(null);
-    const fallbackUrl = buildRoutePath(activePage);
-    if (window.location.pathname !== fallbackUrl || window.location.hash || window.location.search) {
-      window.history.pushState(null, '', fallbackUrl);
-    }
-  }, [activePage]);
+    runWithTransition(() => {
+      setActiveCaseStudy(null);
+      const fallbackUrl = buildRoutePath(activePage);
+      if (window.location.pathname !== fallbackUrl || window.location.hash || window.location.search) {
+        window.history.pushState(null, '', fallbackUrl);
+      }
+    }, false);
+  }, [activePage, runWithTransition]);
 
   const handleAskAiWithScenario = useCallback(
     (promptText) => {
@@ -324,6 +347,10 @@ export default function App() {
   return (
     <div className={`app-shell ${theme === 'dark' ? 'dark-theme' : ''}`}>
       <div className="parallax-grid" aria-hidden="true" />
+      {curtainKey > 0 && (
+        <div key={curtainKey} className="page-curtain is-active" aria-hidden="true" />
+      )}
+      <CursorProjectPreview study={activeCaseStudy ? null : hoveredStudy} />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -353,6 +380,7 @@ export default function App() {
             <OverviewPage
               navigateTo={navigateTo}
               onOpenCaseStudy={openCaseStudy}
+              onHoverCaseStudy={setHoveredStudy}
               onPrefetchProjects={() => prefetchPage('projects')}
               serverStatus={chat.serverStatus}
               onAskAboutStory={handleAskAiWithScenario}
@@ -367,6 +395,7 @@ export default function App() {
                 selectedCategory={selectedCategory}
                 onSelectCategory={setSelectedCategory}
                 onOpenCaseStudy={openCaseStudy}
+                onHoverCaseStudy={setHoveredStudy}
               />
             )}
 

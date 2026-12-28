@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Moon, Sun, Sparkles, Search } from 'lucide-react';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
 const LIGHT_LOGO_SRC = `${import.meta.env.BASE_URL}nitinjv_logo_N_monogram.png`;
 const DARK_LOGO_SRC = `${import.meta.env.BASE_URL}nitinjv_logo_N_monogram_dark.png`;
@@ -16,6 +17,8 @@ export default function Header({
   scrollProgress
 }) {
   const logoSrc = theme === 'dark' ? DARK_LOGO_SRC : LIGHT_LOGO_SRC;
+  const navRef = useRef(null);
+  const navPillStyle = useSlidingIndicator(navRef, activePage);
 
   return (
     <header className="site-header">
@@ -52,7 +55,8 @@ export default function Header({
           </div>
         </div>
 
-        <nav className="nav-bar header-nav" aria-label="Primary navigation">
+        <nav ref={navRef} className="nav-bar header-nav sliding-pill-track" aria-label="Primary navigation">
+          <span className="sliding-pill-indicator" style={navPillStyle} aria-hidden="true" />
           {navItems
             .filter((item) => !item.isAi)
             .map((item) => {

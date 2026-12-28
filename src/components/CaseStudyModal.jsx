@@ -162,7 +162,11 @@ export default function CaseStudyModal({
                 {study.organization} • {study.date}
               </span>
             </div>
-            <h2 id="case-study-modal-title" className="modal-title">
+            <h2
+              id="case-study-modal-title"
+              className="modal-title"
+              style={{ viewTransitionName: `project-title-${study.id}` }}
+            >
               {study.title}
             </h2>
             <p className="text-muted modal-subtitle">{study.subtitle}</p>

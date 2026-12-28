@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ChevronRight, FileText, ExternalLink, Search, X, Globe } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import { trackEvent } from '../utils/analytics';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
 const CATEGORIES = [
   'All',
@@ -13,9 +14,12 @@ const CATEGORIES = [
 export default function ProjectsPage({
   selectedCategory,
   onSelectCategory,
-  onOpenCaseStudy
+  onOpenCaseStudy,
+  onHoverCaseStudy
 }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const filterTrackRef = useRef(null);
+  const filterPillStyle = useSlidingIndicator(filterTrackRef, selectedCategory);
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -64,7 +68,13 @@ export default function ProjectsPage({
         </div>
 
         <div className="projects-controls">
-          <div className="projects-filter-pills filter-bar" role="tablist" aria-label="Filter projects by category">
+          <div
+            ref={filterTrackRef}
+            className="projects-filter-pills filter-bar sliding-pill-track sliding-pill-track-emerald"
+            role="tablist"
+            aria-label="Filter projects by category"
+          >
+            <span className="sliding-pill-indicator" style={filterPillStyle} aria-hidden="true" />
             {CATEGORIES.map((cat) => (
               <button
                 type="button"
@@ -122,23 +132,32 @@ export default function ProjectsPage({
         </div>
       ) : (
         <div key={selectedCategory} className="grid-2 stagger-grid">
-          {filteredProjects.map((study) => (
+          {filteredProjects.map((study, idx) => (
             <article
               key={study.id}
+              data-reveal=""
+              style={{ '--reveal-delay': `${(idx % 4) * 70}ms` }}
               role="button"
               tabIndex={0}
               aria-label={`Open case study: ${study.title}`}
-              onClick={() => onOpenCaseStudy(study)}
+              onClick={() => {
+                onHoverCaseStudy?.(null);
+                onOpenCaseStudy(study);
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
+                  onHoverCaseStudy?.(null);
                   onOpenCaseStudy(study);
                 }
               }}
-              className="card card-interactive project-card"
+              className="card card-interactive spotlight-card project-card"
             >
               {study.visual && (
-                <div className="project-card-cover">
+                <div
+                  className="project-card-cover media-expand"
+                  style={{ viewTransitionName: `project-cover-${study.id}` }}
+                >
                   <img
                     src={study.visual.coverSrc || study.visual.src}
                     alt={study.visual.alt}

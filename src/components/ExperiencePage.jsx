@@ -66,13 +66,18 @@ export default function ExperiencePage() {
         </div>
       </div>
 
-      <section className="stack-md">
-        <h2 className="section-title">
+      <section className="paper-band stack-md" data-band-reveal="">
+        <h2 className="section-title sticky-band-header">
           <Briefcase size={20} className="text-accent" /> Professional Experience
         </h2>
         <div className="stack-md">
-          {EXPERIENCE.map((exp) => (
-            <div key={exp.id} className="card stack-md">
+          {EXPERIENCE.map((exp, idx) => (
+            <div
+              key={exp.id}
+              data-reveal=""
+              style={{ '--reveal-delay': `${idx * 70}ms` }}
+              className="card spotlight-card stack-md"
+            >
               <div className="flex-between">
                 <div>
                   <span className="eyebrow">{exp.type}</span>
