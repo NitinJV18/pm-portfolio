@@ -28,14 +28,13 @@ export default function Header({
         aria-hidden="true"
       />
       <div className="container header-inner">
-        <div
+        <a
+          href={`${import.meta.env.BASE_URL}`}
           className="brand"
-          role="button"
-          tabIndex={0}
+          style={{ textDecoration: 'none' }}
           aria-label="Go to nitinjv.me Overview"
-          onClick={() => navigateTo('overview')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
               e.preventDefault();
               navigateTo('overview');
             }
@@ -43,6 +42,9 @@ export default function Header({
         >
           <img
             src={logoSrc}
+            width={32}
+            height={32}
+            decoding="async"
             data-theme-logo=""
             data-light-src={LIGHT_LOGO_SRC}
             data-dark-src={DARK_LOGO_SRC}
@@ -53,7 +55,7 @@ export default function Header({
             <div className="brand-name">nitinjv.me</div>
             <div className="brand-role">Nitin J Vedanand • MEM @ NC State</div>
           </div>
-        </div>
+        </a>
 
         <nav ref={navRef} className="nav-bar header-nav sliding-pill-track" aria-label="Primary navigation">
           <span className="sliding-pill-indicator" style={navPillStyle} aria-hidden="true" />
@@ -71,7 +73,7 @@ export default function Header({
                   aria-current={activePage === item.id ? 'page' : undefined}
                   className={`nav-tab header-nav-tab ${activePage === item.id ? 'active' : ''}`}
                 >
-                  <Icon size={15} />
+                  <Icon size={15} aria-hidden="true" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -87,8 +89,8 @@ export default function Header({
               title="Quick Jump (Ctrl+K)"
               aria-label="Open quick jump command palette"
             >
-              <Search size={14} />
-              <kbd className="header-cmdk-kbd">Ctrl K</kbd>
+              <Search size={14} aria-hidden="true" />
+              <kbd className="header-cmdk-kbd">Ctrl&nbsp;K</kbd>
             </button>
           )}
 
@@ -100,7 +102,7 @@ export default function Header({
             aria-current={activePage === 'ai-assistant' ? 'page' : undefined}
             className={`header-ai-cta ${activePage === 'ai-assistant' ? 'active' : ''}`}
           >
-            <Sparkles size={15} />
+            <Sparkles size={15} aria-hidden="true" />
             <span className="header-ai-label-full">Ask My AI</span>
             <span className="header-ai-label-short">Ask AI</span>
             <span
@@ -118,7 +120,7 @@ export default function Header({
             title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
           >
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            {theme === 'light' ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
           </button>
         </div>
       </div>

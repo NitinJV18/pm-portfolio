@@ -98,9 +98,10 @@ export default function ProjectsPage({
               id="projects-search"
               name="projects-search"
               type="search"
+              autoComplete="off"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search all projects, skills, or tools..."
+              placeholder="Search projects, skills, or tools…"
               aria-label="Search projects and case studies"
               className="projects-search-input"
             />

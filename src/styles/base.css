@@ -53,6 +53,7 @@
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg-canvas);
 }
@@ -65,6 +66,23 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   caret-color: transparent;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(16, 185, 129, 0.16);
+}
+
+@media (pointer: coarse) {
+  .theme-btn,
+  .header-cmdk-btn,
+  .projects-search-clear,
+  .strip-nav-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 input,
@@ -135,6 +153,7 @@ input:focus-visible {
 /* Typography Helpers */
 .font-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .eyebrow {
@@ -155,6 +174,8 @@ input:focus-visible {
   letter-spacing: -0.025em;
   color: var(--text-primary);
   line-height: 1.18;
+  text-wrap: balance;
+  scroll-margin-top: 5.5rem;
 }
 
 .section-title {
@@ -167,6 +188,8 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  text-wrap: balance;
+  scroll-margin-top: 5.5rem;
 }
 
 .text-secondary {
@@ -348,7 +371,7 @@ input:focus-visible {
   border: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-spring);
 }
 
 .nav-tab:hover {

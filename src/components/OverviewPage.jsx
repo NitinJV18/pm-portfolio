@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
+  ChevronLeft,
   ChevronRight,
   Sparkles,
   FileText,
@@ -38,8 +39,19 @@ export default function OverviewPage({
 }) {
   const { copiedKey, copy } = useCopyFeedback();
   const copiedEmail = copiedKey === 'email';
+  const stripRef = useRef(null);
   const featuredStudies = FEATURED_IDS.map((id) => CASE_STUDIES.find((c) => c.id === id)).filter(Boolean);
   const galleryStudies = CASE_STUDIES.filter((c) => c.visual?.coverSrc || c.visual?.src);
+
+  const nudgeStrip = (direction) => {
+    const strip = stripRef.current;
+    if (!strip || !strip.parentElement) return;
+    const maxShift = Math.max(0, strip.scrollWidth - strip.parentElement.clientWidth);
+    const current = parseFloat(strip.dataset.manualOffset || '0');
+    const next = Math.max(0, Math.min(maxShift, current + direction * 240));
+    strip.dataset.manualOffset = String(next);
+    window.dispatchEvent(new Event('scroll'));
+  };
 
   const handleCopyEmail = () => copy(PROFILE.emailPrimary, 'email');
   return (
@@ -296,11 +308,31 @@ export default function OverviewPage({
           {/* Layer 6: Scroll-Linked Horizontal Parallax Visual Showcase Strip */}
           {galleryStudies.length > 0 && (
             <div className="stack-sm" style={{ marginTop: '0.5rem' }}>
-              <span className="eyebrow" style={{ marginBottom: 0 }}>
-                Visual Showcase Strip — Scroll to glide through prototypes &amp; case studies
-              </span>
+              <div className="flex-between" style={{ alignItems: 'center' }}>
+                <span className="eyebrow" style={{ marginBottom: 0 }}>
+                  Visual Showcase Strip — Scroll or use arrows to browse prototypes
+                </span>
+                <div className="strip-controls">
+                  <button
+                    type="button"
+                    className="strip-nav-btn"
+                    onClick={() => nudgeStrip(-1)}
+                    aria-label="Scroll showcase strip left"
+                  >
+                    <ChevronLeft size={16} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="strip-nav-btn"
+                    onClick={() => nudgeStrip(1)}
+                    aria-label="Scroll showcase strip right"
+                  >
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
               <div className="parallax-media-strip-wrap">
-                <div className="parallax-media-strip">
+                <div ref={stripRef} className="parallax-media-strip">
                   {galleryStudies.map((study) => (
                     <button
                       key={`strip-${study.id}`}
@@ -312,6 +344,8 @@ export default function OverviewPage({
                       <img
                         src={study.visual.coverSrc || study.visual.src}
                         alt={study.visual.alt}
+                        width={220}
+                        height={112}
                         loading="lazy"
                         decoding="async"
                       />
@@ -319,7 +353,7 @@ export default function OverviewPage({
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {study.title}
                         </span>
-                        <ArrowUpRight size={12} />
+                        <ArrowUpRight size={12} aria-hidden="true" />
                       </div>
                     </button>
                   ))}

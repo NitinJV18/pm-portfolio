@@ -387,7 +387,7 @@ export default function App() {
             />
           )}
 
-          <Suspense fallback={<div className="container main-content text-muted">Loading section...</div>}>
+          <Suspense fallback={<div className="container main-content text-muted" role="status" aria-live="polite">Loading section…</div>}>
             {activePage === 'experience' && <ExperiencePage />}
 
             {activePage === 'projects' && (

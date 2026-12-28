@@ -59,24 +59,45 @@ export function useBrandMotion(routeKey) {
         const scrollY = window.scrollY;
         const vh = window.innerHeight || 800;
 
-        // 0.15x continuous modulo-wrapped dot-grid parallax (never runs out of room)
+        // Batch ALL DOM reads first (prevents layout thrashing)
+        const floatReads = floatEls.map((el) => ({
+          el,
+          speed: parseFloat(el.dataset.parallaxSpeed || '0.35'),
+          rect: el.getBoundingClientRect()
+        }));
+
+        const mediaReads = mediaFrames.map((frame) => ({
+          frame,
+          rect: frame.getBoundingClientRect()
+        }));
+
+        const stripReads = horizontalStrips
+          .map((strip) => {
+            const wrap = strip.parentElement;
+            if (!wrap) return null;
+            return {
+              strip,
+              rect: wrap.getBoundingClientRect(),
+              scrollWidth: strip.scrollWidth,
+              clientWidth: wrap.clientWidth,
+              manualOffset: parseFloat(strip.dataset.manualOffset || '0')
+            };
+          })
+          .filter(Boolean);
+
+        // Batch ALL DOM writes second
         if (gridEl) {
           const gridOffset = (scrollY * 0.15) % 24;
           gridEl.style.transform = `translate3d(0, ${-gridOffset.toFixed(2)}px, 0)`;
         }
 
-        // 0.30x - 0.45x decorative floating badges/layers
-        floatEls.forEach((el) => {
-          const speed = parseFloat(el.dataset.parallaxSpeed || '0.35');
-          const rect = el.getBoundingClientRect();
+        floatReads.forEach(({ el, speed, rect }) => {
           const delta = (rect.top + rect.height / 2 - vh / 2) * speed * 0.18;
           const clamped = Math.max(-42, Math.min(42, delta));
           el.style.transform = `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
         });
 
-        // Layer 6A: Scroll-linked expanding media frames (scale 0.92 -> 1.0 as frame enters viewport center)
-        mediaFrames.forEach((frame) => {
-          const rect = frame.getBoundingClientRect();
+        mediaReads.forEach(({ frame, rect }) => {
           const centerDist = Math.abs(rect.top + rect.height / 2 - vh * 0.52);
           const progress = Math.max(0, Math.min(1, 1 - centerDist / (vh * 0.65)));
           const scale = 0.92 + progress * 0.08;
@@ -85,15 +106,12 @@ export function useBrandMotion(routeKey) {
           frame.style.setProperty('--media-radius', `${radius.toFixed(1)}px`);
         });
 
-        // Layer 6B: Horizontal scroll-linked parallax gallery strip
-        horizontalStrips.forEach((strip) => {
-          const wrap = strip.parentElement;
-          if (!wrap) return;
-          const rect = wrap.getBoundingClientRect();
+        stripReads.forEach(({ strip, rect, scrollWidth, clientWidth, manualOffset }) => {
           const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-          const maxShift = Math.max(0, strip.scrollWidth - wrap.clientWidth);
-          const shift = Math.min(maxShift, progress * Math.min(maxShift, 320));
-          strip.style.transform = `translate3d(${-shift.toFixed(1)}px, 0, 0)`;
+          const maxShift = Math.max(0, scrollWidth - clientWidth);
+          const scrollShift = progress * Math.min(maxShift, 260);
+          const totalShift = Math.max(0, Math.min(maxShift, scrollShift + manualOffset));
+          strip.style.transform = `translate3d(${-totalShift.toFixed(1)}px, 0, 0)`;
         });
       };
 

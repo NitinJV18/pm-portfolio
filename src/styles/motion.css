@@ -199,10 +199,46 @@
   opacity: 0.78;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1280px) {
   .hero-depth-chip {
     display: inline-flex;
   }
+}
+
+.hero-bio-compact,
+.story-card-body {
+  max-width: 65ch;
+}
+
+.modal-window,
+.modal-body {
+  overscroll-behavior: contain;
+}
+
+.strip-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.strip-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-spring);
+}
+
+.strip-nav-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
 }
 
 .hero-depth-chip-a {
