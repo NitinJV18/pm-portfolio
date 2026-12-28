@@ -195,7 +195,7 @@ export default function OverviewPage({
 
       {/* Selected Work: 3-Card Flagship Preview */}
       {featuredStudies.length > 0 && (
-        <section className="stack-md" aria-labelledby="selected-work-heading">
+        <section className="stack-md section-band" data-reveal="" aria-labelledby="selected-work-heading">
           <div className="flex-between" style={{ alignItems: 'flex-end' }}>
             <div>
               <span className="eyebrow">Selected Work</span>
@@ -211,22 +211,24 @@ export default function OverviewPage({
               style={{ padding: '0.45rem 0.9rem', fontSize: '0.82rem' }}
             >
               View All {CASE_STUDIES.length} Projects
-              <ChevronRight size={15} className="icon-shift" />
+              <ChevronRight size={15} className="icon-shift arrow-nudge" />
             </button>
           </div>
 
           <div className="grid-3 stagger-grid">
-            {featuredStudies.map((study) => (
+            {featuredStudies.map((study, idx) => (
               <button
                 key={study.id}
                 type="button"
+                data-reveal=""
+                style={{ '--reveal-delay': `${idx * 60}ms` }}
                 onClick={() => onOpenCaseStudy?.(study)}
                 onMouseEnter={onPrefetchProjects}
                 onFocus={onPrefetchProjects}
-                className="card card-interactive featured-project-card"
+                className="card card-interactive spotlight-card featured-project-card"
               >
                 {study.visual && (
-                  <div className="featured-project-media">
+                  <div className="featured-project-media media-frame">
                     <img
                       src={study.visual.coverSrc || study.visual.src}
                       alt={study.visual.alt}

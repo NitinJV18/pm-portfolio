@@ -1,8 +1,8 @@
 import React from 'react';
 import { Moon, Sun, Sparkles, Search } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
 
-const FAVICON_SRC = `${import.meta.env.BASE_URL}favicon.svg`;
+const LIGHT_LOGO_SRC = `${import.meta.env.BASE_URL}nitinjv_logo_N_monogram.png`;
+const DARK_LOGO_SRC = `${import.meta.env.BASE_URL}nitinjv_logo_N_monogram_dark.png`;
 
 export default function Header({
   navItems,
@@ -15,6 +15,8 @@ export default function Header({
   serverStatus,
   scrollProgress
 }) {
+  const logoSrc = theme === 'dark' ? DARK_LOGO_SRC : LIGHT_LOGO_SRC;
+
   return (
     <header className="site-header">
       <div
@@ -27,7 +29,7 @@ export default function Header({
           className="brand"
           role="button"
           tabIndex={0}
-          aria-label="Go to Overview"
+          aria-label="Go to nitinjv.me Overview"
           onClick={() => navigateTo('overview')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -36,10 +38,17 @@ export default function Header({
             }
           }}
         >
-          <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
+          <img
+            src={logoSrc}
+            data-theme-logo=""
+            data-light-src={LIGHT_LOGO_SRC}
+            data-dark-src={DARK_LOGO_SRC}
+            alt="nitinjv.me N monogram logo"
+            className="brand-logo"
+          />
           <div className="brand-text">
-            <div className="brand-name">{PROFILE.name}</div>
-            <div className="brand-role">MEM Student @ NC State • CSPO®</div>
+            <div className="brand-name">nitinjv.me</div>
+            <div className="brand-role">Nitin J Vedanand • MEM @ NC State</div>
           </div>
         </div>
 
@@ -98,6 +107,8 @@ export default function Header({
 
           <button
             type="button"
+            data-theme-toggle=""
+            aria-pressed={theme === 'dark'}
             onClick={onToggleTheme}
             className="theme-btn header-theme-btn"
             title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}

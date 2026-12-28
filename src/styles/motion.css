@@ -1,0 +1,157 @@
+/* nitinjv.me — 7-Layer Motion System (GPU-Accelerated) */
+/* Requires tokens.css */
+
+/* Layer 1: Top Emerald Scroll-Progress Hairline & Rounded Section Bands */
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-bright));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.section-band {
+  position: relative;
+  border-radius: var(--radius-section);
+}
+
+/* Layer 2: View Transitions API smooth cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-fast);
+  animation-timing-function: var(--ease-spring);
+}
+
+/* Layer 3: Subtle Parallax Dot-Grid Backdrop */
+.parallax-grid {
+  position: fixed;
+  inset: -64px 0 -64px 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot-grid-color) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 18%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 18%, #000 45%, transparent 100%);
+  will-change: transform;
+}
+
+/* Layer 4: Staggered Scroll Reveals */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity var(--duration-slow) var(--ease-spring),
+      transform var(--duration-slow) var(--ease-spring);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: transform, opacity;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Layer 5: Desktop-Only Cursor Interactions — Spotlight Bento Cards */
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card,
+  .card {
+    position: relative;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      var(--spotlight-tint),
+      transparent 48%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-fast) ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card:hover::after {
+    opacity: 1;
+  }
+
+  .card > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Layer 6: Media Showcase — Expanding Frame Reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .media-frame {
+    transform: scale(0.95);
+    opacity: 0.82;
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      opacity var(--duration-slow) var(--ease-spring);
+    will-change: transform, opacity;
+  }
+
+  .media-frame.is-visible {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Layer 7: Micro-Interactions — Emerald Underline Sweeps & Nudging Arrows */
+.link-sweep {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-sweep::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.link-sweep:hover::after {
+  transform: scaleX(1);
+}
+
+.arrow-nudge {
+  display: inline-flex;
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.btn:hover .arrow-nudge,
+.link-sweep:hover .arrow-nudge,
+.card-interactive:hover .arrow-nudge {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .media-frame {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .parallax-grid {
+    transform: none !important;
+  }
+}

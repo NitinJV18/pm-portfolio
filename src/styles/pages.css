@@ -174,11 +174,12 @@
 }
 
 .story-card-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.24rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.3;
-  color: var(--text-main);
+  color: var(--text-primary);
 }
 
 .story-card-body {
@@ -378,11 +379,12 @@
 }
 
 .cert-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.28rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.3;
-  color: var(--text-main);
+  color: var(--text-primary);
 }
 
 .cert-summary {
@@ -594,31 +596,18 @@
 }
 
 .hero-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(1.75rem, 3.8vw, 2.95rem);
-  font-weight: 600;
-  line-height: 1.22;
-  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--text-primary);
   margin: 0.75rem 0;
   text-wrap: balance;
 }
 
 .hero-highlight {
-  background: var(--gradient-accent);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradientFlow 8s ease infinite;
-}
-
-@keyframes gradientFlow {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  color: var(--accent-primary);
 }
 
 .line-clamp-3 {
@@ -977,15 +966,15 @@
 }
 
 .btn-ai {
-  background: linear-gradient(135deg, var(--primary-soft), rgba(15, 118, 110, 0.16));
-  color: var(--primary-text);
-  border: 1px solid var(--primary-border);
-  box-shadow: 0 2px 10px rgba(15, 118, 110, 0.1);
+  background: var(--emerald-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--emerald-border);
+  box-shadow: 0 2px 10px var(--emerald-soft);
 }
 
 .btn-ai:hover {
-  border-color: var(--primary);
-  background: linear-gradient(135deg, rgba(15, 118, 110, 0.16), rgba(15, 118, 110, 0.26));
+  border-color: var(--accent-primary);
+  background: var(--emerald-soft-strong);
   transform: translateY(-1px);
 }
 
@@ -999,40 +988,52 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.78rem 1.2rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: linear-gradient(135deg, #0f766e, #0e7490);
-  color: #ffffff;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--emerald-border);
+  background: var(--accent-primary);
+  color: var(--on-accent);
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 14px 30px -6px rgba(13, 148, 136, 0.45);
-  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring);
+  box-shadow: 0 14px 30px -6px var(--emerald-glow);
+  transition: transform var(--duration-fast) var(--ease-spring), box-shadow var(--duration-fast) var(--ease-spring), background-color var(--duration-fast) ease;
 }
 
+[data-theme='dark'] .nav-tab:not(.header-nav-tab).active,
+[data-theme='dark'] .chat-bubble-user,
+[data-theme='dark'] .mobile-nav-item-ai.active,
 .dark-theme .nav-tab:not(.header-nav-tab).active,
 .dark-theme .chat-bubble-user,
 .dark-theme .mobile-nav-item-ai.active {
-  background: linear-gradient(135deg, #0f766e, #0e7490);
-  color: #ffffff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
 }
 
+[data-theme='dark'] .header-nav .header-nav-tab.active,
 .dark-theme .header-nav .header-nav-tab.active {
   background-color: var(--bg-surface);
-  color: var(--primary-text);
-  border: 1px solid var(--primary-border);
+  color: var(--accent-primary);
+  border: 1px solid var(--emerald-border);
 }
 
+[data-theme='dark'] .ai-fab,
 .dark-theme .ai-fab {
-  border-color: rgba(94, 234, 212, 0.35);
-  box-shadow: 0 14px 34px -6px rgba(20, 184, 166, 0.38);
+  border-color: var(--emerald-border);
+  box-shadow: 0 14px 34px -6px var(--emerald-glow);
 }
 
 .ai-fab:hover {
+  background: var(--accent-bright);
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px -6px rgba(15, 118, 110, 0.55);
+  box-shadow: 0 16px 32px -6px var(--emerald-glow);
 }
 
 .ai-fab .ai-live-dot {
-  background-color: #6ee7b7;
+  background-color: var(--accent-bright);
+}
+
+[data-theme='dark'] .ai-fab .ai-live-dot,
+.dark-theme .ai-fab .ai-live-dot {
+  background-color: var(--on-accent);
 }

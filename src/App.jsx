@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { PROFILE, CASE_STUDIES, CERTIFICATIONS } from './data/portfolioData';
 import { usePortfolioChat } from './hooks/usePortfolioChat';
+import { useBrandMotion } from './hooks/useBrandMotion';
 import { initAnalytics, trackEvent } from './utils/analytics';
 import Header from './components/Header';
 import OverviewPage from './components/OverviewPage';
@@ -137,7 +138,9 @@ function parseCurrentRoute() {
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('nv-portfolio-theme-v3') === 'dark' ? 'dark' : 'light';
+      const saved =
+        localStorage.getItem('nitinjv-theme') || localStorage.getItem('nv-portfolio-theme-v3');
+      return saved === 'dark' ? 'dark' : 'light';
     } catch {
       return 'light';
     }
@@ -150,6 +153,7 @@ export default function App() {
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 
   const chat = usePortfolioChat(activePage === 'ai-assistant');
+  useBrandMotion(`${activePage}:${selectedCategory}`);
 
   useEffect(() => {
     initAnalytics();
@@ -216,14 +220,17 @@ export default function App() {
 
   useEffect(() => {
     const isDark = theme === 'dark';
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-    document.documentElement.style.backgroundColor = isDark ? '#060a14' : '#f4f7fa';
-    document.body.style.backgroundColor = isDark ? '#060a14' : '#f4f7fa';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+    const canvasColor = isDark ? '#0E1318' : '#F7F5F0';
+    document.documentElement.style.backgroundColor = canvasColor;
+    document.body.style.backgroundColor = canvasColor;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', isDark ? '#0b1120' : '#ffffff');
+      themeMeta.setAttribute('content', canvasColor);
     }
     try {
+      localStorage.setItem('nitinjv-theme', theme);
       localStorage.setItem('nv-portfolio-theme-v3', theme);
     } catch {
       // Ignore storage errors in restricted contexts
@@ -250,13 +257,22 @@ export default function App() {
   }, []);
 
   const navigateTo = useCallback((pageId) => {
-    setActiveCaseStudy(null);
-    setActivePage(pageId);
-    const nextUrl = buildRoutePath(pageId);
-    if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
-      window.history.pushState(null, '', nextUrl);
+    const performNavigation = () => {
+      setActiveCaseStudy(null);
+      setActivePage(pageId);
+      const nextUrl = buildRoutePath(pageId);
+      if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
+        window.history.pushState(null, '', nextUrl);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(performNavigation);
+    } else {
+      performNavigation();
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const openCaseStudy = useCallback((study, tab = 'summary') => {
@@ -307,6 +323,7 @@ export default function App() {
 
   return (
     <div className={`app-shell ${theme === 'dark' ? 'dark-theme' : ''}`}>
+      <div className="parallax-grid" aria-hidden="true" />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -449,14 +466,28 @@ export default function App() {
         <footer className="site-footer">
           <div className="container footer-inner">
             <div className="footer-copy">
-              © {CURRENT_YEAR} <strong style={{ color: 'var(--text-main)' }}>{PROFILE.name}</strong> • {PROFILE.role}
+              Built by <strong style={{ color: 'var(--text-primary)' }}>Nitin J Vedanand</strong> ·{' '}
+              <a href="https://nitinjv.me" className="link-sweep" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+                nitinjv.me
+              </a>{' '}
+              <span className="footer-sep" aria-hidden="true">•</span> © {CURRENT_YEAR}
             </div>
             <div className="footer-links">
-              <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link">{PROFILE.emailPrimary}</a>
+              <a href="https://github.com/NitinJV18" target="_blank" rel="noreferrer" className="meta-link link-sweep">
+                GitHub
+              </a>
               <span className="footer-sep" aria-hidden="true">•</span>
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="meta-link">linkedin.com/in/nitinjv</a>
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="meta-link link-sweep">
+                LinkedIn
+              </a>
               <span className="footer-sep" aria-hidden="true">•</span>
-              <span>CSPO® Certified (ID: {CERTIFICATIONS.find((c) => c.id === 'cspo')?.certId})</span>
+              <a href={`mailto:${PROFILE.emailPrimary}`} className="meta-link link-sweep">
+                {PROFILE.emailPrimary}
+              </a>
+              <span className="footer-sep" aria-hidden="true">•</span>
+              <span className="font-mono" style={{ fontSize: '0.75rem' }}>
+                CSPO® (ID: {CERTIFICATIONS.find((c) => c.id === 'cspo')?.certId})
+              </span>
             </div>
           </div>
         </footer>
