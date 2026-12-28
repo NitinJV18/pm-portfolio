@@ -15,44 +15,63 @@ export function useBrandMotion(routeKey) {
     const cleanups = [];
 
     // Layers 1 & 4: Staggered Scroll Reveals & Paper-Band Clip-Path Reveals
-    const revealTargets = Array.from(
-      document.querySelectorAll('[data-reveal], [data-band-reveal]')
-    );
-    if (revealTargets.length > 0) {
-      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        revealTargets.forEach((el) => el.classList.add('is-visible'));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            let visibleBatch = 0;
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                if (!entry.target.style.getPropertyValue('--reveal-delay')) {
-                  entry.target.style.setProperty(
-                    '--reveal-delay',
-                    `${Math.min(visibleBatch, 6) * 70}ms`
-                  );
-                }
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-                visibleBatch += 1;
+    const observedReveals = new WeakSet();
+    let revealObserver = null;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          let visibleBatch = 0;
+          entries.forEach((entry) => {
+            if (entry.isIntersecting || entry.boundingClientRect.bottom <= 0) {
+              if (!entry.target.style.getPropertyValue('--reveal-delay')) {
+                entry.target.style.setProperty(
+                  '--reveal-delay',
+                  `${Math.min(visibleBatch, 6) * 70}ms`
+                );
               }
-            });
-          },
-          { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
-        );
-        revealTargets.forEach((el) => observer.observe(el));
-        cleanups.push(() => observer.disconnect());
-      }
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+              visibleBatch += 1;
+            }
+          });
+        },
+        { threshold: 0, rootMargin: '0px 0px -24px 0px' }
+      );
+      cleanups.push(() => revealObserver.disconnect());
     }
 
-    // Layers 3 & 6: Scroll-Linked Parallax (Dot-Grid 0.15x, Floats 0.35x, Expanding Media Frames, Horizontal Strip)
-    if (!prefersReducedMotion) {
-      const gridEl = document.querySelector('.parallax-grid');
-      const floatEls = Array.from(document.querySelectorAll('.parallax-float'));
-      const mediaFrames = Array.from(document.querySelectorAll('.media-expand'));
-      const horizontalStrips = Array.from(document.querySelectorAll('.parallax-media-strip'));
+    const scanReveals = () => {
+      const revealTargets = document.querySelectorAll('[data-reveal], [data-band-reveal]');
+      revealTargets.forEach((el) => {
+        if (observedReveals.has(el)) return;
+        observedReveals.add(el);
 
+        if (prefersReducedMotion || !revealObserver) {
+          el.classList.add('is-visible');
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    };
+
+    // Layers 3 & 6: Scroll-Linked Parallax (Dot-Grid 0.15x, Floats 0.35x, Expanding Media Frames, Horizontal Strip)
+    let gridEl = null;
+    let floatEls = [];
+    let mediaFrames = [];
+    let horizontalStrips = [];
+    let onScroll = null;
+
+    const scanScrollLayers = () => {
+      if (prefersReducedMotion) return;
+      gridEl = document.querySelector('.parallax-grid');
+      floatEls = Array.from(document.querySelectorAll('.parallax-float'));
+      mediaFrames = Array.from(document.querySelectorAll('.media-expand'));
+      horizontalStrips = Array.from(document.querySelectorAll('.parallax-media-strip'));
+      onScroll?.();
+    };
+
+    if (!prefersReducedMotion) {
       let rafId = 0;
       const updateScrollLayers = () => {
         rafId = 0;
@@ -115,11 +134,10 @@ export function useBrandMotion(routeKey) {
         });
       };
 
-      const onScroll = () => {
+      onScroll = () => {
         if (!rafId) rafId = window.requestAnimationFrame(updateScrollLayers);
       };
 
-      updateScrollLayers();
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       cleanups.push(() => {
@@ -130,9 +148,16 @@ export function useBrandMotion(routeKey) {
     }
 
     // Layer 5: Desktop-Only Emerald Spotlight Border & Magnetic CTA Pull (4–6px)
-    if (canHover && !prefersReducedMotion) {
-      const cards = Array.from(document.querySelectorAll('.card, .spotlight-card'));
+    const boundCards = new WeakSet();
+    const boundMagnetic = new WeakSet();
+
+    const scanInteractions = () => {
+      if (!canHover || prefersReducedMotion) return;
+
+      const cards = document.querySelectorAll('.card, .spotlight-card');
       cards.forEach((card) => {
+        if (boundCards.has(card)) return;
+        boundCards.add(card);
         const onMove = (e) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty('--mouse-x', `${(e.clientX - rect.left).toFixed(1)}px`);
@@ -142,10 +167,12 @@ export function useBrandMotion(routeKey) {
         cleanups.push(() => card.removeEventListener('pointermove', onMove));
       });
 
-      const magneticBtns = Array.from(
-        document.querySelectorAll('.btn-primary, .header-ai-cta, .ai-fab, .btn-magnetic')
+      const magneticBtns = document.querySelectorAll(
+        '.btn-primary, .header-ai-cta, .ai-fab, .btn-magnetic'
       );
       magneticBtns.forEach((btn) => {
+        if (boundMagnetic.has(btn)) return;
+        boundMagnetic.add(btn);
         const onMove = (e) => {
           const rect = btn.getBoundingClientRect();
           const dx = Math.max(-6, Math.min(6, (e.clientX - rect.left - rect.width / 2) * 0.22));
@@ -165,6 +192,32 @@ export function useBrandMotion(routeKey) {
           btn.style.setProperty('--mag-x', '0px');
           btn.style.setProperty('--mag-y', '0px');
         });
+      });
+    };
+
+    const scanDom = () => {
+      scanReveals();
+      scanScrollLayers();
+      scanInteractions();
+    };
+
+    scanDom();
+
+    // Watch for lazy-loaded Suspense routes and dynamic filter/search DOM updates
+    if ('MutationObserver' in window) {
+      const observeRoot = document.getElementById('main-content') || document.body;
+      let mutationRafId = 0;
+      const mutationObserver = new MutationObserver(() => {
+        if (mutationRafId) return;
+        mutationRafId = window.requestAnimationFrame(() => {
+          mutationRafId = 0;
+          scanDom();
+        });
+      });
+      mutationObserver.observe(observeRoot, { childList: true, subtree: true });
+      cleanups.push(() => {
+        mutationObserver.disconnect();
+        if (mutationRafId) window.cancelAnimationFrame(mutationRafId);
       });
     }
 
