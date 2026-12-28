@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import React, { useEffect, useRef, useState, useCallback, lazy, Suspense } from 'react';
 import {
   X,
   AlertTriangle,
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { PROFILE, CASE_STUDIES } from '../data/portfolioData';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 import { trackEvent } from '../utils/analytics';
 
 const CaseStudyDiagram = lazy(() => import('./CaseStudyDiagram'));
@@ -41,10 +42,33 @@ export default function CaseStudyModal({
   const { copiedKey, copy, clearCopied } = useCopyFeedback();
   const copiedLink = copiedKey === study.id;
   const [zoomedContent, setZoomedContent] = useState(null);
+  const [isClosing, setIsClosing] = useState(false);
+  const closeTimerRef = useRef(null);
   const modalWindowRef = useRef(null);
   const lightboxRef = useRef(null);
   const modalBodyRef = useRef(null);
+  const modalTabsRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const tabPillStyle = useSlidingIndicator(modalTabsRef, `${study.id}:${modalTab}`);
+
+  const requestClose = useCallback(() => {
+    if (isClosing) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      onClose();
+      return;
+    }
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      onClose();
+    }, 200);
+  }, [isClosing, onClose]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   const currentIdx = CASE_STUDIES.findIndex((c) => c.id === study.id);
   const totalStudies = CASE_STUDIES.length;
@@ -70,11 +94,20 @@ export default function CaseStudyModal({
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+
     document.body.style.overflow = 'hidden';
+    if (scrollbarW > 0) {
+      document.body.style.paddingRight = `${scrollbarW}px`;
+      document.documentElement.style.setProperty('--scrollbar-comp', `${scrollbarW}px`);
+    }
     closeBtnRef.current?.focus();
 
     return () => {
       document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+      document.documentElement.style.removeProperty('--scrollbar-comp');
       if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
         previouslyFocused.focus();
       }
@@ -87,7 +120,7 @@ export default function CaseStudyModal({
         if (activeZoom) {
           setZoomedContent(null);
         } else {
-          onClose();
+          requestClose();
         }
         return;
       }
@@ -131,7 +164,7 @@ export default function CaseStudyModal({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeZoom, onClose, onSelectStudy, prevStudy, nextStudy, clearCopied]);
+  }, [activeZoom, requestClose, onSelectStudy, prevStudy, nextStudy, clearCopied]);
 
   const handleCopyShareLink = () => {
     const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -140,10 +173,13 @@ export default function CaseStudyModal({
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div
+      className={`modal-backdrop ${isClosing ? 'is-closing' : ''}`}
+      onClick={requestClose}
+    >
       <div
         ref={modalWindowRef}
-        className="modal-window"
+        className={`modal-window ${isClosing ? 'is-closing' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="case-study-modal-title"
@@ -162,11 +198,7 @@ export default function CaseStudyModal({
                 {study.organization} • {study.date}
               </span>
             </div>
-            <h2
-              id="case-study-modal-title"
-              className="modal-title"
-              style={{ viewTransitionName: `project-title-${study.id}` }}
-            >
+            <h2 id="case-study-modal-title" className="modal-title">
               {study.title}
             </h2>
             <p className="text-muted modal-subtitle">{study.subtitle}</p>
@@ -200,7 +232,7 @@ export default function CaseStudyModal({
             <button
               ref={closeBtnRef}
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="theme-btn"
               aria-label="Close case study modal"
             >
@@ -209,7 +241,13 @@ export default function CaseStudyModal({
           </div>
         </div>
 
-        <div className="modal-tabs" role="tablist" aria-label="Case study sections">
+        <div
+          ref={modalTabsRef}
+          className="modal-tabs sliding-pill-track sliding-pill-track-emerald"
+          role="tablist"
+          aria-label="Case study sections"
+        >
+          <span className="sliding-pill-indicator" style={tabPillStyle} aria-hidden="true" />
           {MODAL_TABS.map((t) => (
             <button
               type="button"
@@ -225,6 +263,7 @@ export default function CaseStudyModal({
         </div>
 
         <div ref={modalBodyRef} className="modal-body stack-md">
+          <div key={study.id} className="stack-md modal-study-swap">
           <div className="grid-4">
             {study.heroStats.map((st, i) => (
               <div key={i} className="subcard">
@@ -467,6 +506,7 @@ export default function CaseStudyModal({
               </div>
             </div>
           )}
+          </div>
         </div>
 
         <div className="modal-footer">
@@ -523,7 +563,7 @@ export default function CaseStudyModal({
                 <Code2 size={14} /> GitHub Repo <ExternalLink size={14} />
               </a>
             )}
-            <button type="button" onClick={onClose} className="btn btn-secondary">
+            <button type="button" onClick={requestClose} className="btn btn-secondary">
               Close
             </button>
           </div>

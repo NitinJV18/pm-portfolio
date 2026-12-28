@@ -155,10 +155,7 @@ export default function ProjectsPage({
               className="card card-interactive spotlight-card project-card"
             >
               {study.visual && (
-                <div
-                  className="project-card-cover media-expand"
-                  style={{ viewTransitionName: `project-cover-${study.id}` }}
-                >
+                <div className="project-card-cover media-expand">
                   <img
                     src={study.visual.coverSrc || study.visual.src}
                     alt={study.visual.alt}

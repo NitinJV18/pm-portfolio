@@ -288,10 +288,7 @@ export default function OverviewPage({
             className="card card-interactive spotlight-card bento-lead"
           >
             {leadStudy.visual && (
-              <div
-                className="bento-lead-media media-expand"
-                style={{ viewTransitionName: `project-cover-${leadStudy.id}` }}
-              >
+              <div className="bento-lead-media media-expand">
                 <img
                   src={leadStudy.visual.coverSrc || leadStudy.visual.src}
                   alt={leadStudy.visual.alt}
@@ -311,10 +308,7 @@ export default function OverviewPage({
                 <span>·</span>
                 <span>{leadStudy.date}</span>
               </div>
-              <h3
-                className="bento-lead-title"
-                style={{ viewTransitionName: `project-title-${leadStudy.id}` }}
-              >
+              <h3 className="bento-lead-title">
                 {leadStudy.title}
               </h3>
               <p className="bento-lead-sub">{leadStudy.subtitle}</p>
@@ -350,10 +344,7 @@ export default function OverviewPage({
                   className="card card-interactive spotlight-card featured-project-card"
                 >
                   {study.visual && (
-                    <div
-                      className="featured-project-media media-expand"
-                      style={{ viewTransitionName: `project-cover-${study.id}` }}
-                    >
+                    <div className="featured-project-media media-expand">
                       <img
                         src={study.visual.coverSrc || study.visual.src}
                         alt={study.visual.alt}
@@ -369,10 +360,7 @@ export default function OverviewPage({
                     <span className="bento-meta font-mono">
                       {study.organization} · {study.date}
                     </span>
-                    <h3
-                      className="featured-project-title"
-                      style={{ viewTransitionName: `project-title-${study.id}` }}
-                    >
+                    <h3 className="featured-project-title">
                       {study.title}
                     </h3>
                     <p className="featured-project-sub">{study.subtitle}</p>

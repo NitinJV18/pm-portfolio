@@ -13,6 +13,7 @@ import { useBrandMotion } from './hooks/useBrandMotion';
 import { initAnalytics, trackEvent } from './utils/analytics';
 import Header from './components/Header';
 import OverviewPage from './components/OverviewPage';
+import CaseStudyModal from './components/CaseStudyModal';
 import CursorProjectPreview from './components/CursorProjectPreview';
 import ErrorBoundary from './components/ErrorBoundary';
 
@@ -20,22 +21,17 @@ const loadExperiencePage = () => import('./components/ExperiencePage');
 const loadProjectsPage = () => import('./components/ProjectsPage');
 const loadCredentialsPage = () => import('./components/CredentialsPage');
 const loadAiChatPage = () => import('./components/AiChatPage');
-const loadCaseStudyModal = () => import('./components/CaseStudyModal');
 const loadCommandPalette = () => import('./components/CommandPalette');
 
 const ExperiencePage = lazy(loadExperiencePage);
 const ProjectsPage = lazy(loadProjectsPage);
 const CredentialsPage = lazy(loadCredentialsPage);
 const AiChatPage = lazy(loadAiChatPage);
-const CaseStudyModal = lazy(loadCaseStudyModal);
 const CommandPalette = lazy(loadCommandPalette);
 
 const PAGE_PREFETCHERS = {
   experience: loadExperiencePage,
-  projects: () => {
-    loadProjectsPage();
-    loadCaseStudyModal();
-  },
+  projects: loadProjectsPage,
   certifications: loadCredentialsPage,
   'ai-assistant': loadAiChatPage
 };
@@ -290,30 +286,23 @@ export default function App() {
     [runWithTransition]
   );
 
-  const openCaseStudy = useCallback(
-    (study, tab = 'summary') => {
-      setHoveredStudy(null);
-      runWithTransition(() => {
-        setActiveCaseStudy(study);
-        setModalTab(tab);
-        const nextUrl = buildRoutePath('projects', study.id);
-        if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
-          window.history.pushState(null, '', nextUrl);
-        }
-      }, false);
-    },
-    [runWithTransition]
-  );
+  const openCaseStudy = useCallback((study, tab = 'summary') => {
+    setHoveredStudy(null);
+    setActiveCaseStudy(study);
+    setModalTab(tab);
+    const nextUrl = buildRoutePath('projects', study.id);
+    if (window.location.pathname !== nextUrl || window.location.hash || window.location.search) {
+      window.history.pushState(null, '', nextUrl);
+    }
+  }, []);
 
   const closeCaseStudy = useCallback(() => {
-    runWithTransition(() => {
-      setActiveCaseStudy(null);
-      const fallbackUrl = buildRoutePath(activePage);
-      if (window.location.pathname !== fallbackUrl || window.location.hash || window.location.search) {
-        window.history.pushState(null, '', fallbackUrl);
-      }
-    }, false);
-  }, [activePage, runWithTransition]);
+    setActiveCaseStudy(null);
+    const fallbackUrl = buildRoutePath(activePage);
+    if (window.location.pathname !== fallbackUrl || window.location.hash || window.location.search) {
+      window.history.pushState(null, '', fallbackUrl);
+    }
+  }, [activePage]);
 
   const handleAskAiWithScenario = useCallback(
     (promptText) => {
@@ -419,16 +408,14 @@ export default function App() {
         </main>
 
         {activeCaseStudy && (
-          <Suspense fallback={null}>
-            <CaseStudyModal
-              study={activeCaseStudy}
-              modalTab={modalTab}
-              onTabChange={setModalTab}
-              onSelectStudy={openCaseStudy}
-              onClose={closeCaseStudy}
-              onAskAi={handleAskAiWithScenario}
-            />
-          </Suspense>
+          <CaseStudyModal
+            study={activeCaseStudy}
+            modalTab={modalTab}
+            onTabChange={setModalTab}
+            onSelectStudy={openCaseStudy}
+            onClose={closeCaseStudy}
+            onAskAi={handleAskAiWithScenario}
+          />
         )}
 
         {isPaletteOpen && (

@@ -1183,6 +1183,91 @@
   overscroll-behavior: contain;
 }
 
+/* Silky Case Study Modal Enter/Exit, Scrollbar Lock Compensation & Tab Pill */
+.site-header {
+  padding-right: var(--scrollbar-comp, 0px);
+}
+
+.modal-backdrop {
+  animation: modalBackdropIn 260ms var(--ease-spring) both;
+}
+
+.modal-backdrop.is-closing {
+  animation: modalBackdropOut 200ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+.modal-window {
+  animation: modalWindowIn 360ms var(--ease-spring) both;
+  will-change: transform, opacity;
+}
+
+.modal-window.is-closing {
+  animation: modalWindowOut 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.modal-study-swap {
+  animation: modalStudySwap 300ms var(--ease-spring) both;
+}
+
+.modal-tabs.sliding-pill-track-emerald .modal-tab-btn.active {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--on-accent);
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalWindowIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modalWindowOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+}
+
+@keyframes modalStudySwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal],
   [data-band-reveal],
