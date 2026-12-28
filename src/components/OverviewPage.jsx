@@ -195,7 +195,7 @@ export default function OverviewPage({
 
       {/* Selected Work: 3-Card Flagship Preview */}
       {featuredStudies.length > 0 && (
-        <section className="stack-md section-band" data-reveal="" aria-labelledby="selected-work-heading">
+        <section className="stack-md section-band" aria-labelledby="selected-work-heading">
           <div className="flex-between" style={{ alignItems: 'flex-end' }}>
             <div>
               <span className="eyebrow">Selected Work</span>

@@ -1037,3 +1037,9 @@
 .dark-theme .ai-fab .ai-live-dot {
   background-color: var(--on-accent);
 }
+
+@media (min-width: 769px) {
+  .site-footer {
+    padding-bottom: 4.5rem;
+  }
+}
