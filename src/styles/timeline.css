@@ -1,55 +1,142 @@
-/* ==================== HORIZONTAL TIME-PERIOD GANTT TIMELINE ==================== */
-.gantt-shell {
-  padding: 1.65rem 1.85rem;
+/* ==================== SEAMLESS ARCHITECTURAL ROADMAP TIMELINE ==================== */
+.roadmap-root {
+  display: flex;
+  flex-direction: column;
 }
 
-.gantt-active-bar {
+.roadmap-filter-dock {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 0.85rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.roadmap-filter-tab {
+  height: 2.1rem;
+  padding: 0 0.8rem;
+  border-radius: 0.6rem;
+  font-size: 0.8rem;
+  border: 1px solid transparent;
+}
+
+.roadmap-filter-tab.active {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--on-accent);
+}
+
+/* Single Unified Architectural Surface (Zero Boxes-in-Boxes) */
+.roadmap-surface {
+  position: relative;
+  border-radius: 22px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-base) var(--ease-spring);
+}
+
+/* Subtle top ambient track glow that shifts smoothly with selected track */
+.roadmap-surface::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #14b8a6 30%, #10b981 70%, transparent);
+  opacity: 0.85;
+  transition: background 320ms ease;
+  z-index: 2;
+}
+
+.roadmap-surface.track-education::before {
+  background: linear-gradient(90deg, transparent, #38bdf8 30%, #0ea5e9 70%, transparent);
+}
+
+.roadmap-surface.track-leadership::before {
+  background: linear-gradient(90deg, transparent, #f59e0b 30%, #fbbf24 70%, transparent);
+}
+
+/* Zone 1: Open Hairline Active-Today Strip */
+.roadmap-active-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-radius: 0.9rem;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-color);
+  gap: 0.65rem 1.25rem;
+  padding: 0.9rem 1.65rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.gantt-active-label {
+.roadmap-active-label {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-main);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
 }
 
-.gantt-active-chip {
+.roadmap-active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.roadmap-active-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  padding: 0.34rem 0.72rem;
+  padding: 0.3rem 0.72rem;
   border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-surface);
+  border: 1px solid transparent;
+  background-color: var(--bg-elevated);
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-spring);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 200ms var(--ease-spring);
 }
 
-.gantt-active-chip:hover,
-.gantt-active-chip.is-selected {
-  border-color: var(--primary);
-  color: var(--text-main);
-  background-color: var(--primary-soft);
+.roadmap-active-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.roadmap-active-chip.is-selected {
+  border-color: var(--emerald-border);
+  color: var(--text-primary);
+  background-color: var(--emerald-soft);
+}
+
+.roadmap-active-chip.track-education.is-selected {
+  border-color: rgba(56, 189, 248, 0.45);
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.roadmap-active-chip.track-leadership.is-selected {
+  border-color: var(--amber-border);
+  background-color: var(--amber-soft);
 }
 
 .htimeline-swatch {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   display: inline-block;
   flex-shrink: 0;
@@ -67,13 +154,15 @@
   background-color: #f59e0b;
 }
 
-/* Horizontal Git-Branch SVG Timeline */
-.gitgraph-scroll {
+/* Zone 2: Open-Canvas Git-Branch SVG (No Inner Bordered Box) */
+.roadmap-canvas-scroll {
   overflow-x: auto;
-  border-radius: 1rem;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  padding: 0.85rem 0.75rem 0.6rem;
+  padding: 1.15rem 1.25rem 0.65rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-elevated) 38%, transparent) 0%,
+    transparent 100%
+  );
   -webkit-overflow-scrolling: touch;
 }
 
@@ -85,25 +174,30 @@
   overflow: visible;
 }
 
+.roadmap-tether-beam {
+  transition: x 360ms var(--ease-spring);
+}
+
 .gitgraph-gridline {
-  stroke: var(--border-color);
+  stroke: var(--border-subtle);
   stroke-width: 1;
-  opacity: 0.45;
+  opacity: 0.7;
 }
 
 .gitgraph-year {
-  fill: var(--text-muted);
-  font-family: 'JetBrains Mono', monospace;
+  fill: var(--text-secondary);
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
+  opacity: 0.75;
 }
 
 .gitgraph-lane-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .gitgraph-lane-tag.track-education {
@@ -119,29 +213,29 @@
 }
 
 .gitgraph-trunk {
-  stroke: var(--border-color);
-  stroke-width: 3.5;
+  stroke: var(--border-strong);
+  stroke-width: 3;
   stroke-linecap: round;
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
 .gitgraph-trunk-future {
-  stroke: var(--border-color);
-  stroke-width: 2.5;
+  stroke: var(--border-strong);
+  stroke-width: 2;
   stroke-dasharray: 5 5;
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
 .gitgraph-today-line {
   stroke: #10b981;
-  stroke-width: 2;
-  stroke-dasharray: 5 4;
+  stroke-width: 1.75;
+  stroke-dasharray: 4 4;
   opacity: 0.85;
 }
 
 .gitgraph-today-text {
   fill: #022c22;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -150,7 +244,7 @@
 .gitgraph-branch {
   cursor: pointer;
   outline: none;
-  transition: opacity 0.22s ease, filter 0.2s ease;
+  transition: opacity 240ms var(--ease-spring), filter 200ms ease;
 }
 
 .gitgraph-branch:hover {
@@ -158,7 +252,7 @@
 }
 
 .gitgraph-branch.is-dimmed {
-  opacity: 0.22;
+  opacity: 0.18;
 }
 
 .gitgraph-branch.is-dimmed:hover {
@@ -167,22 +261,22 @@
 
 .gitgraph-label {
   fill: var(--text-secondary);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-display);
   font-size: 11.5px;
   font-weight: 600;
   user-select: none;
-  transition: fill 0.18s ease;
+  transition: fill 180ms ease;
 }
 
 .gitgraph-label.is-selected {
-  fill: var(--text-main);
+  fill: var(--text-primary);
   font-weight: 700;
 }
 
 .gitgraph-head-pulse {
   transform-box: fill-box;
   transform-origin: center;
-  animation: headPulse 2.2s ease-in-out infinite;
+  animation: headPulse 2.4s ease-in-out infinite;
 }
 
 @keyframes headPulse {
@@ -191,51 +285,208 @@
     opacity: 0.28;
   }
   50% {
-    transform: scale(1.35);
-    opacity: 0.08;
+    transform: scale(1.38);
+    opacity: 0.06;
   }
 }
 
+/* Zone 3: Open Editorial Detail Pane (Hairline Separated, Zero Inner Box) */
+.roadmap-detail-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.5rem 1.65rem 1.6rem;
+  border-top: 1px solid var(--border-subtle);
+  animation: roadmapSwap 300ms var(--ease-spring) both;
+}
+
+@keyframes roadmapSwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.roadmap-detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.roadmap-meta-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.roadmap-meta-period,
+.roadmap-meta-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.roadmap-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.roadmap-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-spring);
+}
+
+.roadmap-step-btn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background-color: var(--emerald-soft);
+  transform: translateY(-1px);
+}
+
+.roadmap-step-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.roadmap-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .roadmap-detail-body {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 2.25rem;
+  }
+}
+
+.roadmap-detail-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.roadmap-detail-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--text-primary);
+}
+
+.roadmap-detail-org {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.roadmap-detail-story {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 68ch;
+  margin-top: 0.35rem;
+}
+
+.roadmap-detail-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 0.15rem;
+}
+
+@media (min-width: 860px) {
+  .roadmap-detail-highlights {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--border-subtle);
+  }
+}
+
+.roadmap-highlights-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.roadmap-highlights-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.roadmap-highlight-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.68rem;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Integrated Footer Strip */
+.roadmap-footer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.65rem;
+  border-top: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-elevated) 32%, transparent);
+}
+
+/* Status & Track Pills */
 .gantt-status-live {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.26rem 0.68rem;
+  padding: 0.24rem 0.65rem;
   border-radius: 999px;
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
   background-color: rgba(16, 185, 129, 0.14);
   color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(16, 185, 129, 0.32);
 }
 
 .app-shell:not(.dark-theme) .gantt-status-live {
   color: #047857;
 }
 
-.htimeline-spotlight {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: 1.45rem 1.65rem;
-  border-left: 3.5px solid #14b8a6;
-}
-
-.htimeline-spotlight.track-education {
-  border-left-color: #38bdf8;
-}
-
-.htimeline-spotlight.track-leadership {
-  border-left-color: #f59e0b;
-}
-
 .htimeline-track-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.28rem 0.72rem;
+  padding: 0.26rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
   background-color: rgba(20, 184, 166, 0.14);
   color: #5eead4;
@@ -262,43 +513,26 @@
   border-color: var(--amber-border);
 }
 
-.timeline-title {
-  font-size: 1.18rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--text-main);
-}
-
-.timeline-story {
-  font-size: 0.96rem;
-  line-height: 1.72;
-  max-width: 76ch;
-}
-
-.timeline-footer-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.25rem;
-}
-
 @media (max-width: 767px) {
-  .gantt-shell {
-    padding: 1.15rem;
+  .roadmap-active-strip,
+  .roadmap-detail-pane,
+  .roadmap-footer-strip {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
   }
-  .htimeline-spotlight {
-    padding: 1.15rem;
+
+  .roadmap-filter-dock {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
   }
-  .timeline-title {
-    font-size: 1.04rem;
-  }
-  .timeline-story {
-    font-size: 0.9rem;
+
+  .roadmap-filter-tab {
+    flex-shrink: 0;
   }
 }
 
+/* ==================== CHAT TYPING INDICATOR ==================== */
 .chat-send-btn {
   min-height: 48px;
   padding: 0.75rem 1.35rem;

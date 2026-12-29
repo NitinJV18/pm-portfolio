@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Briefcase,
   GraduationCap,
@@ -9,6 +9,7 @@ import {
   Calendar,
   GitBranch
 } from 'lucide-react';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
 // Axis spans Aug 2019 -> Jun 2027 mapped onto SVG X [44..956]
 const AXIS_START_MONTHS = 2019 * 12 + 7; // Aug 2019
@@ -19,12 +20,11 @@ const X_MAX = 956;
 const AXIS_YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027];
 
 // Horizontal branch Y coordinates (like a rotated Git branch / metro graph)
-const Y_EDU = 72; // Top branch (Cyan - Education)
+const Y_EDU = 72; // Top branch (Sky - Education)
 const Y_MAIN = 144; // Center main spine (Teal - Work Experience)
 const Y_LEAD = 212; // Bottom branch (Amber - Leadership)
 const Y_SUB = 254; // Sub-branch off Leadership (Shelton Center)
 
-// Pure module-level Today computation
 const NOW = new Date();
 const TODAY_MONTHS = Math.min(
   AXIS_END_MONTHS - 1,
@@ -45,13 +45,11 @@ function monthsToX(m) {
 
 const TODAY_X = monthsToX(TODAY_MONTHS);
 
-// Smooth Git-graph S-curve from (x1, y1) -> (x2, y2)
 function sCurve(x1, y1, x2, y2) {
   const dx = (x2 - x1) * 0.55;
   return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
 }
 
-// Build branch geometry (branch-out curve, main horizontal span, optional merge-back curve)
 function buildBranchGeometry(item) {
   const xStart = monthsToX(parseYmToMonths(item.start));
   const rawEndMonths = parseYmToMonths(item.end);
@@ -59,7 +57,6 @@ function buildBranchGeometry(item) {
   const extendsFuture = item.end !== 'present' && rawEndMonths > TODAY_MONTHS;
   const xSolidEnd = extendsFuture ? TODAY_X : xEnd;
 
-  // Center main spine (Work Experience)
   if (item.track === 'experience') {
     const xMid = +((xStart + xSolidEnd) / 2).toFixed(1);
     const labelAbove = item.id !== 'ecbee-exp';
@@ -80,7 +77,6 @@ function buildBranchGeometry(item) {
     };
   }
 
-  // Point / short-event sub-branches off Leadership (Malaysia 3-day forum in Aug 2024 & Shelton Center in Mar 2026)
   if (item.laneRow === 1) {
     if (item.id === 'malaysia-forum') {
       const xNode = xStart;
@@ -122,7 +118,6 @@ function buildBranchGeometry(item) {
     };
   }
 
-  // Top (Education) or Bottom (Leadership) branch off Y_MAIN
   const yLane = item.track === 'education' ? Y_EDU : Y_LEAD;
   const bend = Math.min(26, Math.max(14, (xSolidEnd - xStart) * 0.16));
   const xFlatStart = +(xStart + bend).toFixed(1);
@@ -148,7 +143,6 @@ function buildBranchGeometry(item) {
   ];
 
   const xMid = +((xFlatStart + (extendsFuture ? xEnd : xFlatEnd)) / 2).toFixed(1);
-  // Keep Ignite & Church label cleanly above its line so it never touches Shelton below
   const labelY =
     item.track === 'education'
       ? yLane - 18
@@ -173,9 +167,27 @@ function buildBranchGeometry(item) {
 }
 
 const TRACK_META = {
-  experience: { label: 'Work Experience', short: 'Experience', icon: Briefcase, cls: 'track-experience', color: '#14b8a6' },
-  education: { label: 'Education', short: 'Education', icon: GraduationCap, cls: 'track-education', color: '#38bdf8' },
-  leadership: { label: 'Leadership', short: 'Leadership', icon: Heart, cls: 'track-leadership', color: '#f59e0b' }
+  experience: {
+    label: 'Work Experience',
+    short: 'Experience',
+    icon: Briefcase,
+    cls: 'track-experience',
+    color: '#14b8a6'
+  },
+  education: {
+    label: 'Education',
+    short: 'Education',
+    icon: GraduationCap,
+    cls: 'track-education',
+    color: '#38bdf8'
+  },
+  leadership: {
+    label: 'Leadership',
+    short: 'Leadership',
+    icon: Heart,
+    cls: 'track-leadership',
+    color: '#f59e0b'
+  }
 };
 
 export default function JourneyTimeline({
@@ -185,6 +197,8 @@ export default function JourneyTimeline({
 }) {
   const [activeTrack, setActiveTrack] = useState('all');
   const [selectedId, setSelectedId] = useState('ncsu-edu');
+  const filterTrackRef = useRef(null);
+  const filterPillStyle = useSlidingIndicator(filterTrackRef, activeTrack);
 
   const currentItems = items.filter((i) => i.isCurrent);
   const visibleItems = activeTrack === 'all' ? items : items.filter((i) => i.track === activeTrack);
@@ -214,35 +228,46 @@ export default function JourneyTimeline({
 
   const CurrentMeta = TRACK_META[current.track] || TRACK_META.experience;
   const CurrentIcon = CurrentMeta.icon;
+  const selectedGeom = buildBranchGeometry(current);
+
+  const filterOptions = [
+    { id: 'all', label: `All (${items.length})` },
+    { id: 'experience', label: `Experience (${items.filter((i) => i.track === 'experience').length})`, icon: Briefcase },
+    { id: 'education', label: `Education (${items.filter((i) => i.track === 'education').length})`, icon: GraduationCap },
+    { id: 'leadership', label: `Leadership (${items.filter((i) => i.track === 'leadership').length})`, icon: Heart }
+  ];
 
   return (
-    <section className="stack-md">
-      <div className="flex-between">
+    <div className="roadmap-root">
+      {/* Uniform Editorial Header + Sliding Pill Filter Dock */}
+      <div className="editorial-section-head">
         <div>
-          <span className="eyebrow">
+          <span className="section-kicker font-mono">
             <GitBranch size={12} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '0.35rem' }} />
-            Career &amp; Leadership Roadmap • 2019 – 2027
+            Career &amp; Leadership Roadmap · 2019 – 2027
           </span>
-          <h2 className="section-title">Career Progression &amp; Current Focus</h2>
+          <h2 className="editorial-heading">Career Progression &amp; Current Focus</h2>
         </div>
 
-        <div className="btn-row filter-bar" style={{ gap: '0.4rem' }}>
-          {[
-            { id: 'all', label: `All (${items.length})` },
-            { id: 'experience', label: `Experience (${items.filter((i) => i.track === 'experience').length})`, icon: Briefcase },
-            { id: 'education', label: `Education (${items.filter((i) => i.track === 'education').length})`, icon: GraduationCap },
-            { id: 'leadership', label: `Leadership (${items.filter((i) => i.track === 'leadership').length})`, icon: Heart }
-          ].map((f) => {
+        <div
+          ref={filterTrackRef}
+          className="roadmap-filter-dock filter-bar sliding-pill-track sliding-pill-track-emerald"
+          role="tablist"
+          aria-label="Filter timeline by track"
+        >
+          <span className="sliding-pill-indicator" style={filterPillStyle} aria-hidden="true" />
+          {filterOptions.map((f) => {
             const Icon = f.icon;
             return (
               <button
                 key={f.id}
                 type="button"
+                role="tab"
+                aria-selected={activeTrack === f.id}
                 onClick={() => handleTrackChange(f.id)}
-                className={`nav-tab ${activeTrack === f.id ? 'active' : ''}`}
-                style={{ border: '1px solid var(--border-color)' }}
+                className={`nav-tab roadmap-filter-tab ${activeTrack === f.id ? 'active' : ''}`}
               >
-                {Icon && <Icon size={14} />}
+                {Icon && <Icon size={13} aria-hidden="true" />}
                 <span>{f.label}</span>
               </button>
             );
@@ -250,14 +275,15 @@ export default function JourneyTimeline({
         </div>
       </div>
 
-      <div className="card gantt-shell stack-md">
-        {/* Active As Of Today Strip */}
-        <div className="gantt-active-bar">
-          <div className="gantt-active-label">
+      {/* Single Seamless Architectural Surface (No Nested Boxes-in-Boxes) */}
+      <div className={`roadmap-surface spotlight-card ${CurrentMeta.cls}`}>
+        {/* Top Hairline Strip: Active Today */}
+        <div className="roadmap-active-strip">
+          <div className="roadmap-active-label">
             <span className="ai-live-dot" aria-hidden="true" />
-            <span className="font-mono">Active Today ({TODAY_LABEL}):</span>
+            <span className="font-mono">Active Today ({TODAY_LABEL})</span>
           </div>
-          <div className="btn-row" style={{ gap: '0.45rem' }}>
+          <div className="roadmap-active-chips">
             {currentItems.map((item) => {
               const meta = TRACK_META[item.track];
               const isSelected = item.id === current.id;
@@ -271,7 +297,7 @@ export default function JourneyTimeline({
                     }
                     setSelectedId(item.id);
                   }}
-                  className={`gantt-active-chip ${meta.cls} ${isSelected ? 'is-selected' : ''}`}
+                  className={`roadmap-active-chip ${meta.cls} ${isSelected ? 'is-selected' : ''}`}
                 >
                   <span className={`htimeline-swatch ${meta.cls}`} />
                   <span>{item.shortTitle}</span>
@@ -281,26 +307,54 @@ export default function JourneyTimeline({
           </div>
         </div>
 
-        {/* Horizontal Git-Branch Graph */}
-        <div className="gitgraph-scroll">
+        {/* Open-Canvas Interactive Git-Branch SVG */}
+        <div className="roadmap-canvas-scroll">
           <svg
             viewBox="0 0 1000 292"
             className="gitgraph-svg"
             role="img"
             aria-label="Horizontal git-branch timeline of Nitin Jeremiah Vedanand's education, work experience, and leadership from 2019 to 2027"
           >
+            <defs>
+              <linearGradient id="roadmapBeam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={CurrentMeta.color} stopOpacity="0.22" />
+                <stop offset="100%" stopColor={CurrentMeta.color} stopOpacity="0" />
+              </linearGradient>
+              <filter id="branchGlow" x="-20%" y="-40%" width="140%" height="180%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            {/* Subtle Vertical Tether Beam Linking Selected Node to Detail Panel Below */}
+            <rect
+              x={selectedGeom.xMid - 18}
+              y={selectedGeom.y}
+              width={36}
+              height={292 - selectedGeom.y}
+              fill="url(#roadmapBeam)"
+              className="roadmap-tether-beam"
+            />
+            <line
+              x1={selectedGeom.xMid}
+              y1={selectedGeom.y}
+              x2={selectedGeom.xMid}
+              y2={292}
+              stroke={CurrentMeta.color}
+              strokeOpacity={0.38}
+              strokeWidth={1.25}
+              strokeDasharray="3 4"
+            />
+
             {/* Subtle Year Gridlines & Labels */}
             {AXIS_YEARS.map((yr) => {
               const x = monthsToX(yr * 12);
               return (
                 <g key={yr}>
-                  <line
-                    x1={x}
-                    y1={30}
-                    x2={x}
-                    y2={278}
-                    className="gitgraph-gridline"
-                  />
+                  <line x1={x} y1={30} x2={x} y2={278} className="gitgraph-gridline" />
                   <text x={x} y={18} textAnchor="middle" className="gitgraph-year">
                     {yr}
                   </text>
@@ -313,38 +367,13 @@ export default function JourneyTimeline({
             <text x={10} y={Y_MAIN + 4} className="gitgraph-lane-tag track-experience">WORK</text>
             <text x={10} y={Y_LEAD + 4} className="gitgraph-lane-tag track-leadership">LEAD</text>
 
-            {/* Continuous Main Trunk Spine (2019 -> Today) */}
-            <line
-              x1={X_MIN}
-              y1={Y_MAIN}
-              x2={TODAY_X}
-              y2={Y_MAIN}
-              className="gitgraph-trunk"
-            />
-            <line
-              x1={TODAY_X}
-              y1={Y_MAIN}
-              x2={X_MAX}
-              y2={Y_MAIN}
-              className="gitgraph-trunk-future"
-            />
+            {/* Continuous Main Trunk Spine */}
+            <line x1={X_MIN} y1={Y_MAIN} x2={TODAY_X} y2={Y_MAIN} className="gitgraph-trunk" />
+            <line x1={TODAY_X} y1={Y_MAIN} x2={X_MAX} y2={Y_MAIN} className="gitgraph-trunk-future" />
 
             {/* Vertical Live TODAY Line */}
-            <line
-              x1={TODAY_X}
-              y1={28}
-              x2={TODAY_X}
-              y2={280}
-              className="gitgraph-today-line"
-            />
-            <rect
-              x={TODAY_X - 24}
-              y={5}
-              width={48}
-              height={17}
-              rx={8.5}
-              fill="#10b981"
-            />
+            <line x1={TODAY_X} y1={28} x2={TODAY_X} y2={280} className="gitgraph-today-line" />
+            <rect x={TODAY_X - 24} y={5} width={48} height={17} rx={8.5} fill="#10b981" />
             <text x={TODAY_X} y={17} textAnchor="middle" className="gitgraph-today-text">
               TODAY
             </text>
@@ -384,45 +413,25 @@ export default function JourneyTimeline({
                     }
                   }}
                 >
-                  {/* Invisible wider hit area for effortless clicking */}
-                  <path
-                    d={geom.solidPath}
-                    fill="none"
-                    stroke="transparent"
-                    strokeWidth={18}
-                  />
+                  <path d={geom.solidPath} fill="none" stroke="transparent" strokeWidth={18} />
 
-                  {/* Glow halo when selected */}
-                  {isSelected && (
-                    <path
-                      d={geom.solidPath}
-                      fill="none"
-                      stroke={meta.color}
-                      strokeWidth={11}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      opacity={0.22}
-                    />
-                  )}
-
-                  {/* Solid Branch Path */}
                   <path
                     d={geom.solidPath}
                     fill="none"
                     stroke={meta.color}
-                    strokeWidth={isSelected ? 5.5 : 4}
+                    strokeWidth={isSelected ? 5 : 3.6}
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    filter={isSelected ? 'url(#branchGlow)' : undefined}
                   />
 
-                  {/* Projected Future Span (e.g. NC State M.E.M. -> May 2027) */}
                   {geom.futurePath && (
                     <>
                       <path
                         d={geom.futurePath}
                         fill="none"
                         stroke={meta.color}
-                        strokeWidth={isSelected ? 4.5 : 3.5}
+                        strokeWidth={isSelected ? 4 : 3.2}
                         strokeDasharray="6 5"
                         strokeLinecap="round"
                         opacity={0.75}
@@ -438,7 +447,6 @@ export default function JourneyTimeline({
                     </>
                   )}
 
-                  {/* Commit / Milestone Nodes */}
                   {geom.nodes.map((node, nIdx) => (
                     <g key={nIdx}>
                       {node.kind === 'head' && (
@@ -454,15 +462,14 @@ export default function JourneyTimeline({
                       <circle
                         cx={node.x}
                         cy={node.y}
-                        r={isSelected || node.kind === 'head' ? 6.5 : 5.2}
+                        r={isSelected || node.kind === 'head' ? 6.2 : 5}
                         fill={isSelected || node.kind === 'head' ? meta.color : 'var(--bg-surface)'}
                         stroke={meta.color}
-                        strokeWidth={3}
+                        strokeWidth={2.8}
                       />
                     </g>
                   ))}
 
-                  {/* Clean Branch Label */}
                   <text
                     x={geom.labelX}
                     y={geom.labelY}
@@ -477,41 +484,40 @@ export default function JourneyTimeline({
           </svg>
         </div>
 
-        {/* Selected Branch Detail Spotlight */}
-        <article key={current.id} className={`subcard htimeline-spotlight ${CurrentMeta.cls} modal-tab-panel`}>
-          <div className="flex-between">
-            <div className="btn-row" style={{ gap: '0.5rem' }}>
+        {/* Open Editorial Detail Pane (Hairline-Separated, Zero Nested Card Box) */}
+        <article key={current.id} className={`roadmap-detail-pane ${CurrentMeta.cls}`}>
+          <div className="roadmap-detail-top">
+            <div className="roadmap-meta-cluster">
               <span className={`htimeline-track-pill ${CurrentMeta.cls}`}>
                 <CurrentIcon size={13} />
                 {current.trackLabel}
               </span>
-              <span className="badge font-mono">
-                <Calendar size={12} />
+              <span className="roadmap-meta-period font-mono">
+                <Calendar size={12} aria-hidden="true" />
                 {current.period}
               </span>
               {current.isCurrent ? (
                 <span className="gantt-status-live font-mono">
                   <span className="ai-live-dot" aria-hidden="true" />
-                  Active Now • {current.duration}
+                  Active Now · {current.duration}
                 </span>
               ) : (
-                <span className="tag font-mono" style={{ fontSize: '0.73rem' }}>
-                  Completed • {current.duration}
+                <span className="roadmap-meta-duration font-mono">
+                  Completed · {current.duration}
                 </span>
               )}
             </div>
 
-            <div className="btn-row" style={{ gap: '0.35rem' }}>
-              <span className="text-muted font-mono" style={{ fontSize: '0.74rem', marginRight: '0.2rem' }}>
-                {activeIdx + 1} / {visibleItems.length}
+            <div className="roadmap-stepper">
+              <span className="text-muted font-mono" style={{ fontSize: '0.75rem' }}>
+                {String(activeIdx + 1).padStart(2, '0')} / {String(visibleItems.length).padStart(2, '0')}
               </span>
               <button
                 type="button"
                 onClick={() => stepMilestone(-1)}
                 disabled={activeIdx === 0}
-                className="theme-btn"
+                className="roadmap-step-btn"
                 aria-label="Previous milestone"
-                style={{ padding: '0.35rem', opacity: activeIdx === 0 ? 0.35 : 1 }}
               >
                 <ChevronLeft size={15} />
               </button>
@@ -519,38 +525,39 @@ export default function JourneyTimeline({
                 type="button"
                 onClick={() => stepMilestone(1)}
                 disabled={activeIdx === visibleItems.length - 1}
-                className="theme-btn"
+                className="roadmap-step-btn"
                 aria-label="Next milestone"
-                style={{ padding: '0.35rem', opacity: activeIdx === visibleItems.length - 1 ? 0.35 : 1 }}
               >
                 <ChevronRight size={15} />
               </button>
             </div>
           </div>
 
-          <div>
-            <h3 className="timeline-title">{current.title}</h3>
-            <div className="text-muted" style={{ fontSize: '0.86rem', marginTop: '0.2rem' }}>
-              {current.org}
+          <div className="roadmap-detail-body">
+            <div className="roadmap-detail-copy">
+              <h3 className="roadmap-detail-title">{current.title}</h3>
+              <div className="roadmap-detail-org">{current.org}</div>
+              <p className="roadmap-detail-story">{current.story}</p>
             </div>
-          </div>
 
-          <p className="text-secondary timeline-story">{current.story}</p>
-
-          <div className="btn-row" style={{ gap: '0.45rem', paddingTop: '0.2rem' }}>
-            {current.highlights.map((hl, idx) => (
-              <span key={idx} className="tag font-mono" style={{ fontSize: '0.75rem' }}>
-                {hl}
-              </span>
-            ))}
+            <div className="roadmap-detail-highlights">
+              <span className="roadmap-highlights-label font-mono">Key Highlights</span>
+              <div className="roadmap-highlights-list">
+                {current.highlights.map((hl, idx) => (
+                  <span key={idx} className="roadmap-highlight-chip font-mono">
+                    {hl}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </article>
 
-        {/* Bottom Actions */}
-        <div className="timeline-footer-bar">
+        {/* Integrated Bottom Action Bar */}
+        <div className="roadmap-footer-strip">
           <button type="button" onClick={onViewFullResume} className="btn btn-outline">
             Full Experience, Education &amp; Skills View
-            <ChevronRight size={15} className="icon-shift" />
+            <ChevronRight size={15} className="icon-shift arrow-nudge" />
           </button>
           <button
             type="button"
@@ -566,6 +573,6 @@ export default function JourneyTimeline({
           </button>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
