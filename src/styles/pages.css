@@ -337,7 +337,7 @@
 
 /* Uniform Credentials Grid & Cards */
 .cert-grid {
-  align-items: stretch;
+  align-items: start;
 }
 
 .cert-card {

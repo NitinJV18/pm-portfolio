@@ -139,7 +139,7 @@ input:focus-visible {
 
 .main-content {
   flex: 1;
-  padding: 1.85rem 1.75rem 3rem;
+  padding: 1.85rem 1.75rem 5.25rem;
 }
 
 .main-content-fullscreen {
