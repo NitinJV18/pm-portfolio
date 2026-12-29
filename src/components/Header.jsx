@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Moon, Sun, Sparkles, Search } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
-const FAVICON_SRC = `${import.meta.env.BASE_URL}favicon.svg`;
+const LIGHT_LOGO_SRC = `${import.meta.env.BASE_URL}nitinjv_logo_N_monogram.png`;
+const DARK_LOGO_SRC = `${import.meta.env.BASE_URL}nitinjv_logo_N_monogram_dark.png`;
 
 export default function Header({
   navItems,
@@ -15,6 +16,10 @@ export default function Header({
   serverStatus,
   scrollProgress
 }) {
+  const logoSrc = theme === 'dark' ? DARK_LOGO_SRC : LIGHT_LOGO_SRC;
+  const navRef = useRef(null);
+  const navPillStyle = useSlidingIndicator(navRef, activePage);
+
   return (
     <header className="site-header">
       <div
@@ -23,27 +28,37 @@ export default function Header({
         aria-hidden="true"
       />
       <div className="container header-inner">
-        <div
+        <a
+          href={`${import.meta.env.BASE_URL}`}
           className="brand"
-          role="button"
-          tabIndex={0}
-          aria-label="Go to Overview"
-          onClick={() => navigateTo('overview')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
+          style={{ textDecoration: 'none' }}
+          aria-label="Go to nitinjv.me Overview"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
               e.preventDefault();
               navigateTo('overview');
             }
           }}
         >
-          <img src={FAVICON_SRC} alt="NV monogram" className="brand-logo" />
+          <img
+            src={logoSrc}
+            width={32}
+            height={32}
+            decoding="async"
+            data-theme-logo=""
+            data-light-src={LIGHT_LOGO_SRC}
+            data-dark-src={DARK_LOGO_SRC}
+            alt="nitinjv.me N monogram logo"
+            className="brand-logo"
+          />
           <div className="brand-text">
-            <div className="brand-name">{PROFILE.name}</div>
-            <div className="brand-role">MEM Student @ NC State • CSPO®</div>
+            <div className="brand-name">nitinjv.me</div>
+            <div className="brand-role">Nitin J Vedanand • MEM @ NC State</div>
           </div>
-        </div>
+        </a>
 
-        <nav className="nav-bar header-nav" aria-label="Primary navigation">
+        <nav ref={navRef} className="nav-bar header-nav sliding-pill-track" aria-label="Primary navigation">
+          <span className="sliding-pill-indicator" style={navPillStyle} aria-hidden="true" />
           {navItems
             .filter((item) => !item.isAi)
             .map((item) => {
@@ -58,7 +73,7 @@ export default function Header({
                   aria-current={activePage === item.id ? 'page' : undefined}
                   className={`nav-tab header-nav-tab ${activePage === item.id ? 'active' : ''}`}
                 >
-                  <Icon size={15} />
+                  <Icon size={15} aria-hidden="true" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -74,8 +89,8 @@ export default function Header({
               title="Quick Jump (Ctrl+K)"
               aria-label="Open quick jump command palette"
             >
-              <Search size={14} />
-              <kbd className="header-cmdk-kbd">Ctrl K</kbd>
+              <Search size={14} aria-hidden="true" />
+              <kbd className="header-cmdk-kbd">Ctrl&nbsp;K</kbd>
             </button>
           )}
 
@@ -87,7 +102,7 @@ export default function Header({
             aria-current={activePage === 'ai-assistant' ? 'page' : undefined}
             className={`header-ai-cta ${activePage === 'ai-assistant' ? 'active' : ''}`}
           >
-            <Sparkles size={15} />
+            <Sparkles size={15} aria-hidden="true" />
             <span className="header-ai-label-full">Ask My AI</span>
             <span className="header-ai-label-short">Ask AI</span>
             <span
@@ -98,12 +113,14 @@ export default function Header({
 
           <button
             type="button"
+            data-theme-toggle=""
+            aria-pressed={theme === 'dark'}
             onClick={onToggleTheme}
             className="theme-btn header-theme-btn"
             title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
           >
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            {theme === 'light' ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
           </button>
         </div>
       </div>

@@ -1,0 +1,1298 @@
+/* nitinjv.me — Editorial Architecture & Inertial Motion System */
+/* Requires tokens.css */
+
+/* ==========================================================================
+   1. SCROLL PROGRESS & AMBIENT PARALLAX GRID
+   ========================================================================== */
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-bright));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.parallax-grid {
+  position: fixed;
+  inset: -140px 0 -140px 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot-grid-color) 1.35px, transparent 1.35px);
+  background-size: 28px 28px;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+.parallax-float {
+  will-change: transform;
+}
+
+/* ==========================================================================
+   2. CINEMATIC PAGE TRANSITIONS (View Transitions API + Curtain Fallback)
+   ========================================================================== */
+::view-transition-old(root) {
+  animation: vtExit 280ms var(--ease-spring) both;
+}
+
+::view-transition-new(root) {
+  animation: vtEnter 440ms var(--ease-spring) both;
+}
+
+@keyframes vtExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.988);
+    filter: blur(4px);
+  }
+}
+
+@keyframes vtEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.992);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: linear-gradient(115deg, var(--accent-primary), var(--accent-bright));
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.page-curtain.is-active {
+  animation: curtainSweep 520ms var(--ease-spring) both;
+}
+
+@keyframes curtainSweep {
+  0% {
+    opacity: 0.9;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  45% {
+    opacity: 0.94;
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+  58% {
+    opacity: 0.94;
+    transform-origin: right center;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform-origin: right center;
+    transform: scaleX(0);
+  }
+}
+
+/* ==========================================================================
+   3. EDITORIAL FLOW, SECTION HEADERS & REVEAL CHOREOGRAPHY
+   ========================================================================== */
+.editorial-flow {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 4.75rem);
+}
+
+.editorial-section {
+  position: relative;
+}
+
+.editorial-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.editorial-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.988);
+    transition:
+      opacity var(--duration-slow) var(--ease-spring),
+      transform var(--duration-slow) var(--ease-spring);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: transform, opacity;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  [data-band-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 760ms var(--ease-spring),
+      transform 760ms var(--ease-spring);
+    will-change: transform, opacity;
+  }
+
+  [data-band-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   4. ARCHITECTURAL EDITORIAL HERO & MASKED TYPOGRAPHY ENTRANCE
+   ========================================================================== */
+.editorial-hero {
+  position: relative;
+  padding-top: clamp(0.75rem, 2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.editorial-hero-aurora {
+  position: absolute;
+  top: -3rem;
+  right: -2rem;
+  width: min(560px, 75vw);
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.12) 0%,
+    rgba(11, 110, 79, 0.05) 45%,
+    transparent 72%
+  );
+  filter: blur(44px);
+  pointer-events: none;
+  z-index: -1;
+  animation: auroraDrift 14s ease-in-out infinite alternate;
+}
+
+[data-theme='dark'] .editorial-hero-aurora,
+.dark-theme .editorial-hero-aurora {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.16) 0%,
+    rgba(52, 211, 153, 0.06) 45%,
+    transparent 72%
+  );
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-24px, 16px, 0) scale(1.06);
+  }
+}
+
+.editorial-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .editorial-hero-grid {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.88fr);
+    gap: 3rem;
+  }
+}
+
+.editorial-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hero-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 3px var(--emerald-soft);
+  flex-shrink: 0;
+}
+
+.editorial-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  text-wrap: balance;
+}
+
+.hero-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero-mask-line > span {
+  display: block;
+}
+
+.hero-mask-accent > span {
+  background: linear-gradient(120deg, var(--accent-primary) 0%, var(--accent-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mask-line > span {
+    animation: maskLineUp 780ms var(--ease-spring) backwards;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  .hero-entrance {
+    animation: heroFadeLift 720ms var(--ease-spring) backwards;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+}
+
+@keyframes maskLineUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeLift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.editorial-hero-bio {
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.editorial-contact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   5. TACTILE 3D-TILTING PORTRAIT DOSSIER CARD
+   ========================================================================== */
+.hero-dossier {
+  position: relative;
+  border-radius: 22px;
+  padding: 1.55rem 1.65rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 24px 48px -20px rgba(22, 32, 44, 0.12),
+    0 2px 6px rgba(22, 32, 44, 0.04);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 260ms var(--ease-spring),
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) var(--ease-spring);
+}
+
+[data-theme='dark'] .hero-dossier,
+.dark-theme .hero-dossier {
+  box-shadow:
+    0 28px 56px -18px rgba(0, 0, 0, 0.55),
+    0 0 0 1px var(--border-subtle);
+}
+
+.dossier-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(16, 185, 129, 0.12),
+    transparent 62%
+  );
+  transition: opacity 280ms ease;
+}
+
+.hero-dossier:hover .dossier-glare {
+  opacity: 1;
+}
+
+.dossier-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.05rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dossier-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center 20%;
+  flex-shrink: 0;
+  border: 2px solid var(--emerald-border);
+  box-shadow: 0 10px 24px -8px rgba(11, 110, 79, 0.25);
+}
+
+.dossier-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.dossier-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.dossier-role {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.dossier-loc {
+  font-size: 0.7rem;
+  color: var(--accent-primary);
+  font-weight: 600;
+  margin-top: 0.12rem;
+}
+
+.dossier-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 0.82rem;
+}
+
+.dossier-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding-bottom: 0.78rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.dossier-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.dossier-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.dossier-row dd {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   6. ARCHITECTURAL DISCIPLINE MARQUEE
+   ========================================================================== */
+.discipline-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.discipline-track {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.discipline-marquee:hover .discipline-track {
+  animation-play-state: paused;
+}
+
+.discipline-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.discipline-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  opacity: 0.7;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   7. ASYMMETRIC SELECTED WORK BENTO & INTERACTIVE ARCHIVE LEDGER
+   ========================================================================== */
+.bento-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .bento-lead {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+}
+
+.bento-lead-media {
+  position: relative;
+  min-height: 260px;
+  background: var(--media-canvas);
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .bento-lead-media {
+    min-height: 360px;
+  }
+}
+
+.bento-lead-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translate3d(0, var(--img-parallax, 0px), 0) scale(1.07);
+  transition: transform 520ms var(--ease-spring);
+}
+
+.bento-lead:hover .bento-lead-media img {
+  transform: translate3d(0, var(--img-parallax, 0px), 0) scale(1.11);
+}
+
+.bento-lead-body {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.bento-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.bento-lead-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--text-primary);
+}
+
+.bento-lead-sub {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.bento-lead-summary {
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bento-lead-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+}
+
+.bento-stat-pill {
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.bento-stat-val {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bento-stat-lbl {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.bento-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+}
+
+@media (min-width: 780px) {
+  .bento-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.archive-ledger-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.archive-ledger-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.archive-ledger-hint {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Interactive Project Index List */
+.project-index-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.project-index-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 0.85rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  border-radius: 0;
+  transition:
+    background-color var(--duration-fast) ease,
+    padding-left 280ms var(--ease-spring);
+}
+
+.project-index-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  transform: scaleY(0);
+  transition: transform 260ms var(--ease-spring);
+}
+
+.project-index-row:hover {
+  background-color: var(--emerald-soft);
+  padding-left: 1.25rem;
+}
+
+.project-index-row:hover::before {
+  transform: scaleY(1);
+}
+
+.project-index-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.project-index-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.project-index-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.project-index-org {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.project-index-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.project-index-metric {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-primary);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   8. EDITORIAL MONOGRAPH COLUMNS & HIGH-CONTRAST DOORWAY BENTO
+   ========================================================================== */
+.monograph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 860px) {
+  .monograph-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+}
+
+.monograph-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--border-strong);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.monograph-col:hover {
+  border-top-color: var(--accent-primary);
+}
+
+.monograph-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.monograph-index {
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.monograph-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.monograph-body {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 58ch;
+}
+
+.doorway-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+@media (min-width: 720px) {
+  .doorway-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .doorway-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.doorway-ai-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+  padding: 1.45rem;
+  background: linear-gradient(145deg, #0b6e4f 0%, #064e3b 100%);
+  color: #f3f1ec;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  box-shadow: 0 18px 36px -14px rgba(11, 110, 79, 0.45);
+}
+
+.doorway-ai-card .explore-card-title {
+  color: #ffffff;
+}
+
+.doorway-ai-card .explore-card-desc {
+  color: rgba(243, 241, 236, 0.85);
+}
+
+.doorway-ai-card:hover {
+  border-color: rgba(52, 211, 153, 0.7);
+  box-shadow: 0 24px 44px -14px rgba(11, 110, 79, 0.58);
+}
+
+/* ==========================================================================
+   9. EXPERIENCE TIMELINE RAIL
+   ========================================================================== */
+.exp-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.exp-timeline-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.exp-timeline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.6rem;
+}
+
+.exp-timeline-node {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 2.5px solid var(--accent-primary);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.exp-timeline-node.is-current {
+  background: var(--accent-bright);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 5px var(--emerald-soft-strong);
+}
+
+.exp-timeline-line {
+  width: 2px;
+  flex: 1;
+  margin-top: 0.45rem;
+  margin-bottom: -1.8rem;
+  background: linear-gradient(180deg, var(--emerald-border), var(--border-subtle));
+}
+
+.exp-role-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.exp-highlights {
+  padding-left: 1.2rem;
+  font-size: 0.94rem;
+  line-height: 1.68;
+}
+
+@media (max-width: 640px) {
+  .exp-timeline-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exp-timeline-rail {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   10. DESKTOP CURSOR INTERACTIONS (3D Tilt, Emerald Spotlight, Magnetic CTAs)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .card,
+  .spotlight-card {
+    position: relative;
+  }
+
+  [data-tilt] {
+    transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition:
+      transform 280ms var(--ease-spring),
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-base) var(--ease-spring);
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: radial-gradient(
+      340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(16, 185, 129, 0.72),
+      rgba(16, 185, 129, 0.14) 44%,
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--duration-fast) ease;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .card:hover::after {
+    opacity: 1;
+  }
+
+  .spotlight-card {
+    background-image: radial-gradient(
+      460px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
+      var(--spotlight-tint),
+      transparent 55%
+    );
+  }
+
+  .btn-magnetic,
+  .btn-primary,
+  .header-ai-cta,
+  .ai-fab {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  }
+
+  .btn-primary:hover,
+  .header-ai-cta:hover,
+  .ai-fab:hover {
+    transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 1.5px), 0);
+  }
+}
+
+/* Velocity-Banking Cursor-Tracked Floating Project Preview */
+.cursor-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 296px;
+  border-radius: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--emerald-border);
+  box-shadow:
+    0 28px 56px -14px rgba(14, 19, 24, 0.3),
+    0 0 0 1px rgba(16, 185, 129, 0.22);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(0.92);
+  transition: opacity 220ms var(--ease-spring);
+  will-change: transform, opacity;
+}
+
+.cursor-preview.is-visible {
+  opacity: 1;
+}
+
+.cursor-preview-media {
+  width: 100%;
+  height: 148px;
+  background: var(--media-canvas);
+  overflow: hidden;
+}
+
+.cursor-preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cursor-preview-body {
+  padding: 0.78rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.cursor-preview-cat {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.cursor-preview-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.cursor-preview-stat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   11. SCROLL-SCRUBBED MEDIA FRAMES & SLIDING PILLS
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .media-expand {
+    transform: scale(var(--media-scale, 0.96));
+    border-radius: var(--media-radius, 18px);
+    will-change: transform, border-radius;
+  }
+
+  .media-expand img {
+    transform: translate3d(0, var(--img-parallax, 0px), 0) scale(1.06);
+    will-change: transform;
+  }
+}
+
+.sliding-pill-track {
+  position: relative;
+}
+
+.sliding-pill-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--emerald-border);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 360ms var(--ease-spring),
+    width 360ms var(--ease-spring),
+    height 360ms var(--ease-spring),
+    opacity 180ms ease;
+  will-change: transform, width;
+}
+
+.sliding-pill-track-emerald .sliding-pill-indicator {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  box-shadow: 0 6px 16px -6px var(--emerald-glow);
+}
+
+.sliding-pill-track > button {
+  position: relative;
+  z-index: 1;
+}
+
+.sliding-pill-track .header-nav-tab.active,
+.sliding-pill-track-emerald .projects-filter-tab.active {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+.link-sweep {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-sweep::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-spring);
+}
+
+.link-sweep:hover::after {
+  transform: scaleX(1);
+}
+
+.arrow-nudge {
+  display: inline-flex;
+  transition: transform 240ms var(--ease-spring);
+}
+
+.btn:hover .arrow-nudge,
+.link-sweep:hover .arrow-nudge,
+.card-interactive:hover .arrow-nudge,
+.project-index-row:hover .arrow-nudge {
+  transform: translateX(4px);
+}
+
+.modal-window,
+.modal-body {
+  overscroll-behavior: contain;
+}
+
+/* Silky Case Study Modal Enter/Exit, Scrollbar Lock Compensation & Tab Pill */
+.site-header {
+  padding-right: var(--scrollbar-comp, 0px);
+}
+
+.modal-backdrop {
+  animation: modalBackdropIn 260ms var(--ease-spring) both;
+}
+
+.modal-backdrop.is-closing {
+  animation: modalBackdropOut 200ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+.modal-window {
+  animation: modalWindowIn 360ms var(--ease-spring) both;
+  will-change: transform, opacity;
+}
+
+.modal-window.is-closing {
+  animation: modalWindowOut 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.modal-study-swap {
+  animation: modalStudySwap 300ms var(--ease-spring) both;
+}
+
+.modal-tabs.sliding-pill-track-emerald .modal-tab-btn.active {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--on-accent);
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalWindowIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modalWindowOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+}
+
+@keyframes modalStudySwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-band-reveal],
+  .media-expand,
+  .media-expand img,
+  .hero-mask-line > span,
+  .hero-entrance {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .discipline-track,
+  .editorial-hero-aurora {
+    animation: none !important;
+  }
+
+  .parallax-grid,
+  .parallax-float {
+    transform: none !important;
+  }
+
+  .page-curtain,
+  .cursor-preview {
+    display: none !important;
+  }
+}

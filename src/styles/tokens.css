@@ -1,0 +1,86 @@
+/* nitinjv.me — Shared Design & Motion Tokens (Warm Modern Product Builder) */
+
+:root {
+  /* Light Mode (Default) */
+  --bg-canvas: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efece5;
+  --bg-header-glass: rgba(247, 245, 240, 0.85);
+  --text-primary: #16202c;
+  --text-secondary: #4e5b6b;
+  --accent-primary: #0b6e4f;
+  --accent-bright: #10b981;
+  --border-subtle: rgba(22, 32, 44, 0.08);
+  --border-strong: rgba(22, 32, 44, 0.14);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry */
+  --radius-card: 16px;
+  --radius-section: 24px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-base: 420ms;
+  --duration-slow: 720ms;
+
+  /* Derived Emerald & Surface Tokens */
+  --emerald-soft: rgba(11, 110, 79, 0.08);
+  --emerald-soft-strong: rgba(11, 110, 79, 0.14);
+  --emerald-border: rgba(11, 110, 79, 0.24);
+  --emerald-glow: rgba(11, 110, 79, 0.18);
+  --spotlight-tint: rgba(16, 185, 129, 0.12);
+  --dot-grid-color: rgba(22, 32, 44, 0.055);
+  --on-accent: #ffffff;
+  --scrim-bg: rgba(14, 19, 24, 0.68);
+  --media-canvas: #0e1318;
+  --media-ink: #f3f1ec;
+}
+
+[data-theme='dark'],
+.dark-theme {
+  --bg-canvas: #0e1318;
+  --bg-surface: #151c24;
+  --bg-elevated: #1d2630;
+  --bg-header-glass: rgba(14, 19, 24, 0.85);
+  --text-primary: #f3f1ec;
+  --text-secondary: #94a3b8;
+  --accent-primary: #10b981;
+  --accent-bright: #34d399;
+  --border-subtle: rgba(243, 241, 236, 0.09);
+  --border-strong: rgba(243, 241, 236, 0.16);
+
+  --emerald-soft: rgba(16, 185, 129, 0.13);
+  --emerald-soft-strong: rgba(16, 185, 129, 0.22);
+  --emerald-border: rgba(52, 211, 153, 0.28);
+  --emerald-glow: rgba(16, 185, 129, 0.26);
+  --spotlight-tint: rgba(52, 211, 153, 0.14);
+  --dot-grid-color: rgba(243, 241, 236, 0.06);
+  --on-accent: #071b14;
+  --scrim-bg: rgba(6, 10, 14, 0.78);
+  --media-canvas: #0e1318;
+  --media-ink: #f3f1ec;
+}
+
+/* Native Cross-Page View Transitions (Layer 2) */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
