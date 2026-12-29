@@ -603,6 +603,132 @@
       ]
     },
     {
+      "id": "naomi-ai",
+      "title": "Naomi: Local-First AI Voice Desktop Assistant & iCloud Sync Ecosystem",
+      "subtitle": "Privacy-First Windows Voice Agent on 6GB VRAM with Sub-100ms Fast-Path Router, Chrome MV3 Bridge & 2-Way iPhone Sync",
+      "projectType": "Full-Stack AI Product",
+      "category": "Technical & AI Builds",
+      "date": "2026",
+      "organization": "Personal Product Engineering Build",
+      "role": "Solo Product Architect, Systems & AI Engineer",
+      "repoUrl": "https://github.com/NitinJV18/naomi",
+      "visual": {
+        "src": "projects/naomi-ai.svg",
+        "alt": "Naomi Local AI Voice Desktop Assistant architecture showing the 32-bit liquid plasma orb HUD, local voice and 6GB VRAM Ollama pipeline, Chrome MV3 WebSocket bridge, and 2-way iPhone iCloud sync",
+        "caption": "Naomi hybrid local-first Windows voice assistant featuring a 32-bit plasma orb HUD, 6GB VRAM Ollama GPU brain, Manifest V3 Chrome bridge, and 2-way iPhone iCloud sync"
+      },
+      "heroStats": [
+        {
+          "label": "Fast-Path Latency",
+          "value": "<100ms Zero-LLM"
+        },
+        {
+          "label": "GPU Footprint",
+          "value": "6GB VRAM (RTX 2060)"
+        },
+        {
+          "label": "Architecture Scale",
+          "value": "38 Modules / 9 Suites"
+        },
+        {
+          "label": "Morning Briefing",
+          "value": "<1s Progressive TTS"
+        }
+      ],
+      "summary": "Architected and built Naomi, a fast, privacy-first Windows AI voice desktop assistant engineered to run locally on a 6GB VRAM NVIDIA RTX 2060. Combines a 0-VRAM local wake word (Silero VAD + faster-whisper CPU), CUDA GPU speech-to-text, streaming Kokoro-ONNX neural voice synthesis with barge-in and automatic PC audio ducking, a sub-100ms zero-LLM fast-path router, and a warm-kept Ollama GPU brain (qwen2.5:3b + on-demand moondream vision) with free-tier Gemini Flash-Lite fallback. Extends across devices via a Manifest V3 Chrome extension (ws://127.0.0.1:8765), 2-way iPhone iCloud Reminders/Notes sync with 3-way state merge, a 32-bit liquid plasma Win32 floating orb HUD, and a Warm Obsidian/Emerald FastAPI web dashboard.",
+      "problem": [
+        "Cloud Voice Assistant Latency & Privacy Leakage: Commercial desktop and smart-speaker assistants ship every voice utterance, calendar event, and personal note to cloud servers, introducing multi-second round-trip delays and recurring subscription costs.",
+        "Consumer GPU VRAM Bottlenecks: Running wake-word detection, speech-to-text, an LLM, vision inference, and neural TTS simultaneously normally overwhelms a consumer 6GB VRAM GPU (RTX 2060), causing out-of-memory crashes or sluggish model swapping.",
+        "Fragmented Desktop, Browser & iPhone Workflows: Existing local AI tools stay trapped in a chat window without deep Windows audio/window control, zero-tab-switch YouTube Music playback, or conflict-free 2-way sync with iPhone iCloud Reminders and Notes."
+      ],
+      "solutionPillars": [
+        {
+          "name": "1. 0-VRAM Local Voice Pipeline & 32-Bit Plasma Orb HUD",
+          "desc": "Runs Silero VAD + faster-whisper tiny.en on CPU (0 VRAM) for local \"Naomi\" wake-word detection, hands off to CUDA faster-whisper (int8_float16) for transcription, and streams Kokoro-ONNX neural TTS (af_heart/af_bella) with waveform caching, barge-in stop detection, automatic PC audio ducking, and a click-through Win32 floating plasma orb HUD."
+        },
+        {
+          "name": "2. Sub-100ms Fast-Path Router & Hybrid 6GB VRAM Brain",
+          "desc": "Intercepts deterministic commands (media controls, volume, YouTube Music, DST-aware world clock, Verse of the Day, iCloud sync) in under 100ms with zero LLM tokens. Routes open-ended reasoning and @naomi_tool calls to warm-kept Ollama qwen2.5:3b (+ on-demand moondream vision) with optional free Gemini Flash-Lite/Groq cloud fallback and automatic offline recovery."
+        },
+        {
+          "name": "3. Progressive <1s Morning Briefing & Devotional Engine",
+          "desc": "Starts speaking local weather and battery status in under 1 second while asynchronously fetching dual-account Google Calendar events, unread Gmail, YouVersion ESV Verse of the Day with commentary, open To-Dos, and 3 Prayer Reminders in the background."
+        },
+        {
+          "name": "4. Manifest V3 Chrome Bridge & 2-Way iPhone iCloud Sync",
+          "desc": "Connects over ws://127.0.0.1:8765 to control YouTube Music and YouTube in the background without switching tabs, learn per-site voice shortcuts, and run 2-way iPhone sync (To-Dos <-> iCloud Reminders, Prayer List <-> iCloud Notes) with a 3-way state merge and 30-minute silent session keep-alive."
+        },
+        {
+          "name": "5. 3-Tier Local Memory, Windows System Pack & Plugin Architecture",
+          "desc": "Pairs SQLite (data/naomi.db) with local semantic vector recall, persistent timers/reminders, and a Markdown vault (notes/), alongside pycaw per-app audio routing, multi-monitor window control, custom routines (Gaming, Chill, Work), drop-in @naomi_tool plugins, and a Warm Obsidian/Emerald FastAPI dashboard (:8766)."
+        }
+      ],
+      "gtmStrategy": {
+        "headline": "Local-First Personal OS: Zero Subscription Cost, Full Data Ownership & Modular Extensibility",
+        "channels": [
+          {
+            "channel": "Daily Driver Automation & Routine Engine",
+            "detail": "Built for zero-friction everyday execution with global hotkeys (Ctrl+Alt+Space push-to-talk, Ctrl+Alt+M mute, Ctrl+Alt+X interrupt), Windows auto-start, standalone executable packaging, and one-command workspace routines (Gaming, Chill, Work)."
+          },
+          {
+            "channel": "Cross-Device Continuity Without Paid APIs",
+            "detail": "Bridges Windows desktop, Google Chrome, Google Workspace, YouVersion ESV, and iPhone iCloud natively without third-party automation subscriptions, using a built-in Cost-Saver tracker to keep cloud usage within free tiers."
+          },
+          {
+            "channel": "Plugin-First Modularity & Automated Regression Safety",
+            "detail": "Structured across 38 Python modules and 6 architectural layers (core, memory, packs, ui, chrome_extension, plugins) backed by 9 Pytest suites covering core voice/router logic, memory, Windows system ops, browser bridge, vision, iOS sync, and plugins."
+          }
+        ],
+        "metrics": "Core engineering targets: <100ms fast-path command execution, <1s time-to-first-audio on morning briefings, 0 VRAM wake-word standby, 100% local data storage (secrets/DB/memos strictly gitignored in data/), and 9 automated Pytest test suites."
+      },
+      "financials": {
+        "headers": [
+          "Operating Layer",
+          "Cloud-Only Assistant",
+          "Naomi Hybrid Local Stack",
+          "VRAM / Cost Impact"
+        ],
+        "rows": [
+          [
+            "Wake Word & Audio VAD",
+            "Always-on cloud stream",
+            "Silero VAD + tiny.en (CPU)",
+            "0 GB VRAM / $0/mo"
+          ],
+          [
+            "Speech-to-Text & Neural TTS",
+            "$15–$30/mo API metered",
+            "faster-whisper CUDA + Kokoro-ONNX",
+            "~1.2 GB VRAM / $0/mo"
+          ],
+          [
+            "Deterministic Commands",
+            "1–3s LLM round-trip",
+            "Sub-100ms Fast-Path Router",
+            "0 tokens / <100ms"
+          ],
+          [
+            "Conversational Brain & Vision",
+            "$20+/mo subscription",
+            "Warm Ollama qwen2.5:3b + Free Fallback",
+            "Fits 6GB RTX 2060 / $0/mo"
+          ],
+          [
+            "iPhone Sync & Automation",
+            "$10–$20/mo Zapier/Make",
+            "Chrome MV3 Bridge + 3-Way Merge",
+            "Local WS :8765 / $0/mo"
+          ]
+        ],
+        "note": "Engineered for $0/month recurring operating cost on consumer 6GB VRAM hardware while keeping all OAuth tokens, SQLite databases, screenshots, and voice memos strictly local."
+      },
+      "takeaways": [
+        "Engineered a complete 77-file, 38-module local-first AI voice assistant that fits inside a 6GB VRAM RTX 2060 budget through CPU wake-word offloading, int8_float16 CUDA STT, and a sub-100ms zero-LLM fast-path router.",
+        "Built seamless multi-surface orchestration connecting Win32 audio/window control, a 32-bit liquid plasma HUD, a Manifest V3 Chrome extension, and conflict-free 2-way iPhone iCloud sync via 3-way state merging.",
+        "Validated reliability across 9 Pytest suites spanning core routing, semantic memory, Windows system packs, browser WebSockets, vision, iOS sync, and drop-in @naomi_tool plugins."
+      ]
+    },
+    {
       "id": "ncsu-camp",
       "title": "Inside Alex's Brain: NCSU AI Admissions Simulator & Strategy Studio",
       "subtitle": "Full-Stack Dual-Mode Gemini Web App for College Readiness Workshops & Personalized Audits",

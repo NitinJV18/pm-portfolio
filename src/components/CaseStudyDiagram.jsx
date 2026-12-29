@@ -74,6 +74,10 @@ function NodeBox({ x, y, w, h, eyebrow, title, sub, variant = 'default' }) {
 }
 
 const DIAGRAM_META = {
+  'naomi-ai': {
+    eyebrow: 'Hybrid Local-First Voice, GPU Inference & Multi-Device Sync Architecture',
+    caption: '0-VRAM local wake word, CUDA faster-whisper STT, sub-100ms fast-path router, warm Ollama 6GB VRAM brain, Kokoro-ONNX streaming TTS, and Manifest V3 Chrome + iCloud 2-way sync'
+  },
   'ncsu-camp': {
     eyebrow: 'Dual-Mode AI Simulation & Telemetry Architecture',
     caption: 'Classroom 8-round simulation and personal diagnostic space backed by Gemini 3.5 Flash with 429 exponential backoff and live RegEx metric parsing'
@@ -126,6 +130,31 @@ export default function CaseStudyDiagram({ studyId, onExpand, expanded = false }
 
   const renderSvg = () => {
     switch (studyId) {
+      case 'naomi-ai':
+        return (
+          <svg viewBox="0 0 880 245" className="diag-svg" role="img" aria-label={meta.caption}>
+            <ArrowDefs idPrefix="naomi" />
+            <NodeBox x={18} y={18} w={184} h={108} eyebrow="01 · LOCAL AUDIO" title="Silero VAD + STT" sub="0-VRAM Wake • CUDA int8" variant="accent" />
+            <line x1={202} y1={72} x2={236} y2={72} className="diag-line" markerEnd="url(#naomi-arrow)" />
+
+            <NodeBox x={242} y={18} w={196} h={108} eyebrow="02 · HYBRID ROUTER" title="Fast-Path + Ollama" sub="<100ms Cmds • qwen2.5:3b" variant="accent" />
+            <line x1={438} y1={72} x2={472} y2={72} className="diag-line" markerEnd="url(#naomi-arrow)" />
+
+            <NodeBox x={478} y={18} w={188} h={108} eyebrow="03 · MEMORY & PACKS" title="SQLite + @naomi_tool" sub="Vectors • Win32 • ESV" />
+            <line x1={666} y1={72} x2={700} y2={72} className="diag-line-amber" markerEnd="url(#naomi-arrow-amber)" />
+
+            <NodeBox x={706} y={18} w={156} h={108} eyebrow="04 · OUTPUT & SYNC" title="Kokoro + MV3" sub="Orb HUD • iCloud 2-Way" variant="amber" />
+
+            <rect x={18} y={154} width={844} height={68} rx={10} className="diag-strip" />
+            <text x={440} y={179} textAnchor="middle" className="diag-strip-text">
+              Local-First RTX 2060 (6GB VRAM) Budget • Optional Free Gemini Flash-Lite / Groq Fallback • Zero Telemetry Leakage
+            </text>
+            <text x={440} y={201} textAnchor="middle" className="diag-sub">
+              WebSocket Bridge (ws://127.0.0.1:8765) → Chrome MV3 (YT Music, YouTube, 3-Way iCloud Sync) | FastAPI Dashboard (:8766)
+            </text>
+          </svg>
+        );
+
       case 'ncsu-camp':
         return (
           <svg viewBox="0 0 880 240" className="diag-svg" role="img" aria-label={meta.caption}>
