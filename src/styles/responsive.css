@@ -4,7 +4,9 @@
 .nav-bar,
 .modal-tabs,
 .filter-bar,
-.chat-suggestions {
+.chat-suggestions,
+.roadmap-active-chips,
+.roadmap-filter-dock {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -12,8 +14,65 @@
 .nav-bar::-webkit-scrollbar,
 .modal-tabs::-webkit-scrollbar,
 .filter-bar::-webkit-scrollbar,
-.chat-suggestions::-webkit-scrollbar {
+.chat-suggestions::-webkit-scrollbar,
+.roadmap-active-chips::-webkit-scrollbar,
+.roadmap-filter-dock::-webkit-scrollbar {
   display: none;
+}
+
+/* ==================== IPAD & TABLET OPTIMIZATION (768px – 1180px) ==================== */
+@media (max-width: 1180px) and (min-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .main-content:not(.main-content-fullscreen) {
+    padding: 1.5rem 1.5rem 4.75rem;
+  }
+
+  .editorial-flow {
+    gap: 3rem;
+  }
+
+  /* Balanced horizontal Dossier ledger on iPad Portrait (768px–979px) */
+  @media (max-width: 979px) {
+    .dossier-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.35rem;
+    }
+
+    .dossier-row {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .bento-lead {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+    }
+
+    .bento-lead-media {
+      min-height: 290px;
+    }
+
+    .bento-lead-body {
+      padding: 1.35rem 1.45rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .monograph-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .roadmap-detail-body {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: 1.5rem;
+    }
+  }
 }
 
 /* Tablets & Small Laptops (768px – 1079px): crisp 2-row sticky header */
@@ -42,9 +101,21 @@
   .header-nav-tab {
     flex: 1;
     justify-content: center;
+    min-height: 40px;
   }
   .chat-container {
     height: calc(100dvh - 6.85rem);
+  }
+  .modal-window {
+    max-width: min(92vw, 880px);
+    max-height: 88dvh;
+  }
+  .modal-tabs {
+    padding: 0.65rem 1.25rem;
+  }
+  .modal-tab-btn {
+    font-size: 0.78rem;
+    padding: 0.5rem 0.55rem;
   }
 }
 
@@ -128,7 +199,7 @@
     height: 38px;
   }
 
-  /* Fixed Mobile Bottom Navigation (Solid & Crisp) */
+  /* Fixed Mobile Bottom Navigation (Native Frosted Glass) */
   .mobile-bottom-nav {
     position: fixed;
     left: 0;
@@ -140,6 +211,8 @@
     gap: 0.15rem;
     padding: 0.45rem 0.35rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
     background-color: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-top: 1px solid var(--border-color);
     box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
   }
@@ -211,7 +284,174 @@
     max-width: 100%;
   }
 
-  /* Cards, Typography & Hero Actions */
+  /* Cards, Editorial Hero, Bento, Roadmap & Typography on Phones */
+  .editorial-flow {
+    gap: 2.25rem;
+  }
+
+  .editorial-hero {
+    padding-top: 0.25rem;
+    gap: 1.5rem;
+  }
+
+  .editorial-hero-grid {
+    gap: 1.35rem;
+  }
+
+  .editorial-hero-copy {
+    gap: 0.95rem;
+  }
+
+  .hero-status-pill {
+    font-size: 0.67rem;
+    padding: 0.32rem 0.72rem;
+    line-height: 1.35;
+    max-width: 100%;
+  }
+
+  .editorial-hero-title {
+    font-size: clamp(1.72rem, 6.8vw, 2.3rem);
+    line-height: 1.12;
+  }
+
+  .editorial-hero-bio {
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  .editorial-contact-strip {
+    gap: 0.55rem 0.95rem;
+    font-size: 0.78rem;
+  }
+
+  .hero-dossier {
+    padding: 1.15rem 1.15rem;
+    border-radius: 18px;
+  }
+
+  .dossier-head {
+    gap: 0.85rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .dossier-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 13px;
+  }
+
+  .dossier-name {
+    font-size: 1rem;
+  }
+
+  .dossier-row dd {
+    font-size: 0.82rem;
+  }
+
+  .editorial-section-head {
+    margin-bottom: 1.05rem;
+    gap: 0.75rem;
+  }
+
+  .editorial-heading {
+    font-size: clamp(1.3rem, 5.2vw, 1.55rem);
+  }
+
+  .bento-lead-media {
+    min-height: 195px;
+    max-height: 225px;
+  }
+
+  .bento-lead-body {
+    padding: 1.15rem 1.15rem 1.25rem;
+    gap: 0.7rem;
+  }
+
+  .bento-lead-title {
+    font-size: 1.22rem;
+  }
+
+  .bento-lead-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-index-row {
+    flex-wrap: wrap;
+    padding: 0.88rem 0.55rem;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .project-index-row:hover {
+    padding-left: 0.55rem;
+  }
+
+  .project-index-left {
+    gap: 0.45rem 0.65rem;
+    flex: 1 1 100%;
+  }
+
+  .project-index-title {
+    font-size: 0.94rem;
+  }
+
+  .project-index-right {
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 1.65rem;
+  }
+
+  .roadmap-surface {
+    border-radius: 18px;
+  }
+
+  .roadmap-active-strip {
+    padding: 0.75rem 1.05rem;
+    gap: 0.55rem;
+  }
+
+  .roadmap-active-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 0.15rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .roadmap-active-chip {
+    flex-shrink: 0;
+    min-height: 34px;
+  }
+
+  .roadmap-canvas-scroll {
+    padding: 0.85rem 0.65rem 0.5rem;
+  }
+
+  .gitgraph-svg {
+    min-width: 660px;
+  }
+
+  .roadmap-step-btn {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .roadmap-footer-strip .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .exp-header-identity {
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .exp-avatar {
+    width: 3.35rem;
+    height: 3.35rem;
+  }
+
   .card {
     padding: 1.15rem;
     border-radius: 1rem;
@@ -397,7 +637,11 @@
     max-height: 92dvh;
     border-radius: 1.25rem 1.25rem 0 0;
     border-bottom: none;
-    animation: sheetSlideUp 0.3s var(--ease-spring) both;
+    animation: sheetSlideUp 320ms var(--ease-spring) both;
+  }
+
+  .modal-window.is-closing {
+    animation: sheetSlideDown 200ms cubic-bezier(0.4, 0, 1, 1) both;
   }
 
   .projects-controls {
@@ -554,13 +798,14 @@
   }
 }
 
-/* Very Small Phones (< 420px) */
-@media (max-width: 419px) {
+/* Very Small Phones (< 360px) */
+@media (max-width: 359px) {
   .hero-actions {
     grid-template-columns: 1fr;
   }
 
-  .stats-grid {
+  .stats-grid,
+  .bento-lead-stats {
     grid-template-columns: 1fr;
   }
 
@@ -577,14 +822,35 @@
   }
 }
 
-/* Prevent sticky hover lift on touchscreens */
+@keyframes sheetSlideDown {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+}
+
+/* Prevent sticky hover lift & hover-only hints on touchscreens (iPhone & iPad) */
 @media (hover: none) {
   .card-interactive:hover,
   .header-ai-cta:hover,
   .btn-ai:hover,
   .ai-fab:hover,
-  .brand:hover .brand-logo {
+  .brand:hover .brand-logo,
+  .roadmap-active-chip:hover,
+  .roadmap-step-btn:hover {
     transform: none;
+  }
+
+  .archive-ledger-hint {
+    display: none;
+  }
+
+  [data-tilt] {
+    transform: none !important;
   }
 }
 
